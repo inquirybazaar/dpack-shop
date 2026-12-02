@@ -100,7 +100,7 @@ export default function RootLayout({ children }) {
         <link rel="canonical" href="https://dpackshop.com/"></link>
         <script
           async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-M5JCKR4F"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-K3JBLV4T"
         />
         <script
           dangerouslySetInnerHTML={{
