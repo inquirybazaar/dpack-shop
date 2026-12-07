@@ -14,8 +14,12 @@ import {
     X,
     RotateCcw,
     PackageSearch,
+    Phone,
+    MessageCircle,
+    Eye,
 } from "lucide-react";
-
+import { FaFacebook, FaInstagram, FaWhatsapp, FaYoutube } from "react-icons/fa";
+import { handleCallClick, handleWhatsappClick } from "@/lib/track";
 const gapFillerProducts = [
     {
         id: 1,
@@ -46,7 +50,7 @@ const gapFillerProducts = [
         size: "200 × 200mm",
         name: "Shoe Gap Filler for Sports Shoes Packaging – 200 × 200mm, 118 Pcs",
         quantity: 118,
-       image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/3d7fb175-342c-4c19-a033-4b6ef15f3155",
+        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/3d7fb175-342c-4c19-a033-4b6ef15f3155",
         slug: "/products/gap-filler-200mmx-200mm-118-pcs",
     },
     {
@@ -54,7 +58,7 @@ const gapFillerProducts = [
         size: "200 × 200mm",
         name: "Air Gap Filler for Mobile Accessories Packaging – 200 × 200mm, 118 Pcs",
         quantity: 118,
-       image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/3d7fb175-342c-4c19-a033-4b6ef15f3155",
+        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/3d7fb175-342c-4c19-a033-4b6ef15f3155",
         slug: "/products/gap-filler-200mmx-200mm-118-pcs",
     },
     {
@@ -62,7 +66,7 @@ const gapFillerProducts = [
         size: "200 × 200mm",
         name: "Gap Filler for E-commerce Parcel Packing – 200 × 200mm, 118 Pcs",
         quantity: 118,
-       image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/3d7fb175-342c-4c19-a033-4b6ef15f3155",
+        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/3d7fb175-342c-4c19-a033-4b6ef15f3155",
         slug: "/products/gap-filler-200mmx-200mm-118-pcs",
     },
     {
@@ -70,7 +74,7 @@ const gapFillerProducts = [
         size: "200 × 300mm",
         name: "Shoe Gap Filler for Shoe and Sneaker Packaging – 200 × 300mm, 78 Pcs",
         quantity: 78,
-       image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee",
+        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee",
         slug: "/products/gap-filler-200mmx-300mm",
     },
     {
@@ -78,7 +82,7 @@ const gapFillerProducts = [
         size: "200 × 300mm",
         name: "Gap Filler for Footwear and Sandal Packaging – 200 × 300mm, 78 Pcs",
         quantity: 78,
-       image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee",
+        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee",
         slug: "/products/gap-filler-200mmx-300mm",
     },
     {
@@ -86,7 +90,7 @@ const gapFillerProducts = [
         size: "200 × 300mm",
         name: "Air Cushion Filler for Courier Box Packaging – 200 × 300mm, 78 Pcs",
         quantity: 78,
-       image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee",
+        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee",
         slug: "/products/gap-filler-200mmx-300mm",
     },
     {
@@ -146,6 +150,74 @@ export default function Inquiry() {
     const [selectedSizes, setSelectedSizes] = useState([]);
     const [sortBy, setSortBy] = useState("default");
     const [mobileFilter, setMobileFilter] = useState(false);
+    const [name, setName] = useState("");
+    const [company, setCompany] = useState("");
+    const [phone, setPhone] = useState("");
+    const [place, setPlace] = useState("");
+    const [email, setEmail] = useState("");
+    const [message, setMessage] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [status, setStatus] = useState("");
+
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+
+        const digitsOnlyPhone = phone.replace(/\D/g, "");
+        const normalizedPhone =
+            digitsOnlyPhone.length === 12 && digitsOnlyPhone.startsWith("91")
+                ? digitsOnlyPhone.slice(2)
+                : digitsOnlyPhone;
+
+        if (!/^\d{10}$/.test(normalizedPhone)) {
+            setStatus("Please enter a valid 10-digit mobile number.");
+            return;
+        }
+
+        if (!name.trim()) {
+            setStatus("Please enter your name.");
+            return;
+        }
+
+        setLoading(true);
+        setStatus("Sending...");
+
+        try {
+            const response = await fetch("/api/contact-enquiry", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: name.trim(),
+                    company: company.trim(),
+                    phone: normalizedPhone,
+                    place: place.trim(),
+                    email: email.trim(),
+                    message: message.trim(),
+                }),
+            });
+
+            const result = await response.json().catch(() => null);
+
+            if (!response.ok || !result?.success) {
+                throw new Error(
+                    result?.error || result?.message || "Submission failed."
+                );
+            }
+
+            setStatus("Your enquiry has been submitted successfully!");
+
+            setName("");
+            setCompany("");
+            setPhone("");
+            setPlace("");
+            setEmail("");
+            setMessage("");
+
+        } catch (error) {
+            setStatus(error.message || "Please try again later.");
+        } finally {
+            setLoading(false);
+        }
+    };
 
     // Prevent background scrolling when mobile filter is open
     useEffect(() => {
@@ -468,7 +540,6 @@ export default function Inquiry() {
                         {/* Product Grid */}
                         {filteredProducts.length > 0 ? (
                             <div className="grid sm:gap-3 gap-2 grid-cols-2 xl:grid-cols-4">
-
                                 {filteredProducts.map((product) => (
                                     <article
                                         key={product.id}
@@ -536,20 +607,131 @@ export default function Inquiry() {
                                             </div>
 
                                             {/* Inquiry Button */}
-                                            <Link
-                                                href={`${product.slug}`}
-                                                className="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--primary,#102A43)] p-2 sm:px-4 sm:py-3.5 text-sm font-medium text-white transition-all duration-300 hover:opacity-90"
-                                            >
-                                                View Product
+                                            <div className="flex items-center gap-2">
+                                                <Link href={`${product.slug}`}
+                                                    className="mt-auto sm:flex hidden w-full items-center justify-center gap-2 rounded-lg bg-[var(--primary,#102A43)] p-2 sm:px-4 sm:py-3.5 text-sm font-medium text-white transition-all duration-300 hover:opacity-90"
+                                                >
+                                                    View Product
 
-                                                <ArrowUpRight
-                                                    size={17}
-                                                    className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                                                />
-                                            </Link>
+                                                    <ArrowUpRight
+                                                        size={17}
+                                                        className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                                                    />
+                                                </Link>
+
+                                                <Link href={`${product.slug}`}
+                                                    className="mt-auto flex sm:hidden w-full items-center justify-center gap-2 rounded-lg bg-[var(--primary,#102A43)] p-2 text-sm font-medium text-white transition-all duration-300 hover:opacity-90"
+                                                >
+                                                    View   <Eye size={22} />
+                                                </Link>
+
+                                                <a onClick={() => handleWhatsappClick({ source: "Dpack Ecom", obj: "N/A" })} href="https://wa.me/+917669988825" className="bg-green-500 hover:bg-green-600 p-2 sm:p-3 rounded-md text-white">
+                                                    <FaWhatsapp size={22} />
+                                                </a>
+                                            </div>
                                         </div>
                                     </article>
                                 ))}
+                                {/* Contact CTA Card */}
+                                <article className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-gray-200 bg-[#102A43] p-3 sm:p-5 text-white min-h-full">
+
+                                    {/* Decorative Background */}
+                                    <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/5" />
+                                    <div className="absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-white/5" />
+
+                                    <div className="relative z-10">
+
+                                        {/* Icon */}
+                                        <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-white/10">
+                                            <MessageCircle size={25} />
+                                        </div>
+
+                                        <span className="text-[10px] font-semibold uppercase tracking-[2px] text-blue-200">
+                                            Need Assistance?
+                                        </span>
+
+                                        <h3 className="text-lg sm:text-2xl font-bold leading-tight">
+                                            Looking for the Right Packaging Solution?
+                                        </h3>
+
+                                        <p className="mt-3 sm:block hidden text-xs sm:text-sm leading-relaxed text-gray-300">
+                                            Have questions about our gap fillers or bulk requirements?
+                                            Connect with our team for product details and customized solutions.
+                                        </p>
+
+                                        {/* Contact Buttons */}
+                                        <div className="mt-4 space-y-3">
+
+                                            <a
+                                                onClick={() =>
+                                                    handleWhatsappClick({
+                                                        source: "Dpack Ecom",
+                                                        obj: "N/A",
+                                                    })
+                                                }
+                                                href="https://wa.me/917669988825"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="flex w-full items-center text-nowrap justify-center gap-2 rounded-lg bg-[#25D366] px-2 sm:px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#1fb956]"
+                                            >
+                                                <FaWhatsapp size={20} />
+                                                WhatsApp
+                                            </a>
+
+                                            <a onClick={() => handleCallClick({ source: "Dpack Ecom", obj: "N/A" })}
+                                                href="tel:+917701988825"
+                                                className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+                                            >
+                                                <Phone size={18} />
+                                                Call
+                                            </a>
+
+                                        </div>
+                                    </div>
+
+                                    {/* Social Media */}
+                                    <div className="relative sm:block hidden z-10 mt-5 border-t border-white/20 pt-4">
+
+                                        <p className="mb-2 text-xs font-medium text-gray-300">
+                                            Follow Dpack Solutions
+                                        </p>
+
+                                        <div className="flex items-center gap-3">
+
+                                            <a
+                                                href="https://www.facebook.com/Dpacksolutions/"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                aria-label="Facebook"
+                                                className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 transition hover:bg-white hover:text-[#102A43]"
+                                            >
+                                                <FaFacebook size={19} />
+                                            </a>
+
+                                            <a
+                                                href="https://www.instagram.com/dpacksolutionsindia/"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                aria-label="Instagram"
+                                                className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 transition hover:bg-white hover:text-[#102A43]"
+                                            >
+                                                <FaInstagram size={19} />
+                                            </a>
+
+                                            <a
+                                                href="https://www.youtube.com/@Dpacksolutions"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                aria-label="YouTube"
+                                                className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 transition hover:bg-white hover:text-[#102A43]"
+                                            >
+                                                <FaYoutube size={19} />
+                                            </a>
+
+                                        </div>
+                                    </div>
+
+                                </article>
                             </div>
                         ) : (
 
@@ -583,6 +765,107 @@ export default function Inquiry() {
                         )}
                     </div>
                 </div>
+
+
+                {/* Quick Enquiry Form Card */}
+                <article className="flex flex-col mt-5 overflow-hidden rounded-2xl bg-[#102A43] p-4 sm:p-5 text-white">
+
+                    <div className="mb-5 sm:mb-6 text-center">
+                        <span className="text-[10px] font-semibold uppercase tracking-[2px] text-blue-200">
+                            Get In Touch
+                        </span>
+
+                        <h3 className="text-xl font-bold leading-tight">
+                            Need Bulk Packaging?
+                        </h3>
+                    </div>
+
+                    <form onSubmit={handleSubmit} className="flex flex-1 md:flex-row flex-col gap-3">
+                        <input
+                            type="text"
+                            placeholder="Your Name *"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            required
+                            className="w-full rounded-lg border border-white/20 bg-white px-3 py-2.5 text-xs text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
+                        />
+
+                        <input
+                            type="tel"
+                            placeholder="Mobile Number *"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value.replace(/[^\d+]/g, "").slice(0, 13))}
+                            required
+                            maxLength={13}
+                            className="w-full rounded-lg border border-white/20 bg-white px-3 py-2.5 text-xs text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
+                        />
+
+                        <input
+                            type="email"
+                            placeholder="Email Address"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            className="w-full rounded-lg border border-white/20 bg-white px-3 py-2.5 text-xs text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
+                        />
+
+                        <input
+                            type="text"
+                            placeholder="Company Name"
+                            value={company}
+                            onChange={(e) => setCompany(e.target.value)}
+                            className="w-full rounded-lg border border-white/20 bg-white px-3 py-2.5 text-xs text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
+                        />
+
+                        <input
+                            type="text"
+                            placeholder="City / Delivery Location"
+                            value={place}
+                            onChange={(e) => setPlace(e.target.value)}
+                            className="w-full rounded-lg border border-white/20 bg-white px-3 py-2.5 text-xs text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
+                        />
+
+                        <textarea
+                            rows={1}
+                            placeholder="Your Requirement..."
+                            value={message}
+                            onChange={(e) => setMessage(e.target.value)}
+                            className="w-full resize-none rounded-lg border border-white/20 bg-white px-3 py-2.5 text-xs text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
+                        />
+
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-[#F5A623] px-4 py-3 text-xs font-bold uppercase tracking-wide text-[#102A43] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                            {loading ? "Sending..." : "Send Enquiry"}
+                            <ArrowUpRight size={16} />
+                        </button>
+                    </form>
+
+                    <div className="mt-4 border-t border-white/20 pt-3">
+                        {status ? (
+                            <p
+                                role="status"
+                                aria-live="polite"
+                                className={`text-[11px] text-center ${status.includes("successfully")
+                                    ? "text-green-300"
+                                    : status === "Sending..."
+                                        ? "text-blue-200"
+                                        : "text-red-300"
+                                    }`}
+                            >
+                                {status}
+                            </p>
+                        ) :
+                            <p className="text-center text-[10px] text-gray-300">
+                                Your information is safe with us.
+                            </p>
+
+                        }
+                    </div>
+
+                </article>
+
             </section>
 
             {/* Mobile Filter Sidebar */}
