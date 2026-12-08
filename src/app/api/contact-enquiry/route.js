@@ -31,7 +31,7 @@ export async function POST(request) {
       );
     }
 
-    const supplierToken = process.env.DPACK_SUPPLIER_TOKEN;
+    const supplierToken = process.env.DPACK_SUPPLIER_TOKEN || "6a266629a0e54917311a8ce5";
 
     if (!supplierToken) {
       console.error("DPACK_SUPPLIER_TOKEN is not configured.");
