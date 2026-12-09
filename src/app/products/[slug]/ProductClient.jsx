@@ -1081,10 +1081,10 @@ export default function ProductPage({ params }) {
 
                                 <div
                                     className={`relative w-full bg-black ${hasMp4
-                                            ? "h-[700px]"
-                                            : youtubeEmbedUrl
-                                                ? "h-[500px]"
-                                                : "h-[650px]"
+                                        ? "h-[700px]"
+                                        : youtubeEmbedUrl
+                                            ? "h-[500px]"
+                                            : "h-[650px]"
                                         }`}
                                 >
                                     {hasMp4 ? (
@@ -1897,10 +1897,10 @@ export default function ProductPage({ params }) {
                             <input
                                 type="tel"
                                 name="mobile"
-                                maxLength={16}
+                                maxLength={13}
                                 placeholder="Mobile Number"
                                 required
-                                pattern="[0-9+\-\s()]{10,16}"
+                                pattern="[0-9+\-\s()]{10,13}"
                                 autoComplete="tel"
                                 className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#081A33]"
                             />
@@ -1935,10 +1935,10 @@ export default function ProductPage({ params }) {
                                 <p
                                     role="status"
                                     className={`text-sm font-semibold ${enquiryStatus.toLowerCase().includes("success")
-                                            ? "text-green-600"
-                                            : enquiryStatus === "Sending..."
-                                                ? "text-gray-600"
-                                                : "text-red-600"
+                                        ? "text-green-600"
+                                        : enquiryStatus === "Sending..."
+                                            ? "text-gray-600"
+                                            : "text-red-600"
                                         }`}
                                 >
                                     {enquiryStatus}
