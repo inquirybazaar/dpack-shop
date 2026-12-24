@@ -494,49 +494,61 @@ Contact: ${phone}`;
       </section>
 
       {/* WHAT IS */}
-      <section className="py-12">
-        <div className="mx-auto grid w-full max-w-[90%] items-start gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <Photo
-            src="/13%20(4).webp"
-            alt="Air column roll with inflated air columns"
-            sizes="(max-width: 1024px) 100vw, 50vw"
-          />
-          <div className={sticky}>
-            <Heading>What Is an Air Column Bag?</Heading>
-            <p className="mt-6 text-[18px] leading-8 text-[#4A5B6D]">
-              An air column bag is an inflatable protective wrap made of
-              connected air chambers. A one-way valve holds the air inside each
-              column. If one column is punctured, the others can stay inflated
-              and keep cushioning your product.
-            </p>
+<section className="py-12">
+  <div className="mx-auto grid w-full max-w-[90%] items-start gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+    <Photo
+      src="/13%20(4).webp"
+      alt="Air column roll with inflated air columns"
+      sizes="(max-width: 1024px) 100vw, 50vw"
+    />
+    <div className={sticky}>
+      <Heading>What Is an Air Column Bag?</Heading>
+      <p className="mt-6 text-[18px] leading-8 text-[#4A5B6D]">
+        An air column bag is an inflatable protective wrap made of
+        connected air chambers. A one-way valve holds the air inside each
+        column. If one column is punctured, the others can stay inflated
+        and keep cushioning your product.
+      </p>
+      <p className="mt-4 text-[18px] leading-8 text-[#4A5B6D]">
+        The bags are supplied flat, so they take up very little space in
+        your store or warehouse. When you are ready to pack, inflate the
+        bag with a suitable pump, place your item inside or wrap it
+        around the product, and put it in the carton.
+      </p>
+      <p className="mt-4 text-[18px] leading-8 text-[#4A5B6D]">
+        They are a good choice for glass bottles, jars, cosmetics,
+        electronics and other fragile goods. Because the air columns add
+        cushioning without much weight, they can reduce the need for
+        loose fillers and help keep your packing neat and quick.
+      </p>
 
-            <div className="mt-8 flex max-w-[420px] gap-3">
-              <a
-                href="https://wa.me/917669988825"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => handleWhatsappClick(tracking)}
-                aria-label="WhatsApp +91-7669988825"
-                className={`${heroButton} bg-[#25D366]`}
-              >
-                <FaWhatsapp size={18} aria-hidden="true" />
-                WhatsApp
-                <ArrowRight size={18} aria-hidden="true" />
-              </a>
-              <a
-                href="tel:+917701988825"
-                onClick={() => handleCallClick(tracking)}
-                aria-label="Call +91-7701988825"
-                className={`${heroButton} bg-[#F5A623]`}
-              >
-                <Phone size={18} aria-hidden="true" />
-                Call Now
-                <ArrowRight size={18} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <div className="mt-8 flex max-w-[420px] gap-3">
+        <a
+          href="https://wa.me/917669988825"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => handleWhatsappClick(tracking)}
+          aria-label="WhatsApp +91-7669988825"
+          className={`${heroButton} bg-[#25D366]`}
+        >
+          <FaWhatsapp size={18} aria-hidden="true" />
+          WhatsApp
+          <ArrowRight size={18} aria-hidden="true" />
+        </a>
+        <a
+          href="tel:+917701988825"
+          onClick={() => handleCallClick(tracking)}
+          aria-label="Call +91-7701988825"
+          className={`${heroButton} bg-[#F5A623]`}
+        >
+          <Phone size={18} aria-hidden="true" />
+          Call Now
+          <ArrowRight size={18} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
    <div id="products" className="scroll-mt-24">
         <Categories />
       </div>
