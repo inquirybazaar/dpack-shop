@@ -40,33 +40,7 @@ const highlightsList = [
   "Clear or printed finish",
 ];
 
-const benefits = [
-  {
-    icon: ShieldCheck,
-    title: "Protect against knocks:",
-    text: "Air-filled columns cushion your product from shocks and vibration in transit.",
-  },
-  {
-    icon: Wind,
-    title: "Keep protection going:",
-    text: "Each column holds its own air, so one puncture need not deflate the whole bag.",
-  },
-  {
-    icon: Archive,
-    title: "Save storage space:",
-    text: "Bags stay flat until you need them, which suits small shops and busy warehouses.",
-  },
-  {
-    icon: Package,
-    title: "Pack with less effort:",
-    text: "Inflate, insert, seal and box. A fitted bag can cut the need for extra filler.",
-  },
-  {
-    icon: Sparkles,
-    title: "Present your product well:",
-    text: "A neat, snug wrap looks more professional when your customer opens the parcel.",
-  },
-];
+
 
 const formatHeadings = [
   "Your product",
@@ -579,21 +553,6 @@ Contact: ${phone}`;
             also pay for return shipping and a replacement, and risk losing the
             customer&apos;s trust. Air column packaging helps you reduce that risk.
           </p>
-          <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {benefits.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="rounded-2xl border border-[#123B5D]/10 bg-[#F6F7F9] p-6">
-                <Icon size={26} className="text-[#D98C00]" aria-hidden="true" />
-                <h3 className="mt-4 text-[19px]">{title}</h3>
-                <p className={`mt-2 ${body}`}>{text}</p>
-              </li>
-            ))}
-            <li className="rounded-2xl bg-[#F5A623] p-6 text-[#081A33]">
-              <p className="text-[18px] leading-8">
-                <strong>Test it before you order in bulk.</strong> Ask for a
-                sample, pack your own product and run a drop test.
-              </p>
-            </li>
-          </ul>
         </div>
       </section>
 
@@ -765,42 +724,20 @@ Contact: ${phone}`;
       </section>
 
       {/* FAQ */}
-      <section className="grid lg:grid-cols-2">
-        <div className={`px-4 py-14 sm:px-6 sm:py-20 lg:pl-[calc(5%+2rem)] lg:pr-12 ${sticky}`}>
-          <Heading>Frequently Asked Questions</Heading>
-          <div className="mt-8 space-y-3">
-            {faqs.map(([question, answer]) => (
-              <details key={question} className="group rounded-2xl border border-[#123B5D]/10 bg-white">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
-                  <h3 className="text-[18px]">{question}</h3>
-                  <Plus size={20} className="shrink-0 text-[#D98C00] transition-transform group-open:rotate-45" aria-hidden="true" />
-                </summary>
-                <p className={`px-5 pb-5 ${body}`}>{answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-
-        {/* Features panel */}
-        <div className="flex flex-col justify-center bg-[#123B5D] px-4 py-14 text-white sm:px-6 sm:py-20 lg:pl-12 lg:pr-[calc(5%+2rem)]">
-          <h2 className="text-[28px] leading-tight sm:text-[34px]">
-            Key <span className="text-[#F5A623]">Features</span>
-          </h2>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-            {benefits.slice(0, 4).map(({ icon: Icon, title, text }) => (
-              <li key={title} className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                <Icon size={26} className="text-[#F5A623]" aria-hidden="true" />
-                <h3 className="mt-3 text-[17px]">{title.replace(":", "")}</h3>
-                <p className="mt-2 text-[14px] leading-6 text-white/75">{text}</p>
-              </li>
-            ))}
-          </ul>
-          <a href="#quote" className={`${button} mt-8 self-start bg-[#F5A623] text-[#081A33]`}>
-            Get a Quote
-            <ArrowRight size={18} aria-hidden="true" />
-          </a>
-        </div>
-      </section>
+  <section className="w-full px-4 py-14 sm:px-6 sm:py-20 lg:px-[calc(5%+2rem)]">
+  <Heading>Frequently Asked Questions</Heading>
+  <div className="mt-8 space-y-3">
+    {faqs.map(([question, answer]) => (
+      <details key={question} className="group rounded-2xl border border-[#123B5D]/10 bg-white">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
+          <h3 className="text-[18px]">{question}</h3>
+          <Plus size={20} className="shrink-0 text-[#D98C00] transition-transform group-open:rotate-45" aria-hidden="true" />
+        </summary>
+        <p className={`px-5 pb-5 ${body}`}>{answer}</p>
+      </details>
+    ))}
+  </div>
+</section>
 
       {/* QUOTE */}
       <section id="quote" className="scroll-mt-24 bg-[#123B5D] py-14 text-center text-white sm:py-20">
