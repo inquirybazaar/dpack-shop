@@ -311,44 +311,49 @@ Contact: ${phone}`;
       <section className="bg-[#EEF4FA] text-[#123B5D]">
         <div className="mx-auto grid w-full max-w-[90%] items-center gap-8 px-4 py-8 sm:px-6 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-10 lg:px-8">
           {/* Text content */}
-          <div className={sticky}>
-           <h1 className="text-[38px] leading-[1.08] sm:text-[56px] lg:-mt-2">
-  Air Column Bag
-  <br />
-  in <span className="text-[#D98C00]">Delhi</span>
-</h1>
-            <h2 className="mt-5 text-[21px] leading-snug sm:text-[26px]">
-              Air Column Bag in Delhi for Safe Product Packaging
-            </h2>
-            <p className={`mt-5 max-w-[620px] ${body}`}>
-              One broken bottle or cracked screen can mean a return, a
-              replacement cost and an unhappy customer. Dpack Shop offers{" "}
-              <Link href="/" className="font-semibold text-[#A66B00] underline underline-offset-4">
-                air column bags
-              </Link>{" "}
-              in Delhi for online sellers, manufacturers, traders and exporters
-              who want their products to arrive in good shape.
-            </p>
+    <div>
+  <h1 className="text-[44px] leading-[1.08] sm:text-[66px] lg:-mt-2">
+    Air Column Bag
+    <br />
+    in <span className="text-[#D98C00]">Delhi</span>
+  </h1>
+  <h2 className="mt-5 text-[24px] leading-snug sm:text-[20px]">
+    Air Column Bag in Delhi for Safe Product Packaging
+  </h2>
+  <p className={`mt-5 max-w-[620px] ${body} !text-[17px] !leading-relaxed sm:!text-[19px]`}>
+    One broken bottle or cracked screen can mean a return, a
+    replacement cost and an unhappy customer. Dpack Shop offers{" "}
+    <Link href="/" className="font-semibold text-[#A66B00] underline underline-offset-4">
+      air column bags
+    </Link>{" "}
+    in Delhi for online sellers, manufacturers, traders and exporters
+    who want their products to arrive in good shape.
+  </p>
+  <p className={`mt-4 max-w-[620px] ${body} !text-[17px] !leading-relaxed sm:!text-[19px]`}>
+    Each bag is made of connected air columns that wrap around your
+    product and cushion it against bumps, drops and pressure during
+    transit. 
+  </p>
 
-            {/* Buttons: stacked on mobile, side by side from sm up */}
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#products"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-none bg-[#123B5D] px-8 text-[14px] font-semibold text-white transition-colors hover:bg-[#081A33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]"
-              >
-                Explore Products
-                <ArrowRight size={18} aria-hidden="true" />
-              </a>
-              <a
-                href="#quote"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-none bg-[#F5A623] px-8 text-[14px] font-semibold text-white transition-colors hover:bg-[#D98C00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123B5D]"
-              >
-                <BiComment size={18} aria-hidden="true" />
-                Get a Quote
-                <ArrowRight size={18} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
+  {/* Buttons: stacked on mobile, side by side from sm up */}
+  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+    <a
+      href="#products"
+      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-none bg-[#123B5D] px-8 text-[14px] font-semibold text-white transition-colors hover:bg-[#081A33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]"
+    >
+      Explore Products
+      <ArrowRight size={18} aria-hidden="true" />
+    </a>
+    <a
+      href="#quote"
+      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-none bg-[#F5A623] px-8 text-[14px] font-semibold text-white transition-colors hover:bg-[#D98C00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123B5D]"
+    >
+      <BiComment size={18} aria-hidden="true" />
+      Get a Quote
+      <ArrowRight size={18} aria-hidden="true" />
+    </a>
+  </div>
+</div>
 
           {/* Image: on top for mobile, on the right for desktop */}
           <div className="order-first lg:order-none">
