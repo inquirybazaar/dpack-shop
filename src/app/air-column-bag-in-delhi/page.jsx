@@ -340,7 +340,7 @@ Contact: ${phone}`;
       <Highlight />
 
       {/* ENQUIRY */}
-      <section className="bg-[#123B5D] py-8 text-white sm:py-10">
+      <section id="enquiry" className="scroll-mt-24 bg-[#123B5D] py-8 text-white sm:py-10">
         <div className={`${container} grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]`}>
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-[13px] font-semibold">
@@ -376,65 +376,65 @@ Contact: ${phone}`;
           <form onSubmit={handleSubmit} className="grid gap-x-3 gap-y-3 rounded-3xl bg-white p-5 text-[#123B5D] shadow-2xl sm:grid-cols-2 sm:p-6">
             <h3 className="text-[20px] sm:col-span-2">Get a Quotation</h3>
             <label className="block text-[13px] font-semibold">
-                Name <span className="text-red-600">*</span>
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  required
-                  autoComplete="name"
-                  className={input}
-                />
-              </label>
+              Name <span className="text-red-600">*</span>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+                autoComplete="name"
+                className={input}
+              />
+            </label>
             <label className="block text-[13px] font-semibold">
-                Mobile / WhatsApp number <span className="text-red-600">*</span>
-                <input
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  required
-                  autoComplete="tel"
-                  className={input}
-                />
-              </label>
+              Mobile / WhatsApp number <span className="text-red-600">*</span>
+              <input
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                required
+                autoComplete="tel"
+                className={input}
+              />
+            </label>
             <label className="block text-[13px] font-semibold">
-                Email <span className="text-red-600">*</span>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  autoComplete="email"
-                  className={input}
-                />
-              </label>
+              Email <span className="text-red-600">*</span>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                autoComplete="email"
+                className={input}
+              />
+            </label>
             <label className="block text-[13px] font-semibold">
-                Bag type <span className="text-red-600">*</span>
-                <select
-                  value={product}
-                  onChange={(e) => setProduct(e.target.value)}
-                  required
-                  className={input}
-                >
-                  <option value="">Select bag type</option>
-                  {formats.map(([item]) => (
-                    <option key={item} value={`Air column bag for ${item}`}>
-                      {item}
-                    </option>
-                  ))}
-                  <option value="Air column bag (other)">Other</option>
-                </select>
-              </label>
+              Bag type <span className="text-red-600">*</span>
+              <select
+                value={product}
+                onChange={(e) => setProduct(e.target.value)}
+                required
+                className={input}
+              >
+                <option value="">Select bag type</option>
+                {formats.map(([item]) => (
+                  <option key={item} value={`Air column bag for ${item}`}>
+                    {item}
+                  </option>
+                ))}
+                <option value="Air column bag (other)">Other</option>
+              </select>
+            </label>
             <label className="block text-[13px] font-semibold sm:col-span-2">
-                Message
-                <textarea
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  rows={2}
-                  placeholder="Product size, weight, quantity and PIN code"
-                  className={input}
-                />
-              </label>
+              Message
+              <textarea
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                rows={2}
+                placeholder="Product size, weight, quantity and PIN code"
+                className={input}
+              />
+            </label>
             <button
               type="submit"
               disabled={loading}
@@ -517,7 +517,7 @@ Contact: ${phone}`;
           </ul>
         </div>
       </section>
-<Categories/>
+      <Categories />
       {/* FORMATS */}
       <section className={section}>
         <div className={container}>
@@ -564,7 +564,7 @@ Contact: ${phone}`;
           </p>
         </div>
       </section>
-<Clientele/>
+      <Clientele />
       {/* SPECIFICATIONS + PRICE */}
       <section className={`${section} bg-white`}>
         <div className={`${container} grid items-start gap-12 lg:grid-cols-[1.2fr_0.8fr]`}>
@@ -693,26 +693,26 @@ Contact: ${phone}`;
             Send us your <strong className="text-[#F5A623]">product size, weight, quantity and PIN code</strong>.
             We will help you pick a suitable format for your product.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap justify-center">
+          <div className="mx-auto mt-8 flex max-w-[520px] flex-col gap-2 sm:flex-row">
             <a
               href="https://wa.me/917669988825"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => handleWhatsappClick(tracking)}
-              className={`${button} bg-[#25D366] text-[#081A33]`}
+              aria-label="WhatsApp +91-7669988825"
+              className={`${heroButton} bg-[#25D366]`}
             >
-              <FaWhatsapp size={20} aria-hidden="true" />
-              <span>
-                WhatsApp: <span className="whitespace-nowrap">+91-7669988825</span>
-              </span>
+              <FaWhatsapp size={18} aria-hidden="true" />
+              WhatsApp
             </a>
             <a
               href="tel:+917701988825"
               onClick={() => handleCallClick(tracking)}
-              className={`${button} bg-[#F5A623] text-[#081A33]`}
+              aria-label="Call +91-7701988825"
+              className={`${heroButton} bg-[#F5A623]`}
             >
               <Phone size={18} aria-hidden="true" />
-              Call: +91-7701988825
+              Call Now
             </a>
             <a
               href="mailto:dpacksolutionindia@gmail.com"
