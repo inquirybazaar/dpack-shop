@@ -348,7 +348,6 @@ Contact: ${phone}`;
       href="#quote"
       className="inline-flex min-h-12 items-center justify-center gap-2 rounded-none bg-[#F5A623] px-8 text-[14px] font-semibold text-white transition-colors hover:bg-[#D98C00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123B5D]"
     >
-      <BiComment size={18} aria-hidden="true" />
       Get a Quote
       <ArrowRight size={18} aria-hidden="true" />
     </a>
