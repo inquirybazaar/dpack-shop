@@ -10,7 +10,8 @@ import {
   Wind,
 } from "lucide-react";
 import ContactButtons from "./ContactButtons";
-
+import Highlight from "@/components/Highlight";
+import Categories from "@/components/Categories";
 const PAGE_URL = "https://dpackshop.com/air-column-bag-delhi";
 const TITLE = "Air Column Bag in Delhi | Manufacturer & Supplier – Dpack Shop";
 const DESCRIPTION =
@@ -192,69 +193,71 @@ function Steps({ title, steps, children }) {
 
 export default function AirColumnBagDelhiPage() {
   return (
-  <div className="overflow-clip text-[#123B5D]">
+    <div className="overflow-clip text-[#123B5D]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-{/* HERO */}
-<section className="bg-[#EEF4FA] text-[#123B5D]">
-  <div className={`${container} grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.15fr_0.85fr]`}>
-    <div>
-      <h1 className="text-[38px] leading-[1.08] sm:text-[56px]">
-        Air Column Bag in <span className="text-[#D98C00]">Delhi</span>
-      </h1>
-      <h2 className="mt-5 text-[21px] leading-snug sm:text-[26px]">
-        Air Column Bag in Delhi for Safe Product Packaging
-      </h2>
-      <p className={`mt-5 max-w-[620px] ${body}`}>
-        One broken bottle or cracked screen can mean a return, a
-        replacement cost and an unhappy customer. Dpack Shop offers{" "}
-        <Link href="/" className="font-semibold text-[#A66B00] underline underline-offset-4">
-          air column bags
-        </Link>{" "}
-        in Delhi for online sellers, manufacturers, traders and exporters
-        who want their products to arrive in good shape.
-      </p>
-      <ContactButtons className="mt-8" whatsappLabel="WhatsApp" />
-    </div>
-    <Photo src="/18%20(3).webp" alt="Air column bags in different shapes and sizes" priority />
-  </div>
-</section>
+      {/* HERO */}
+      <section className="bg-[#EEF4FA] text-[#123B5D]">
+        <div className={`${container} grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.15fr_0.85fr]`}>
+          <div>
+            <h1 className="text-[38px] leading-[1.08] sm:text-[56px]">
+              Air Column Bag in <span className="text-[#D98C00]">Delhi</span>
+            </h1>
+            <h2 className="mt-5 text-[21px] leading-snug sm:text-[26px]">
+              Air Column Bag in Delhi for Safe Product Packaging
+            </h2>
+            <p className={`mt-5 max-w-[620px] ${body}`}>
+              One broken bottle or cracked screen can mean a return, a
+              replacement cost and an unhappy customer. Dpack Shop offers{" "}
+              <Link href="/" className="font-semibold text-[#A66B00] underline underline-offset-4">
+                air column bags
+              </Link>{" "}
+              in Delhi for online sellers, manufacturers, traders and exporters
+              who want their products to arrive in good shape.
+            </p>
+            <ContactButtons className="mt-8" whatsappLabel="WhatsApp" />
+          </div>
+          <Photo src="/18%20(3).webp" alt="Air column bags in different shapes and sizes" priority />
+        </div>
+      </section>
 
       {/* WHAT IS */}
-<section className={`${section} !py-12`}>
-  <div className={`${container} grid items-center gap-10 lg:grid-cols-2 !px-0`}>
-    <img
-      src="/13%20(4).webp"
-      alt="Air column roll with inflated air columns"
-      className="mx-auto h-auto max-h-[420px] w-auto max-w-full rounded-3xl"
-    />
-    <div>
-      <Heading>What Is an Air Column Bag?</Heading>
-      <p className="mt-6 text-[18px] leading-8 text-[#4A5B6D]">
-        An air column bag is an inflatable protective wrap made of
-        connected air chambers. A one-way valve holds the air inside each
-        column. If one column is punctured, the others can stay inflated
-        and keep cushioning your product.
-      </p>
-    </div>
-  </div>
-</section>
+      <section className={`${section} !py-12`}>
+        <div className={`${container} grid items-center gap-10 lg:grid-cols-2 !px-0`}>
+          <img
+            src="/13%20(4).webp"
+            alt="Air column roll with inflated air columns"
+            className="mx-auto h-auto max-h-[420px] w-auto max-w-full rounded-3xl"
+          />
+          <div>
+            <Heading>What Is an Air Column Bag?</Heading>
+            <p className="mt-6 text-[18px] leading-8 text-[#4A5B6D]">
+              An air column bag is an inflatable protective wrap made of
+              connected air chambers. A one-way valve holds the air inside each
+              column. If one column is punctured, the others can stay inflated
+              and keep cushioning your product.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <Highlight />
 
       {/* WHY */}
       <section className={`${section} bg-white`}>
         <div className={container}>
-<div className="flex flex-col items-start gap-5 sm:flex-row sm:items-end sm:justify-between">
-  <Heading>Why Use Air Column Packaging?</Heading>
-  <a
-    href="#quote"
-    className="shrink-0 rounded-full bg-[#F5A623] px-7 py-3 font-semibold text-[#081A33] transition-colors hover:bg-[#D98C00]"
-  >
-    Get Quote
-  </a>
-</div>
+          <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <Heading>Why Use Air Column Packaging?</Heading>
+            <a
+              href="#quote"
+              className="shrink-0 rounded-full bg-[#F5A623] px-7 py-3 font-semibold text-[#081A33] transition-colors hover:bg-[#D98C00]"
+            >
+              Get Quote
+            </a>
+          </div>
           <p className={`mt-5 max-w-[760px] ${body}`}>
             Transit damage can cost you more than the product itself. You may
             also pay for return shipping and a replacement, and risk losing the
@@ -277,7 +280,7 @@ export default function AirColumnBagDelhiPage() {
           </ul>
         </div>
       </section>
-
+<Categories/>
       {/* FORMATS */}
       <section className={section}>
         <div className={container}>
@@ -328,7 +331,7 @@ export default function AirColumnBagDelhiPage() {
       {/* SPECIFICATIONS + PRICE */}
       <section className={`${section} bg-white`}>
         <div className={`${container} grid items-start gap-12 lg:grid-cols-[1.2fr_0.8fr]`}>
-         <div className="lg:sticky lg:top-24">
+          <div className="lg:sticky lg:top-24">
             <Heading>Air Column Bag Specifications</Heading>
             <table className="mt-8 w-full text-left text-[15px]">
               <thead className="sr-only">
@@ -405,49 +408,48 @@ export default function AirColumnBagDelhiPage() {
       </section>
 
       {/* FAQ */}
-{/* FAQ */}
-<section className="grid lg:grid-cols-2">
-  <div className="px-4 py-14 sm:px-6 sm:py-20 lg:pl-[calc(5%+2rem)] lg:pr-12">
-    <Heading>Frequently Asked Questions</Heading>
-    <div className="mt-8 space-y-3">
-      {faqs.map(([question, answer]) => (
-        <details key={question} className="group rounded-2xl border border-[#123B5D]/10 bg-white">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
-            <h3 className="text-[18px]">{question}</h3>
-            <Plus size={20} className="shrink-0 text-[#D98C00] transition-transform group-open:rotate-45" aria-hidden="true" />
-          </summary>
-          <p className={`px-5 pb-5 ${body}`}>{answer}</p>
-        </details>
-      ))}
-    </div>
-  </div>
+      <section className="grid lg:grid-cols-2">
+        <div className="px-4 py-14 sm:px-6 sm:py-20 lg:pl-[calc(5%+2rem)] lg:pr-12">
+          <Heading>Frequently Asked Questions</Heading>
+          <div className="mt-8 space-y-3">
+            {faqs.map(([question, answer]) => (
+              <details key={question} className="group rounded-2xl border border-[#123B5D]/10 bg-white">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
+                  <h3 className="text-[18px]">{question}</h3>
+                  <Plus size={20} className="shrink-0 text-[#D98C00] transition-transform group-open:rotate-45" aria-hidden="true" />
+                </summary>
+                <p className={`px-5 pb-5 ${body}`}>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
 
-{/* Image container: wave-shaped left edge */}
-<div className="relative min-h-[320px]">
-  <svg width="0" height="0" className="absolute" aria-hidden="true">
-    <clipPath id="faqWave" clipPathUnits="objectBoundingBox">
-      <path d="M0.16,0 H1 V1 H0.1 C-0.04,0.82 0.04,0.66 0.14,0.52 C0.26,0.34 -0.02,0.18 0.16,0 Z" />
-    </clipPath>
-  </svg>
+        {/* Image container: wave-shaped left edge */}
+        <div className="relative min-h-[320px]">
+          <svg width="0" height="0" className="absolute" aria-hidden="true">
+            <clipPath id="faqWave" clipPathUnits="objectBoundingBox">
+              <path d="M0.16,0 H1 V1 H0.1 C-0.04,0.82 0.04,0.66 0.14,0.52 C0.26,0.34 -0.02,0.18 0.16,0 Z" />
+            </clipPath>
+          </svg>
 
-  {/* amber layer behind the photo */}
-  <div className="absolute inset-0 bg-[#F5A623] lg:[clip-path:url(#faqWave)]" />
+          {/* amber layer behind the photo */}
+          <div className="absolute inset-0 bg-[#F5A623] lg:[clip-path:url(#faqWave)]" />
 
-  {/* photo, shifted right so the amber edge shows */}
-  <div className="absolute inset-0 lg:left-3 lg:[clip-path:url(#faqWave)]">
-    <Image
-      src="/faq.png"
-      alt="Air column packaging beside a carton"
-      fill
-      sizes="90vw, 60vw"
-      className="object-cover"
-    />
-  </div>
-</div>
-</section>
+          {/* photo, shifted right so the amber edge shows */}
+          <div className="absolute inset-0 lg:left-3 lg:[clip-path:url(#faqWave)]">
+            <Image
+              src="/faq.png"
+              alt="Air column packaging beside a carton"
+              fill
+              sizes="90vw, 60vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </section>
 
       {/* QUOTE */}
-<section id="quote" className="scroll-mt-24 bg-[#123B5D] py-14 text-center text-white sm:py-20">
+      <section id="quote" className="scroll-mt-24 bg-[#123B5D] py-14 text-center text-white sm:py-20">
         <div className={container}>
           <h2 className="text-[30px] leading-tight sm:text-[40px]">Get Your Air Column Bag Quote</h2>
           <p className="mx-auto mt-4 max-w-[640px] leading-7 text-white/80">
