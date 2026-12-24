@@ -501,7 +501,7 @@ Contact: ${phone}`;
       alt="Air column roll with inflated air columns"
       sizes="(max-width: 1024px) 100vw, 50vw"
     />
-    <div className={sticky}>
+    <div>
       <Heading>What Is an Air Column Bag?</Heading>
       <p className="mt-6 text-[18px] leading-8 text-[#4A5B6D]">
         An air column bag is an inflatable protective wrap made of
