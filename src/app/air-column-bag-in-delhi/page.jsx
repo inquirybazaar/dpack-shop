@@ -338,9 +338,11 @@ Contact: ${phone}`;
         <div className="mx-auto grid w-full max-w-[90%] items-center gap-8 px-4 py-8 sm:px-6 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-10 lg:px-8">
           {/* Text content */}
           <div className={sticky}>
-            <h1 className="text-[38px] leading-[1.08] sm:text-[56px] lg:-mt-2">
-              Air Column Bag in <span className="text-[#D98C00]">Delhi</span>
-            </h1>
+           <h1 className="text-[38px] leading-[1.08] sm:text-[56px] lg:-mt-2">
+  Air Column Bag
+  <br />
+  in <span className="text-[#D98C00]">Delhi</span>
+</h1>
             <h2 className="mt-5 text-[21px] leading-snug sm:text-[26px]">
               Air Column Bag in Delhi for Safe Product Packaging
             </h2>
