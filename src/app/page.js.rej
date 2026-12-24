@@ -1,0 +1,12 @@
+diff a/src/app/page.js b/src/app/page.js	(rejected hunks)
+@@ -17,6 +17,10 @@ import Main from "@/components/Box";
+ 
+ 
+ 
++export const metadata = {
++  alternates: { canonical: "https://dpackshop.com/" },
++};
++
+ export default function Home() {
+   return (
+    

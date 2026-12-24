@@ -97,7 +97,6 @@ export default function RootLayout({ children }) {
       className={`${urbanist.variable} ${workSans.variable}`}
     >
       <head>
-        <link rel="canonical" href="https://dpackshop.com/"></link>
         <script
           async
           src="https://www.googletagmanager.com/gtm.js?id=GTM-K3JBLV4T"

@@ -1,0 +1,462 @@
+import Image from "next/image";
+import Link from "next/link";
+import {
+  Archive,
+  Check,
+  Package,
+  Plus,
+  ShieldCheck,
+  Sparkles,
+  Wind,
+} from "lucide-react";
+import ContactButtons from "./ContactButtons";
+
+const PAGE_URL = "https://dpackshop.com/air-column-bag-delhi";
+const TITLE = "Air Column Bag in Delhi | Manufacturer & Supplier – Dpack Shop";
+const DESCRIPTION =
+  "Buy air column bags in Delhi from Dpack Shop. Rolls, pouches, U and L shapes for bottles, laptops and more. Share your size and quantity for a quote.";
+
+export const metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: PAGE_URL,
+    siteName: "Dpack Shop",
+    locale: "en_IN",
+    type: "website",
+    images: ["/18%20(3).webp"],
+  },
+};
+
+const benefits = [
+  {
+    icon: ShieldCheck,
+    title: "Protect against knocks:",
+    text: "Air-filled columns cushion your product from shocks and vibration in transit.",
+  },
+  {
+    icon: Wind,
+    title: "Keep protection going:",
+    text: "Each column holds its own air, so one puncture need not deflate the whole bag.",
+  },
+  {
+    icon: Archive,
+    title: "Save storage space:",
+    text: "Bags stay flat until you need them, which suits small shops and busy warehouses.",
+  },
+  {
+    icon: Package,
+    title: "Pack with less effort:",
+    text: "Inflate, insert, seal and box. A fitted bag can cut the need for extra filler.",
+  },
+  {
+    icon: Sparkles,
+    title: "Present your product well:",
+    text: "A neat, snug wrap looks more professional when your customer opens the parcel.",
+  },
+];
+
+const formatHeadings = [
+  "Your product",
+  "Best format",
+  "How it helps",
+  "Check before dispatch",
+];
+
+const formats = [
+  ["Bottles and jars", "Bottle bag", "Surrounds the bottle or jar with air cushioning", "Neck and base are covered"],
+  ["Laptops and tablets", "Pouch or U shape", "Cushions the edges and reduces movement", "Screen and corners are protected"],
+  ["Toner cartridges", "Fitted pouch", "Holds the cartridge snugly", "No movement inside the carton"],
+  ["Ceramics and décor", "Cut-to-fit roll", "Wraps uneven shapes", "Projecting parts are wrapped"],
+  ["Cosmetics", "Small pouch", "Keeps small items cushioned and separate", "Caps are closed tightly"],
+];
+
+const specifications = [
+  ["Material", "Multi-layer PE/PA co-extruded film"],
+  ["Film thickness", "50–80 microns"],
+  ["Column width", "2–6 cm"],
+  ["Formats", "Rolls, pouches, U shape, L shape"],
+  ["Valve", "One-way, self-sealing"],
+  ["Inflation", "Hand pump or compressor"],
+  ["Size", "As per product dimensions"],
+  ["Surface finish", "Clear or printed"],
+  ["Static protection", "Standard or anti-static"],
+  ["Storage", "Flat, in a cool and dry place"],
+  ["Reusability", "Possible if film and valves are undamaged"],
+];
+
+const priceFactors = [
+  "Bag size",
+  "Film thickness",
+  "Shape or format",
+  "Printing",
+  "Order quantity",
+];
+
+const sizeSteps = [
+  "Note your product's length, width, height and weight.",
+  "Check the bag's inflated size, because inflation reduces the inner space.",
+  "Pack a sample and do a drop test before ordering in bulk.",
+];
+
+const packSteps = [
+  "Inflate until the columns feel firm but not tight.",
+  "Insert the product and check that every corner is covered.",
+  "Fold and tape the open end.",
+  "Place it in a snug carton.",
+];
+
+const faqs = [
+  [
+    "What is the price of an air column bag in Delhi?",
+    "It depends on size, thickness, shape, printing and quantity. Share these details to get a quote.",
+  ],
+  [
+    "Is an air column bag better than bubble wrap?",
+    "It depends on the product. Air column bags give a shaped fit with separate air chambers, which suits bottles and electronics. Bubble wrap is handy for wrapping irregular items and filling small gaps.",
+  ],
+  [
+    "Are air column bags suitable for heavy items?",
+    "It depends on the weight, shape and edges. Heavy goods may need extra packaging.",
+  ],
+  [
+    "Do I need an inflation machine?",
+    "A hand pump works for small volumes. A compressor suits regular dispatch.",
+  ],
+  [
+    "Can air column bags be reused?",
+    "Yes, if the film and valves are undamaged.",
+  ],
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+
+const container = "mx-auto w-full max-w-[90%] px-4 sm:px-6 lg:px-8";
+const section = "py-14 sm:py-20";
+const h2 = "text-[28px] leading-tight text-[#123B5D] sm:text-[38px]";
+const body = "text-[16px] leading-7 text-[#4A5B6D]";
+
+function Heading({ children, className = "" }) {
+  return (
+    <div className={className}>
+      <span aria-hidden="true" className="mb-4 block h-[3px] w-10 bg-[#F5A623]" />
+      <h2 className={h2}>{children}</h2>
+    </div>
+  );
+}
+
+function Photo({ src, alt, priority = false }) {
+  return (
+    <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-[#123B5D]/10 bg-white">
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        priority={priority}
+        sizes="(max-width: 1024px) 100vw, 550px"
+        className="object-cover"
+      />
+    </div>
+  );
+}
+
+function Steps({ title, steps, children }) {
+  return (
+    <div className="rounded-3xl border border-[#123B5D]/10 bg-white p-6 sm:p-9">
+      <h2 className={h2}>{title}</h2>
+      <ol className="mt-7 space-y-5">
+        {steps.map((step, index) => (
+          <li key={step} className="flex gap-4">
+            <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#123B5D] text-[15px] font-semibold text-[#F5A623]">
+              {index + 1}
+            </span>
+            <p className={`pt-1 ${body}`}>{step}</p>
+          </li>
+        ))}
+      </ol>
+      {children}
+    </div>
+  );
+}
+
+export default function AirColumnBagDelhiPage() {
+  return (
+  <div className="overflow-clip text-[#123B5D]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
+{/* HERO */}
+<section className="bg-[#EEF4FA] text-[#123B5D]">
+  <div className={`${container} grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.15fr_0.85fr]`}>
+    <div>
+      <h1 className="text-[38px] leading-[1.08] sm:text-[56px]">
+        Air Column Bag in <span className="text-[#D98C00]">Delhi</span>
+      </h1>
+      <h2 className="mt-5 text-[21px] leading-snug sm:text-[26px]">
+        Air Column Bag in Delhi for Safe Product Packaging
+      </h2>
+      <p className={`mt-5 max-w-[620px] ${body}`}>
+        One broken bottle or cracked screen can mean a return, a
+        replacement cost and an unhappy customer. Dpack Shop offers{" "}
+        <Link href="/" className="font-semibold text-[#A66B00] underline underline-offset-4">
+          air column bags
+        </Link>{" "}
+        in Delhi for online sellers, manufacturers, traders and exporters
+        who want their products to arrive in good shape.
+      </p>
+      <ContactButtons className="mt-8" whatsappLabel="WhatsApp" />
+    </div>
+    <Photo src="/18%20(3).webp" alt="Air column bags in different shapes and sizes" priority />
+  </div>
+</section>
+
+      {/* WHAT IS */}
+<section className={`${section} !py-12`}>
+  <div className={`${container} grid items-center gap-10 lg:grid-cols-2 !px-0`}>
+    <img
+      src="/13%20(4).webp"
+      alt="Air column roll with inflated air columns"
+      className="mx-auto h-auto max-h-[420px] w-auto max-w-full rounded-3xl"
+    />
+    <div>
+      <Heading>What Is an Air Column Bag?</Heading>
+      <p className="mt-6 text-[18px] leading-8 text-[#4A5B6D]">
+        An air column bag is an inflatable protective wrap made of
+        connected air chambers. A one-way valve holds the air inside each
+        column. If one column is punctured, the others can stay inflated
+        and keep cushioning your product.
+      </p>
+    </div>
+  </div>
+</section>
+
+      {/* WHY */}
+      <section className={`${section} bg-white`}>
+        <div className={container}>
+<div className="flex flex-col items-start gap-5 sm:flex-row sm:items-end sm:justify-between">
+  <Heading>Why Use Air Column Packaging?</Heading>
+  <a
+    href="#quote"
+    className="shrink-0 rounded-full bg-[#F5A623] px-7 py-3 font-semibold text-[#081A33] transition-colors hover:bg-[#D98C00]"
+  >
+    Get Quote
+  </a>
+</div>
+          <p className={`mt-5 max-w-[760px] ${body}`}>
+            Transit damage can cost you more than the product itself. You may
+            also pay for return shipping and a replacement, and risk losing the
+            customer&apos;s trust. Air column packaging helps you reduce that risk.
+          </p>
+          <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {benefits.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="rounded-2xl border border-[#123B5D]/10 bg-[#F6F7F9] p-6">
+                <Icon size={26} className="text-[#D98C00]" aria-hidden="true" />
+                <h3 className="mt-4 text-[19px]">{title}</h3>
+                <p className={`mt-2 ${body}`}>{text}</p>
+              </li>
+            ))}
+            <li className="rounded-2xl bg-[#F5A623] p-6 text-[#081A33]">
+              <p className="text-[18px] leading-8">
+                <strong>Test it before you order in bulk.</strong> Ask for a
+                sample, pack your own product and run a drop test.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      {/* FORMATS */}
+      <section className={section}>
+        <div className={container}>
+          <Heading>Choose the Right Air Column Bag and Ship With Confidence</Heading>
+          <p className={`mt-5 max-w-[760px] ${body}`}>
+            Every product breaks differently. A bottle cracks at the neck, while
+            a laptop gets damaged at the screen or corners. Pick the format that
+            protects the weak point.
+          </p>
+
+          {/* Stacks into cards on small screens */}
+          <table className="mt-9 block w-full text-left md:table md:overflow-hidden md:rounded-2xl md:bg-white">
+            <thead className="sr-only md:not-sr-only md:table-header-group">
+              <tr className="bg-[#123B5D] text-white">
+                {formatHeadings.map((heading) => (
+                  <th key={heading} scope="col" className="px-5 py-4 text-[15px] font-semibold">
+                    {heading}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="block space-y-4 md:table-row-group">
+              {formats.map((row) => (
+                <tr key={row[0]} className="block rounded-2xl border border-[#123B5D]/10 bg-white p-5 md:table-row md:rounded-none md:border-0 md:border-b md:p-0">
+                  {row.map((cell, index) => (
+                    <td key={cell} className={`block py-1.5 md:table-cell md:px-5 md:py-4 md:align-top ${index === 0 ? "text-[17px] font-semibold" : "text-[15px] text-[#4A5B6D]"}`}>
+                      {index > 0 && (
+                        <span aria-hidden="true" className="block text-[12px] font-semibold uppercase tracking-wider text-[#A66B00] md:hidden">
+                          {formatHeadings[index]}
+                        </span>
+                      )}
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <p className="mt-6 rounded-2xl border-l-4 border-[#F5A623] bg-white p-5 leading-7 text-[#4A5B6D]">
+            <strong className="text-[#123B5D]">Not sure which bag to choose?</strong>{" "}
+            Send us your product photo, size and weight. We will suggest a
+            suitable format before you place a bulk order.
+          </p>
+        </div>
+      </section>
+
+      {/* SPECIFICATIONS + PRICE */}
+      <section className={`${section} bg-white`}>
+        <div className={`${container} grid items-start gap-12 lg:grid-cols-[1.2fr_0.8fr]`}>
+         <div className="lg:sticky lg:top-24">
+            <Heading>Air Column Bag Specifications</Heading>
+            <table className="mt-8 w-full text-left text-[15px]">
+              <thead className="sr-only">
+                <tr>
+                  <th scope="col">Attribute</th>
+                  <th scope="col">Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                {specifications.map(([name, detail]) => (
+                  <tr key={name} className="border-b border-[#123B5D]/10 odd:bg-[#F6F7F9]">
+                    <th scope="row" className="w-[40%] px-4 py-3.5 align-top font-semibold">{name}</th>
+                    <td className="px-4 py-3.5 text-[#4A5B6D]">{detail}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="space-y-6">
+            <Photo src="/22.webp" alt="Laptop in an air column bag" />
+            <div className="rounded-3xl bg-[#081A33] p-7 text-white sm:p-9">
+              <h2 className="text-[28px] leading-tight">Air Column Bag Price in Delhi</h2>
+              <p className="mt-4 text-white/75">The price depends on five things:</p>
+              <ol className="mt-4 space-y-3">
+                {priceFactors.map((factor) => (
+                  <li key={factor} className="flex items-center gap-3">
+                    <Check size={18} className="text-[#F5A623]" aria-hidden="true" />
+                    {factor}
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-5 leading-7 text-white/75">
+                Send us these details, and we will share a quote for your
+                requirement.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SIZE + PACKING */}
+      <section className={section}>
+        <div className={`${container} grid items-start gap-6 lg:grid-cols-2`}>
+          <Steps title="How to Choose the Right Size" steps={sizeSteps} />
+          <Steps title="How to Pack" steps={packSteps}>
+            <p className="mt-6 rounded-xl bg-[#FFF4DE] p-4 leading-7 text-[#5C3D00]">
+              In Delhi&apos;s summer heat, avoid over-inflating and keep packed goods
+              out of direct sun.
+            </p>
+          </Steps>
+        </div>
+      </section>
+
+      {/* MANUFACTURER & SUPPLIER */}
+      <section className={`${section} bg-white`}>
+        <div className={`${container} grid items-center gap-10 lg:grid-cols-2`}>
+          <div>
+            <Heading>Air Column Bag Manufacturer and Supplier in Delhi</Heading>
+            <p className={`mt-6 ${body}`}>
+              Manufacturers and traders in Okhla, Naraina, Mayapuri, Wazirpur,
+              Bawana and Narela can use these bags for goods that need transit
+              protection. They also suit fragile goods dispatched from Nehru
+              Place, Bhagirath Palace and Sadar Bazar.
+            </p>
+            <p className={`mt-4 ${body}`}>
+              Before placing a bulk order, check film quality, air retention,
+              size accuracy and delivery time. Ask us for a sample and test it
+              with your own product.
+            </p>
+          </div>
+          <Photo src="/36.webp" alt="Air column packaging beside a carton" />
+        </div>
+      </section>
+
+      {/* FAQ */}
+{/* FAQ */}
+<section className="grid lg:grid-cols-2">
+  <div className="px-4 py-14 sm:px-6 sm:py-20 lg:pl-[calc(5%+2rem)] lg:pr-12">
+    <Heading>Frequently Asked Questions</Heading>
+    <div className="mt-8 space-y-3">
+      {faqs.map(([question, answer]) => (
+        <details key={question} className="group rounded-2xl border border-[#123B5D]/10 bg-white">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
+            <h3 className="text-[18px]">{question}</h3>
+            <Plus size={20} className="shrink-0 text-[#D98C00] transition-transform group-open:rotate-45" aria-hidden="true" />
+          </summary>
+          <p className={`px-5 pb-5 ${body}`}>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+
+{/* Image container: wave-shaped left edge */}
+<div className="relative min-h-[320px]">
+  <svg width="0" height="0" className="absolute" aria-hidden="true">
+    <clipPath id="faqWave" clipPathUnits="objectBoundingBox">
+      <path d="M0.16,0 H1 V1 H0.1 C-0.04,0.82 0.04,0.66 0.14,0.52 C0.26,0.34 -0.02,0.18 0.16,0 Z" />
+    </clipPath>
+  </svg>
+
+  {/* amber layer behind the photo */}
+  <div className="absolute inset-0 bg-[#F5A623] lg:[clip-path:url(#faqWave)]" />
+
+  {/* photo, shifted right so the amber edge shows */}
+  <div className="absolute inset-0 lg:left-3 lg:[clip-path:url(#faqWave)]">
+    <Image
+      src="/faq.png"
+      alt="Air column packaging beside a carton"
+      fill
+      sizes="90vw, 60vw"
+      className="object-cover"
+    />
+  </div>
+</div>
+</section>
+
+      {/* QUOTE */}
+<section id="quote" className="scroll-mt-24 bg-[#123B5D] py-14 text-center text-white sm:py-20">
+        <div className={container}>
+          <h2 className="text-[30px] leading-tight sm:text-[40px]">Get Your Air Column Bag Quote</h2>
+          <p className="mx-auto mt-4 max-w-[640px] leading-7 text-white/80">
+            Send us your <strong className="text-[#F5A623]">product size, weight, quantity and PIN code</strong>.
+            We will help you pick a suitable format for your product.
+          </p>
+          <ContactButtons className="mt-8 justify-center" showEmail />
+        </div>
+      </section>
+    </div>
+  );
+}

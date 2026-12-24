@@ -1,0 +1,9 @@
+diff a/src/app/sitemap.xml/route.js b/src/app/sitemap.xml/route.js	(rejected hunks)
+@@ -13,6 +13,7 @@ const staticPages = [
+   { path: "/products", priority: "0.9" },
+   { path: "/about-us", priority: "0.7" },
+   { path: "/contact-us", priority: "0.7" },
++  { path: "/air-column-bag-delhi", priority: "0.8" },
+   { path: "/privacy-policy", priority: "0.5" },
+   { path: "/return-and-refund-policy", priority: "0.5" },
+   { path: "/shipping-and-cancellations", priority: "0.5" },

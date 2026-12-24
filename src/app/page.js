@@ -17,6 +17,10 @@ import Main from "@/components/Box";
 
 
 
+export const metadata = {
+  alternates: { canonical: "https://dpackshop.com/" },
+};
+
 export default function Home() {
   return (
    
