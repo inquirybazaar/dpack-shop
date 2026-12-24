@@ -847,6 +847,7 @@ export default function TabProducts() {
                 max-md:!transition-none
                 max-md:group-hover:!scale-100
               "
+              unoptimized
             />
 
             {/* OVERLAY */}

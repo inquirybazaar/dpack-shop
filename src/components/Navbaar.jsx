@@ -872,6 +872,7 @@ export default function Navbar() {
                 height={55}
                 priority
                 className="h-[39px] w-auto max-w-[145px] object-contain sm:h-[48px] sm:max-w-[165px] lg:h-[52px]"
+                unoptimized
               />
             </Link>
 
@@ -1157,6 +1158,7 @@ export default function Navbar() {
                   width={145}
                   height={50}
                   className="h-[40px] w-auto max-w-[145px] object-contain sm:h-[45px]"
+                  unoptimized
                 />
               </div>
 

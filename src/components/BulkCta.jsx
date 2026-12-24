@@ -174,6 +174,7 @@ export default function ProductEditorial() {
                 fill
                 priority
                 className="object-contain object-left"
+                unoptimized
               />
             </div>
           </Link>
@@ -343,6 +344,7 @@ function ProductBlock({
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+              unoptimized
             />
           </motion.div>
 

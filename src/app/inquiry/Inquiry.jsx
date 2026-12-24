@@ -557,6 +557,7 @@ export default function Inquiry() {
                                                 fill
                                                 sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 30vw"
                                                 className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                                unoptimized
                                             />
 
                                             {/* Size Label */}

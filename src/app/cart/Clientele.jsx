@@ -65,6 +65,7 @@ export default function Clientele() {
                       fill
                       sizes="(max-width: 640px) 144px, 208px"
                       className="object-contain"
+                      unoptimized
                     />
                   </div>
                 </div>

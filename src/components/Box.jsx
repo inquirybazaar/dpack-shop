@@ -479,6 +479,7 @@ export default function Main() {
                       priority={activeProduct === 0}
                       sizes="(max-width: 640px) 90vw, (max-width: 768px) 70vw, 45vw"
                       className="object-contain object-center drop-shadow-[0_25px_25px_rgba(0,35,60,0.28)]"
+                      unoptimized
                     />
                   </motion.div>
                 </AnimatePresence>
@@ -760,6 +761,7 @@ function SideCard({
             duration-300
             group-hover:scale-[1.04]
           "
+          unoptimized
         />
       </div>
 

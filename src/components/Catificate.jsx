@@ -136,6 +136,7 @@ export default function Cartificat() {
                         fill
                         sizes="(max-width: 639px) 100vw, 25vw"
                         className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+                        unoptimized
                       />
                     )}
 
@@ -318,6 +319,7 @@ export default function Cartificat() {
                   fill
                   sizes="100vw"
                   className="object-contain p-4 sm:p-6"
+                  unoptimized
                 />
               )}
             </div>

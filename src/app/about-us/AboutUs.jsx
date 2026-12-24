@@ -132,6 +132,7 @@ function FramedImage({
             priority={priority}
             sizes={sizes}
             className="object-cover"
+            unoptimized
           />
 
           {children}
@@ -638,6 +639,7 @@ export default function AboutUs() {
                             height={36}
                             sizes="36px"
                             className="h-full w-full object-cover"
+                            unoptimized
                           />
                         </div>
 

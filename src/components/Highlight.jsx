@@ -404,6 +404,7 @@ const productUrl = productSlug
                         fill
                         sizes="(max-width: 639px) 46vw, (max-width: 1023px) 46vw, 23vw"
                         className="object-contain p-2 transition-transform duration-500 group-hover:scale-105"
+                        unoptimized
                       />
 
                       <span className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-[#081A33] text-white transition-colors group-hover:bg-[#F5A623] group-hover:text-[#081A33]">

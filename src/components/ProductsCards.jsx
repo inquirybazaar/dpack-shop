@@ -181,6 +181,7 @@ function ProductCard({ product }) {
             fill
             sizes="180px"
             className="object-contain"
+            unoptimized
           />
 
         </div>
@@ -364,6 +365,7 @@ export default function FeaturedProducts() {
                 duration-700
                 group-hover:scale-105
               "
+              unoptimized
             />
 
             {/* IMAGE OVERLAY */}
@@ -468,6 +470,7 @@ export default function FeaturedProducts() {
                 duration-700
                 group-hover:scale-105
               "
+              unoptimized
             />
 
           </Link>
