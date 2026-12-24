@@ -1,36 +1,43 @@
+"use client";
+
+import { useState } from "react";
+import axios from "axios";
 import Image from "next/image";
 import Link from "next/link";
 import {
   Archive,
   Check,
+  Mail,
   Package,
+  Phone,
   Plus,
   ShieldCheck,
   Sparkles,
   Wind,
 } from "lucide-react";
-import ContactButtons from "./ContactButtons";
+import { FaWhatsapp } from "react-icons/fa";
+import { handleCallClick, handleWhatsappClick } from "@/lib/track";
 import Highlight from "@/components/Highlight";
 import Categories from "@/components/Categories";
-const PAGE_URL = "https://dpackshop.com/air-column-bag-delhi";
-const TITLE = "Air Column Bag in Delhi | Manufacturer & Supplier – Dpack Shop";
-const DESCRIPTION =
-  "Buy air column bags in Delhi from Dpack Shop. Rolls, pouches, U and L shapes for bottles, laptops and more. Share your size and quantity for a quote.";
+import Clientele from "../cart/Clientele";
+import { BiComment } from "react-icons/bi";
+const tracking = { source: "Air Column Bag Delhi", obj: { name: "Air Column Bag" } };
 
-export const metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: PAGE_URL,
-    siteName: "Dpack Shop",
-    locale: "en_IN",
-    type: "website",
-    images: ["/18%20(3).webp"],
-  },
-};
+const button =
+  "inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 py-3 text-center text-[15px] font-semibold transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]";
+
+const heroButton =
+  "inline-flex min-h-12 flex-auto items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[14px] font-semibold text-white transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]";
+
+const input =
+  "mt-1 w-full rounded-lg border border-[#123B5D]/15 bg-[#F6F7F9] px-3 py-2 text-[14px] text-[#123B5D] focus:border-[#F5A623] focus:outline-2 focus:outline-[#F5A623]";
+
+const highlightsList = [
+  "Fitted to your product size",
+  "One-way self-sealing valve",
+  "Rolls, pouches, U and L shapes",
+  "Clear or printed finish",
+];
 
 const benefits = [
   {
@@ -157,15 +164,21 @@ function Heading({ children, className = "" }) {
   );
 }
 
-function Photo({ src, alt, priority = false }) {
+function Photo({
+  src,
+  alt,
+  priority = false,
+  ratio = "aspect-square",
+  sizes = "(max-width: 1024px) 100vw, 550px",
+}) {
   return (
-    <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-[#123B5D]/10 bg-white">
+    <div className={`relative w-full overflow-hidden rounded-3xl border border-[#123B5D]/10 bg-white ${ratio}`}>
       <Image
         src={src}
         alt={alt}
         fill
         priority={priority}
-        sizes="(max-width: 1024px) 100vw, 550px"
+        sizes={sizes}
         className="object-cover"
       />
     </div>
@@ -192,6 +205,75 @@ function Steps({ title, steps, children }) {
 }
 
 export default function AirColumnBagDelhiPage() {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [product, setProduct] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setStatus("Sending...");
+
+    try {
+      const websiteUrl = window.location.hostname + window.location.pathname;
+      const formData = {
+        platform: websiteUrl,
+        platformEmail: "dpacksolutionindia@gmail.com",
+        supplierToken: "6a266629a0e54917311a8ce5",
+        name,
+        phone,
+        email,
+        place: "N/A",
+        product,
+        message,
+      };
+
+      const { data } = await axios.post(
+        "https://brandbnalo.com/api/form/add",
+        formData
+      );
+
+      if (data?.success) {
+        setStatus("✅ Enquiry sent successfully!");
+        setLoading(false);
+
+        const whatsappText = `Hi, I am ${name}.
+
+Email: ${email}
+Product: ${product}
+
+Message: ${message}
+
+Contact: ${phone}`;
+
+        const waUrl = `https://wa.me/917669988825?text=${encodeURIComponent(
+          whatsappText
+        )}`;
+
+        setTimeout(() => {
+          window.open(waUrl, "_blank");
+        }, 1000);
+
+        setName("");
+        setEmail("");
+        setPhone("");
+        setProduct("");
+        setMessage("");
+      } else {
+        setStatus("❌ Failed to send. Please try again.");
+        setLoading(false);
+      }
+    } catch (error) {
+      console.log(error);
+      setStatus("❌ Server error. Try again later.");
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="overflow-clip text-[#123B5D]">
       <script
@@ -201,7 +283,7 @@ export default function AirColumnBagDelhiPage() {
 
       {/* HERO */}
       <section className="bg-[#EEF4FA] text-[#123B5D]">
-        <div className={`${container} grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.15fr_0.85fr]`}>
+        <div className={`${container} grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[0.9fr_1.1fr]`}>
           <div>
             <h1 className="text-[38px] leading-[1.08] sm:text-[56px]">
               Air Column Bag in <span className="text-[#D98C00]">Delhi</span>
@@ -218,9 +300,164 @@ export default function AirColumnBagDelhiPage() {
               in Delhi for online sellers, manufacturers, traders and exporters
               who want their products to arrive in good shape.
             </p>
-            <ContactButtons className="mt-8" whatsappLabel="WhatsApp" />
+            <div className="mt-8 flex flex-col gap-2 sm:flex-row">
+              <a
+                href="https://wa.me/917669988825"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => handleWhatsappClick(tracking)}
+                aria-label="WhatsApp +91-7669988825"
+                className={`${heroButton} bg-[#25D366]`}
+              >
+                <FaWhatsapp size={18} aria-hidden="true" />
+                WhatsApp
+              </a>
+              <a
+                href="tel:+917701988825"
+                onClick={() => handleCallClick(tracking)}
+                aria-label="Call +91-7701988825"
+                className={`${heroButton} bg-[#F5A623]`}
+              >
+                <Phone size={18} aria-hidden="true" />
+                Call Now
+              </a>
+              <a href="#quote" className={`${heroButton} bg-[#F5A623]`}>
+                <BiComment size={18} aria-hidden="true" />
+                Get a Quote
+              </a>
+            </div>
           </div>
-          <Photo src="/18%20(3).webp" alt="Air column bags in different shapes and sizes" priority />
+          <Photo
+            src="/18%20(3).webp"
+            alt="Air column bags in different shapes and sizes"
+            priority
+            ratio="aspect-square lg:aspect-[4/3]"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+          />
+        </div>
+      </section>
+
+      <Highlight />
+
+      {/* ENQUIRY */}
+      <section className="bg-[#123B5D] py-8 text-white sm:py-10">
+        <div className={`${container} grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]`}>
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-[13px] font-semibold">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#F5A623]" />
+              Supplying across Delhi
+            </p>
+            <h2 className="mt-4 text-[28px] leading-[1.15] sm:text-[40px]">
+              Get Custom <span className="text-[#F5A623]">Air Column Bags</span> for Your Products
+            </h2>
+            <p className="mt-3 leading-7 text-white/80">
+              Dpack Shop offers air column bags for online sellers, manufacturers,
+              traders and exporters across Delhi.
+            </p>
+            <p className="mt-2 text-[14px] leading-6 text-white/60">
+              Choose a format that suits your product, cushions it in transit and
+              stores flat until you need it.
+            </p>
+            <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+              {highlightsList.map((item) => (
+                <li key={item} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-[14px] font-semibold">
+                  <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F5A623]">
+                    <Check size={14} />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 border-l-4 border-[#F5A623] pl-4 font-semibold">
+              Ask for a sample before ordering in bulk
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="grid gap-x-3 gap-y-3 rounded-3xl bg-white p-5 text-[#123B5D] shadow-2xl sm:grid-cols-2 sm:p-6">
+            <h3 className="text-[20px] sm:col-span-2">Get a Quotation</h3>
+            <label className="block text-[13px] font-semibold">
+                Name <span className="text-red-600">*</span>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  autoComplete="name"
+                  className={input}
+                />
+              </label>
+            <label className="block text-[13px] font-semibold">
+                Mobile / WhatsApp number <span className="text-red-600">*</span>
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  required
+                  autoComplete="tel"
+                  className={input}
+                />
+              </label>
+            <label className="block text-[13px] font-semibold">
+                Email <span className="text-red-600">*</span>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  autoComplete="email"
+                  className={input}
+                />
+              </label>
+            <label className="block text-[13px] font-semibold">
+                Bag type <span className="text-red-600">*</span>
+                <select
+                  value={product}
+                  onChange={(e) => setProduct(e.target.value)}
+                  required
+                  className={input}
+                >
+                  <option value="">Select bag type</option>
+                  {formats.map(([item]) => (
+                    <option key={item} value={`Air column bag for ${item}`}>
+                      {item}
+                    </option>
+                  ))}
+                  <option value="Air column bag (other)">Other</option>
+                </select>
+              </label>
+            <label className="block text-[13px] font-semibold sm:col-span-2">
+                Message
+                <textarea
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  rows={2}
+                  placeholder="Product size, weight, quantity and PIN code"
+                  className={input}
+                />
+              </label>
+            <button
+              type="submit"
+              disabled={loading}
+              className={`${button} w-full sm:col-span-2 bg-[#F5A623] text-[#081A33] disabled:cursor-not-allowed disabled:opacity-60`}
+            >
+              {loading ? "Sending..." : "Get My Quote →"}
+            </button>
+            <p role="status" className="text-center text-[13px] empty:hidden sm:col-span-2">
+              {status}
+            </p>
+            <p className="text-center text-[13px] text-[#4A5B6D] sm:col-span-2">
+              Call +91-7701988825 or{" "}
+              <a
+                href="https://wa.me/917669988825"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => handleWhatsappClick(tracking)}
+                className="font-semibold text-green-700 underline"
+              >
+                chat on WhatsApp
+              </a>
+            </p>
+          </form>
         </div>
       </section>
 
@@ -244,7 +481,7 @@ export default function AirColumnBagDelhiPage() {
         </div>
       </section>
 
-      <Highlight />
+
 
       {/* WHY */}
       <section className={`${section} bg-white`}>
@@ -327,7 +564,7 @@ export default function AirColumnBagDelhiPage() {
           </p>
         </div>
       </section>
-
+<Clientele/>
       {/* SPECIFICATIONS + PRICE */}
       <section className={`${section} bg-white`}>
         <div className={`${container} grid items-start gap-12 lg:grid-cols-[1.2fr_0.8fr]`}>
@@ -456,7 +693,35 @@ export default function AirColumnBagDelhiPage() {
             Send us your <strong className="text-[#F5A623]">product size, weight, quantity and PIN code</strong>.
             We will help you pick a suitable format for your product.
           </p>
-          <ContactButtons className="mt-8 justify-center" showEmail />
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap justify-center">
+            <a
+              href="https://wa.me/917669988825"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => handleWhatsappClick(tracking)}
+              className={`${button} bg-[#25D366] text-[#081A33]`}
+            >
+              <FaWhatsapp size={20} aria-hidden="true" />
+              <span>
+                WhatsApp: <span className="whitespace-nowrap">+91-7669988825</span>
+              </span>
+            </a>
+            <a
+              href="tel:+917701988825"
+              onClick={() => handleCallClick(tracking)}
+              className={`${button} bg-[#F5A623] text-[#081A33]`}
+            >
+              <Phone size={18} aria-hidden="true" />
+              Call: +91-7701988825
+            </a>
+            <a
+              href="mailto:dpacksolutionindia@gmail.com"
+              className={`${button} border border-white/30 text-white`}
+            >
+              <Mail size={18} aria-hidden="true" />
+              Email: dpacksolutionindia@gmail.com
+            </a>
+          </div>
         </div>
       </section>
     </div>

@@ -10,9 +10,6 @@ import CartDrawer from "@/components/CartDrawer";
 import LenisScroll from "@/components/Smooth";
 
 
-/* =========================================================
-   FONTS
-========================================================= */
 const urbanist = Urbanist({
   subsets: ["latin"],
   variable: "--font-urbanist",
@@ -25,9 +22,6 @@ const workSans = Work_Sans({
   display: "swap",
 });
 
-/* =========================================================
-   METADATA
-========================================================= */
 export const metadata = {
   title: "Inflatable Packaging Manufacturer & Importer | D Pack",
   description: "D Pack is a trusted manufacturer and importer of Air Cushion Bags, Dunnage Air Bags, Air Column Bags and inflatable packaging solutions.",
