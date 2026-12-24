@@ -178,7 +178,7 @@ export default function ProductEditorial() {
               />
             </div>
           </Link>
-
+ 
           {/* Horizontal line */}
 
           <div className="hidden h-px flex-1 bg-[#123B5D]/30 sm:block" />
