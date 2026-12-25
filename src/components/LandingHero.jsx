@@ -14,23 +14,23 @@ export default function LandingHero() {
     <section className="w-full overflow-hidden bg-white">
       {/* The container lets desktop text scale with the artwork (cqw units) */}
       <div className="relative mx-auto max-w-[1920px] [container-type:inline-size]">
-        {/* Desktop height is set here: 12/5 is lean, 16/9 was the original */}
-        <div className="flex flex-col lg:block lg:aspect-[12/5]">
+        {/* Mobile: image first, then content. Desktop height: 12/5 is lean, 16/9 was the original */}
+        <div className="flex flex-col-reverse lg:block lg:aspect-[12/5]">
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, x: -24 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 px-5 pb-3 pt-6 sm:px-8 lg:absolute lg:inset-y-0 lg:left-[3.9cqw] lg:flex lg:flex-col lg:justify-center lg:p-0"
+            className="relative z-10 px-5 pb-6 pt-3 sm:px-8 lg:absolute lg:inset-y-0 lg:left-[3.9cqw] lg:flex lg:flex-col lg:justify-center lg:p-0"
           >
-            <h1 className="text-[30px] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#0B2341] sm:text-[44px] lg:text-[3.8cqw] ">
-              <span className="block lg:whitespace-nowrap font-bold">Bulk Packaging</span>
-              <span className="block lg:whitespace-nowrap font-bold">Air Bags &amp; Gap Fillers</span>
-              <span className="block text-[#FF5A00] lg:whitespace-nowrap font-bold">
+            <h1 className="text-[30px] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#0B2341] sm:text-[44px] lg:text-[3.8cqw]">
+              <span className="block font-bold lg:whitespace-nowrap">Bulk Packaging</span>
+              <span className="block font-bold lg:whitespace-nowrap">Air Bags &amp; Gap Fillers</span>
+              <span className="block font-bold text-[#FF5A00] lg:whitespace-nowrap">
                 Manufacturer &amp; Supplier
               </span>
             </h1>
 
-            <p className="mt-3 max-w-[560px] text-[15px] leading-[1.4] text-[#24354F] sm:text-[18px] lg:mt-[1cqw] lg:max-w-[40cqw] lg:text-[1.55cqw] font-semibold">
+            <p className="mt-3 max-w-[560px] text-[15px] font-semibold leading-[1.4] text-[#24354F] sm:text-[18px] lg:mt-[1cqw] lg:max-w-[40cqw] lg:text-[1.55cqw]">
               Protect Your Products During Storage &amp; Transportation with
               Reliable Bulk Packaging Solutions.
             </p>
@@ -39,7 +39,7 @@ export default function LandingHero() {
               {features.map((item) => (
                 <li
                   key={item}
-                  className="flex items-center gap-2 whitespace-nowrap rounded-full border border-[#AEB9CC] bg-white/70 px-3 py-1.5 text-[13px] text-[#14284A] lg:gap-[0.5cqw] lg:px-[0.8cqw] lg:py-[0.4cqw] lg:text-[1.15cqw] font-semibold"
+                  className="flex items-center gap-2 whitespace-nowrap rounded-full border border-[#AEB9CC] bg-white/70 px-3 py-1.5 text-[13px] font-semibold text-[#14284A] lg:gap-[0.5cqw] lg:px-[0.8cqw] lg:py-[0.4cqw] lg:text-[1.15cqw]"
                 >
                   <Check aria-hidden="true" strokeWidth={3} className="h-[1.1em] w-[1.1em] text-[#22A652]" />
                   {item}
@@ -55,12 +55,12 @@ export default function LandingHero() {
                 Get your best quote
                 <ArrowRight aria-hidden="true" size={16} />
               </Link>
-              <Link
+              {/* <Link
                 href="/products"
                 className="rounded-full border border-[#0B2341]/30 bg-white/70 px-5 py-[9px] text-[14px] font-bold text-[#0B2341] transition-colors hover:border-[#0B2341]"
               >
                 Shop products
-              </Link>
+              </Link> */}
             </div>
           </motion.div>
 
@@ -75,7 +75,7 @@ export default function LandingHero() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-white to-transparent lg:hidden"
+              className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white to-transparent lg:hidden"
             />
           </div>
         </div>

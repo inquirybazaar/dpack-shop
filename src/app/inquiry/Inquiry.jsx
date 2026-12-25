@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState, useEffect } from "react";
+import axios from "axios";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -28,6 +29,7 @@ import PromoBanners from "@/components/Banner";
 import AboutUs from "../about-us/AboutUs";
 import Testimonials from "@/components/Testimonials";
 import LandingAbout from "@/components/LandingAbout";
+import LandingAirBagSizes from "@/components/LandingAirBagSizes";
 const gapFillerProducts = [
     {
         id: 1,
@@ -153,36 +155,45 @@ const gapFillerProducts = [
 
 const sizes = [...new Set(gapFillerProducts.map((item) => item.size))];
 
+const productOptions = [
+    ...sizes.map((size) => `Gap Filler ${size}`),
+    "Air Bags",
+    "Other",
+];
+
+// Replace with your own modal artwork (a portrait image works best)
+const QUOTE_MODAL_IMAGE =
+    "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee";
+
+const inputClass =
+    "w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623] focus:ring-2 focus:ring-[#F5A623]/30";
+
 export default function Inquiry() {
     const [search, setSearch] = useState("");
     const [selectedSizes, setSelectedSizes] = useState([]);
     const [sortBy, setSortBy] = useState("default");
     const [mobileFilter, setMobileFilter] = useState(false);
     const [name, setName] = useState("");
-    const [company, setCompany] = useState("");
     const [phone, setPhone] = useState("");
-    const [place, setPlace] = useState("");
+    const [product, setProduct] = useState("");
     const [email, setEmail] = useState("");
     const [message, setMessage] = useState("");
     const [loading, setLoading] = useState(false);
     const [status, setStatus] = useState("");
+    const [quoteOpen, setQuoteOpen] = useState(false);
 
-    const handleSubmit = async (event) => {
-        event.preventDefault();
+    // Shared by the quote section form and the modal form
+    const handleSubmit = async (e) => {
+        e.preventDefault();
 
-        const digitsOnlyPhone = phone.replace(/\D/g, "");
-        const normalizedPhone =
-            digitsOnlyPhone.length === 12 && digitsOnlyPhone.startsWith("91")
-                ? digitsOnlyPhone.slice(2)
-                : digitsOnlyPhone;
+        const digits = phone.replace(/\D/g, "");
+        const mobile =
+            digits.length === 12 && digits.startsWith("91")
+                ? digits.slice(2)
+                : digits;
 
-        if (!/^\d{10}$/.test(normalizedPhone)) {
+        if (!/^\d{10}$/.test(mobile)) {
             setStatus("Please enter a valid 10-digit mobile number.");
-            return;
-        }
-
-        if (!name.trim()) {
-            setStatus("Please enter your name.");
             return;
         }
 
@@ -190,42 +201,101 @@ export default function Inquiry() {
         setStatus("Sending...");
 
         try {
-            const response = await fetch("/api/contact-enquiry", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    name: name.trim(),
-                    company: company.trim(),
-                    phone: normalizedPhone,
-                    place: place.trim(),
-                    email: email.trim(),
-                    message: message.trim(),
-                }),
-            });
+            const websiteUrl = window.location.hostname + window.location.pathname;
+            const formData = {
+                platform: websiteUrl,
+                platformEmail: "dpacksolutionindia@gmail.com",
+                supplierToken: "6a266629a0e54917311a8ce5",
+                name,
+                phone,
+                email,
+                place: "N/A",
+                product,
+                message,
+            };
 
-            const result = await response.json().catch(() => null);
+            const { data } = await axios.post(
+                "https://brandbnalo.com/api/form/add",
+                formData
+            );
 
-            if (!response.ok || !result?.success) {
-                throw new Error(
-                    result?.error || result?.message || "Submission failed."
-                );
+            if (data?.success) {
+                setStatus("✅ Enquiry sent successfully!");
+                setLoading(false);
+
+                const whatsappText = `Hi, I am ${name}.
+
+Email: ${email}
+Product: ${product}
+
+Message: ${message}
+
+Contact: ${phone}`;
+
+                const waUrl = `https://wa.me/917669988825?text=${encodeURIComponent(
+                    whatsappText
+                )}`;
+
+                setTimeout(() => {
+                    window.open(waUrl, "_blank");
+                }, 1000);
+
+                setName("");
+                setEmail("");
+                setPhone("");
+                setProduct("");
+                setMessage("");
+            } else {
+                setStatus("❌ Failed to send. Please try again.");
+                setLoading(false);
             }
-
-            setStatus("Your enquiry has been submitted successfully!");
-
-            setName("");
-            setCompany("");
-            setPhone("");
-            setPlace("");
-            setEmail("");
-            setMessage("");
-
         } catch (error) {
-            setStatus(error.message || "Please try again later.");
-        } finally {
+            console.log(error);
+            setStatus("❌ Server error. Try again later.");
             setLoading(false);
         }
     };
+
+    // Open the modal from any "Get Quote" button or link, including those
+    // inside child components (LandingHero, GapFillerSizes, etc.)
+    useEffect(() => {
+        const handleQuoteClick = (e) => {
+            const trigger = e.target.closest?.("button, a, [data-quote]");
+            if (!trigger) return;
+
+            const isQuoteTrigger =
+                trigger.hasAttribute("data-quote") ||
+                /(get|request)\s+(a\s+)?(free\s+)?quote/i.test(trigger.textContent);
+            if (!isQuoteTrigger) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+            setStatus("");
+            setQuoteOpen(true);
+        };
+
+        window.addEventListener("click", handleQuoteClick, true);
+        return () => window.removeEventListener("click", handleQuoteClick, true);
+    }, []);
+
+    // Lock background scroll and close the modal on Escape
+    useEffect(() => {
+        if (!quoteOpen) return;
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        const handleEscape = (e) => {
+            if (e.key === "Escape") setQuoteOpen(false);
+        };
+
+        window.addEventListener("keydown", handleEscape);
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener("keydown", handleEscape);
+        };
+    }, [quoteOpen]);
 
     // Prevent background scrolling when mobile filter is open
     useEffect(() => {
@@ -405,12 +475,101 @@ export default function Inquiry() {
         </div>
     );
 
+    // Reusable enquiry form (called as a function so inputs keep focus)
+    const renderEnquiryForm = () => (
+        <>
+            <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <input
+                    type="text"
+                    placeholder="Your Name *"
+                    aria-label="Your name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                    className={inputClass}
+                />
+
+                <input
+                    type="tel"
+                    placeholder="Mobile Number *"
+                    aria-label="Mobile number"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value.replace(/[^\d+]/g, "").slice(0, 13))}
+                    required
+                    maxLength={13}
+                    className={inputClass}
+                />
+
+                <input
+                    type="email"
+                    placeholder="Email Address"
+                    aria-label="Email address"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className={inputClass}
+                />
+
+                <select
+                    aria-label="Product"
+                    value={product}
+                    onChange={(e) => setProduct(e.target.value)}
+                    required
+                    className={inputClass}
+                >
+                    <option value="" disabled>
+                        Select Product *
+                    </option>
+                    {productOptions.map((option) => (
+                        <option key={option} value={option}>
+                            {option}
+                        </option>
+                    ))}
+                </select>
+
+                <textarea
+                    rows={3}
+                    placeholder="Your Requirement..."
+                    aria-label="Your requirement"
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    className={`${inputClass} resize-none sm:col-span-2`}
+                />
+
+                <button
+                    type="submit"
+                    disabled={loading}
+                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#F5A623] px-4 py-4 text-sm font-bold uppercase tracking-wide text-[#102A43] transition hover:bg-[#102A43] hover:text-white disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2"
+                >
+                    {loading ? "Sending..." : "Send Enquiry"}
+                    <ArrowUpRight size={18} />
+                </button>
+            </form>
+
+            <p
+                role="status"
+                aria-live="polite"
+                className={`mt-4 text-center text-xs ${
+                    !status
+                        ? "text-gray-500"
+                        : status.includes("successfully")
+                            ? "text-green-600"
+                            : status === "Sending..."
+                                ? "text-blue-600"
+                                : "text-red-600"
+                }`}
+            >
+                {status || "Your information is safe with us."}
+            </p>
+        </>
+    );
+
     return (
         <main className="min-h-screen bg-[#f8f9fb]">
             {/* Products Section */}
-            <section className="mx-auto max-w-[1700px]  lg:py-2">
+            <section className="mx-auto max-w-[1700px] lg:py-12">
                 <LandingHero />
                 <GapFillerSizes />
+                <LandingAirBagSizes/>
                 <Clientele />
                 <Categories />
                 <PromoBanners />
@@ -455,92 +614,61 @@ export default function Inquiry() {
                             </p>
                         </div>
 
-                        <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <input
-                                type="text"
-                                placeholder="Your Name *"
-                                aria-label="Your name"
-                                value={name}
-                                onChange={(e) => setName(e.target.value)}
-                                required
-                                className="w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623] focus:ring-2 focus:ring-[#F5A623]/30"
-                            />
-
-                            <input
-                                type="tel"
-                                placeholder="Mobile Number *"
-                                aria-label="Mobile number"
-                                value={phone}
-                                onChange={(e) => setPhone(e.target.value.replace(/[^\d+]/g, "").slice(0, 13))}
-                                required
-                                maxLength={13}
-                                className="w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623] focus:ring-2 focus:ring-[#F5A623]/30"
-                            />
-
-                            <input
-                                type="email"
-                                placeholder="Email Address"
-                                aria-label="Email address"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                className="w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623] focus:ring-2 focus:ring-[#F5A623]/30"
-                            />
-
-                            <input
-                                type="text"
-                                placeholder="Company Name"
-                                aria-label="Company name"
-                                value={company}
-                                onChange={(e) => setCompany(e.target.value)}
-                                className="w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623] focus:ring-2 focus:ring-[#F5A623]/30"
-                            />
-
-                            <input
-                                type="text"
-                                placeholder="City / Delivery Location"
-                                aria-label="City or delivery location"
-                                value={place}
-                                onChange={(e) => setPlace(e.target.value)}
-                                className="w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623] focus:ring-2 focus:ring-[#F5A623]/30 sm:col-span-2"
-                            />
-
-                            <textarea
-                                rows={3}
-                                placeholder="Your Requirement..."
-                                aria-label="Your requirement"
-                                value={message}
-                                onChange={(e) => setMessage(e.target.value)}
-                                className="w-full min-w-0 resize-none rounded-lg border border-gray-300 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623] focus:ring-2 focus:ring-[#F5A623]/30 sm:col-span-2"
-                            />
-
-                            <button
-                                type="submit"
-                                disabled={loading}
-                                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#F5A623] px-4 py-4 text-sm font-bold uppercase tracking-wide text-[#102A43] transition hover:bg-[#102A43] hover:text-white disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2"
-                            >
-                                {loading ? "Sending..." : "Send Enquiry"}
-                                <ArrowUpRight size={18} />
-                            </button>
-                        </form>
-
-                        <p
-                            role="status"
-                            aria-live="polite"
-                            className={`mt-4 text-center text-xs ${
-                                !status
-                                    ? "text-gray-500"
-                                    : status.includes("successfully")
-                                        ? "text-green-600"
-                                        : status === "Sending..."
-                                            ? "text-blue-600"
-                                            : "text-red-600"
-                            }`}
-                        >
-                            {status || "Your information is safe with us."}
-                        </p>
+                        {renderEnquiryForm()}
                     </div>
                 </div>
             </section>
+            {/* Quote Modal */}
+            {quoteOpen && (
+                <div
+                    className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 p-3 sm:p-6"
+                    onMouseDown={(e) => {
+                        if (e.target === e.currentTarget) setQuoteOpen(false);
+                    }}
+                >
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="quote-modal-title"
+                        className="relative grid max-h-[92dvh] w-full max-w-4xl grid-rows-[minmax(0,1fr)] overflow-hidden rounded-2xl shadow-2xl md:grid-cols-2 md:bg-white"
+                    >
+                        {/* Image: background on mobile, left column from md up */}
+                        <div className="absolute inset-0 md:relative md:inset-auto md:min-h-[560px]">
+                            <Image
+                                src={QUOTE_MODAL_IMAGE}
+                                alt=""
+                                fill
+                                unoptimized
+                                className="object-cover"
+                            />
+                            <div className="absolute inset-0 bg-[#102A43]/60 md:hidden" />
+                        </div>
+
+                        <button
+                            type="button"
+                            autoFocus
+                            onClick={() => setQuoteOpen(false)}
+                            aria-label="Close quote form"
+                            className="absolute right-3 top-3 z-20 rounded-full bg-white p-2 text-[#102A43] shadow-md hover:bg-gray-100"
+                        >
+                            <X size={18} />
+                        </button>
+
+                        {/* Form */}
+                        <div className="relative z-10 min-h-0 overflow-y-auto p-3 pt-16 md:p-8">
+                            <div className="rounded-xl bg-white/90 p-4 backdrop-blur-sm md:bg-transparent md:p-0 md:backdrop-blur-none">
+                                <h3 id="quote-modal-title" className="text-2xl font-bold text-[#102A43]">
+                                    Get a Quote
+                                </h3>
+                                <p className="mb-5 mt-2 text-sm leading-relaxed text-gray-600">
+                                    Share your requirement and our team will get in touch about pricing.
+                                </p>
+                                {renderEnquiryForm()}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
         </main>
     );
 }
