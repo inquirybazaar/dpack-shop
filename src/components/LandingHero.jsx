@@ -74,12 +74,12 @@ export default function LandingHero() {
           className="relative h-[420px] min-w-0 overflow-hidden rounded-[10px] bg-[#DCE9ED] shadow-[0_14px_40px_rgba(18,59,93,0.10)] sm:h-[588px]"
         >
           <Image
-            src="https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee"
+            src="/about_landing.png"
             alt="D PACK air cushion gap filler"
             fill
             unoptimized
             priority
-            className="object-fill"
+            className="object-cover"
           />
         </motion.div>
       </div>
