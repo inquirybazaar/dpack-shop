@@ -184,9 +184,8 @@ function Steps({ title, steps, children }) {
   return (
     <div
       ref={ref}
-      className={`h-full transition-all duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
-      }`}
+      className={`h-full transition-all duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${visible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
+        }`}
     >
       <div className="group relative h-full overflow-hidden rounded-3xl border border-[#123B5D]/10 bg-gradient-to-br from-white to-[#EEF4FA] p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#123B5D]/10 motion-reduce:transform-none sm:p-9">
         {/* amber bar that sweeps across on hover */}
@@ -202,18 +201,16 @@ function Steps({ title, steps, children }) {
             <li
               key={step}
               style={{ transitionDelay: `${300 + index * 200}ms` }}
-              className={`relative flex gap-4 transition-all duration-500 motion-reduce:translate-x-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
-                visible ? "translate-x-0 opacity-100" : "-translate-x-6 opacity-0"
-              }`}
+              className={`relative flex gap-4 transition-all duration-500 motion-reduce:translate-x-0 motion-reduce:opacity-100 motion-reduce:transition-none ${visible ? "translate-x-0 opacity-100" : "-translate-x-6 opacity-0"
+                }`}
             >
               {/* connecting line between numbers */}
               {index < steps.length - 1 && (
                 <span
                   aria-hidden="true"
                   style={{ transitionDelay: `${500 + index * 200}ms` }}
-                  className={`absolute -bottom-5 left-[17px] top-9 w-0.5 origin-top bg-[#F5A623]/50 transition-transform duration-500 motion-reduce:scale-y-100 motion-reduce:transition-none ${
-                    visible ? "scale-y-100" : "scale-y-0"
-                  }`}
+                  className={`absolute -bottom-5 left-[17px] top-9 w-0.5 origin-top bg-[#F5A623]/50 transition-transform duration-500 motion-reduce:scale-y-100 motion-reduce:transition-none ${visible ? "scale-y-100" : "scale-y-0"
+                    }`}
                 />
               )}
               <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#123B5D] text-[15px] font-semibold text-[#F5A623] ring-4 ring-[#123B5D]/5 transition-colors duration-300 group-hover:bg-[#F5A623] group-hover:text-[#081A33]">
@@ -311,48 +308,48 @@ Contact: ${phone}`;
       <section className="bg-[#EEF4FA] text-[#123B5D]">
         <div className="mx-auto grid w-full max-w-[90%] items-center gap-8 px-4 py-8 sm:px-6 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-10 lg:px-8">
           {/* Text content */}
-    <div>
-  <h1 className="text-[44px] leading-[1.08] sm:text-[66px] lg:-mt-2">
-    Air Column Bag
-    <br />
-    in <span className="text-[#D98C00]">Delhi</span>
-  </h1>
-  <h2 className="mt-5 text-[24px] leading-snug sm:text-[20px]">
-    Air Column Bag in Delhi for Safe Product Packaging
-  </h2>
-  <p className={`mt-5 max-w-[620px] ${body} !text-[17px] !leading-relaxed sm:!text-[19px]`}>
-    One broken bottle or cracked screen can mean a return, a
-    replacement cost and an unhappy customer. Dpack Shop offers{" "}
-    <Link href="/" className="font-semibold text-[#A66B00] underline underline-offset-4">
-      air column bags
-    </Link>{" "}
-    in Delhi for online sellers, manufacturers, traders and exporters
-    who want their products to arrive in good shape.
-  </p>
-  <p className={`mt-4 max-w-[620px] ${body} !text-[17px] !leading-relaxed sm:!text-[19px]`}>
-    Each bag is made of connected air columns that wrap around your
-    product and cushion it against bumps, drops and pressure during
-    transit. 
-  </p>
+          <div>
+            <h1 className="text-[44px] leading-[1.08] sm:text-[66px] lg:-mt-2">
+              Air Column Bag
+              <br />
+              in <span className="text-[#D98C00]">Delhi</span>
+            </h1>
+            <h2 className="mt-5 text-[24px] leading-snug sm:text-[20px]">
+              Air Column Bag in Delhi for Safe Product Packaging
+            </h2>
+            <p className={`mt-5 max-w-[620px] ${body} !text-[17px] !leading-relaxed sm:!text-[19px]`}>
+              One broken bottle or cracked screen can mean a return, a
+              replacement cost and an unhappy customer. Dpack Shop offers{" "}
+              <Link href="/" className="font-semibold text-[#A66B00] underline underline-offset-4">
+                air column bags
+              </Link>{" "}
+              in Delhi for online sellers, manufacturers, traders and exporters
+              who want their products to arrive in good shape.
+            </p>
+            <p className={`mt-4 max-w-[620px] ${body} !text-[17px] !leading-relaxed sm:!text-[19px]`}>
+              Each bag is made of connected air columns that wrap around your
+              product and cushion it against bumps, drops and pressure during
+              transit.
+            </p>
 
-  {/* Buttons: stacked on mobile, side by side from sm up */}
-  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-    <a
-      href="#products"
-      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-none bg-[#123B5D] px-8 text-[14px] font-semibold text-white transition-colors hover:bg-[#081A33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]"
-    >
-      Explore Products
-      <ArrowRight size={18} aria-hidden="true" />
-    </a>
-    <a
-      href="#quote"
-      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-none bg-[#F5A623] px-8 text-[14px] font-semibold text-white transition-colors hover:bg-[#D98C00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123B5D]"
-    >
-      Get a Quote
-      <ArrowRight size={18} aria-hidden="true" />
-    </a>
-  </div>
-</div>
+            {/* Buttons: stacked on mobile, side by side from sm up */}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                href="#products"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-none bg-[#123B5D] px-8 text-[14px] font-semibold text-white transition-colors hover:bg-[#081A33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]"
+              >
+                Explore Products
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+              <a
+                href="#quote"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-none bg-[#F5A623] px-8 text-[14px] font-semibold text-white transition-colors hover:bg-[#D98C00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123B5D]"
+              >
+                Get a Quote
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
 
           {/* Image: on top for mobile, on the right for desktop */}
           <div className="order-first lg:order-none">
@@ -493,62 +490,62 @@ Contact: ${phone}`;
       </section>
 
       {/* WHAT IS */}
-<section className="py-12">
-  <div className="mx-auto grid w-full max-w-[90%] items-start gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-    <Photo
-      src="/13%20(4).webp"
-      alt="Air column roll with inflated air columns"
-      sizes="(max-width: 1024px) 100vw, 50vw"
-    />
-    <div>
-      <Heading>What Is an Air Column Bag?</Heading>
-      <p className="mt-6 text-[18px] leading-8 text-[#4A5B6D]">
-        An air column bag is an inflatable protective wrap made of
-        connected air chambers. A one-way valve holds the air inside each
-        column. If one column is punctured, the others can stay inflated
-        and keep cushioning your product.
-      </p>
-      <p className="mt-4 text-[18px] leading-8 text-[#4A5B6D]">
-        The bags are supplied flat, so they take up very little space in
-        your store or warehouse. When you are ready to pack, inflate the
-        bag with a suitable pump, place your item inside or wrap it
-        around the product, and put it in the carton.
-      </p>
-      <p className="mt-4 text-[18px] leading-8 text-[#4A5B6D]">
-        They are a good choice for glass bottles, jars, cosmetics,
-        electronics and other fragile goods. Because the air columns add
-        cushioning without much weight, they can reduce the need for
-        loose fillers and help keep your packing neat and quick.
-      </p>
+      <section className="py-12">
+        <div className="mx-auto grid w-full max-w-[90%] items-start gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <Photo
+            src="/13%20(4).webp"
+            alt="Air column roll with inflated air columns"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+          />
+          <div>
+            <Heading>What Is an Air Column Bag?</Heading>
+            <p className="mt-6 text-[18px] leading-8 text-[#4A5B6D]">
+              An air column bag is an inflatable protective wrap made of
+              connected air chambers. A one-way valve holds the air inside each
+              column. If one column is punctured, the others can stay inflated
+              and keep cushioning your product.
+            </p>
+            <p className="mt-4 text-[18px] leading-8 text-[#4A5B6D]">
+              The bags are supplied flat, so they take up very little space in
+              your store or warehouse. When you are ready to pack, inflate the
+              bag with a suitable pump, place your item inside or wrap it
+              around the product, and put it in the carton.
+            </p>
+            <p className="mt-4 text-[18px] leading-8 text-[#4A5B6D]">
+              They are a good choice for glass bottles, jars, cosmetics,
+              electronics and other fragile goods. Because the air columns add
+              cushioning without much weight, they can reduce the need for
+              loose fillers and help keep your packing neat and quick.
+            </p>
 
-      <div className="mt-8 flex max-w-[420px] gap-3">
-        <a
-          href="https://wa.me/917669988825"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => handleWhatsappClick(tracking)}
-          aria-label="WhatsApp +91-7669988825"
-          className={`${heroButton} bg-[#25D366]`}
-        >
-          <FaWhatsapp size={18} aria-hidden="true" />
-          WhatsApp
-          <ArrowRight size={18} aria-hidden="true" />
-        </a>
-        <a
-          href="tel:+917701988825"
-          onClick={() => handleCallClick(tracking)}
-          aria-label="Call +91-7701988825"
-          className={`${heroButton} bg-[#F5A623]`}
-        >
-          <Phone size={18} aria-hidden="true" />
-          Call Now
-          <ArrowRight size={18} aria-hidden="true" />
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-   <div id="products" className="scroll-mt-24">
+            <div className="mt-8 flex max-w-[420px] gap-3">
+              <a
+                href="https://wa.me/917669988825"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => handleWhatsappClick(tracking)}
+                aria-label="WhatsApp +91-7669988825"
+                className={`${heroButton} bg-[#25D366]`}
+              >
+                <FaWhatsapp size={18} aria-hidden="true" />
+                WhatsApp
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+              <a
+                href="tel:+917701988825"
+                onClick={() => handleCallClick(tracking)}
+                aria-label="Call +91-7701988825"
+                className={`${heroButton} bg-[#F5A623]`}
+              >
+                <Phone size={18} aria-hidden="true" />
+                Call Now
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div id="products" className="scroll-mt-24">
         <Categories />
       </div>
       {/* WHY */}
@@ -572,7 +569,7 @@ Contact: ${phone}`;
         </div>
       </section>
 
-   
+
 
       {/* FORMATS */}
       <section className={section}>
@@ -607,11 +604,10 @@ Contact: ${phone}`;
                   {row.map((cell, index) => (
                     <td
                       key={cell}
-                      className={`block py-1.5 md:table-cell md:px-5 md:py-4 md:align-top ${
-                        index === 0
+                      className={`block py-1.5 md:table-cell md:px-5 md:py-4 md:align-top ${index === 0
                           ? "text-[17px] font-semibold"
                           : "text-[15px] text-[#4A5B6D]"
-                      }`}
+                        }`}
                     >
                       {index > 0 && (
                         <span
@@ -740,20 +736,20 @@ Contact: ${phone}`;
       </section>
 
       {/* FAQ */}
-  <section className="w-full px-4 py-14 sm:px-6 sm:py-20 lg:px-[calc(5%+2rem)]">
-  <Heading>Frequently Asked Questions</Heading>
-  <div className="mt-8 space-y-3">
-    {faqs.map(([question, answer]) => (
-      <details key={question} className="group rounded-2xl border border-[#123B5D]/10 bg-white">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
-          <h3 className="text-[18px]">{question}</h3>
-          <Plus size={20} className="shrink-0 text-[#D98C00] transition-transform group-open:rotate-45" aria-hidden="true" />
-        </summary>
-        <p className={`px-5 pb-5 ${body}`}>{answer}</p>
-      </details>
-    ))}
-  </div>
-</section>
+      <section className="w-full px-4 py-14 sm:px-6 sm:py-20 lg:px-[calc(5%+2rem)]">
+        <Heading>Frequently Asked Questions</Heading>
+        <div className="mt-8 space-y-3">
+          {faqs.map(([question, answer]) => (
+            <details key={question} className="group rounded-2xl border border-[#123B5D]/10 bg-white">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
+                <h3 className="text-[18px]">{question}</h3>
+                <Plus size={20} className="shrink-0 text-[#D98C00] transition-transform group-open:rotate-45" aria-hidden="true" />
+              </summary>
+              <p className={`px-5 pb-5 ${body}`}>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
 
       {/* QUOTE */}
       <section id="quote" className="scroll-mt-24 bg-[#123B5D] py-14 text-center text-white sm:py-20">

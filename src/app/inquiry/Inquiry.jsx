@@ -20,6 +20,11 @@ import {
 } from "lucide-react";
 import { FaFacebook, FaInstagram, FaWhatsapp, FaYoutube } from "react-icons/fa";
 import { handleCallClick, handleWhatsappClick } from "@/lib/track";
+import LandingHero from "@/components/LandingHero";
+import GapFillerSizes from "@/components/GapFillerSizes";
+import Clientele from "../cart/Clientele";
+import Categories from "@/components/Categories";
+import PromoBanners from "@/components/Banner";
 const gapFillerProducts = [
     {
         id: 1,
@@ -400,24 +405,20 @@ export default function Inquiry() {
     return (
         <main className="min-h-screen bg-[#f8f9fb]">
             {/* Products Section */}
-            <section className="mx-auto max-w-[1700px] px-2 py-8 sm:px-8 lg:py-12">
+            <section className="mx-auto max-w-[1700px]  lg:py-12">
+<LandingHero/>
+                {/* <div className="grid items-start gap-5 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)]">
 
-                <div className="grid items-start gap-5 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)]">
-
-                    {/* Desktop Filter Sidebar */}
                     <aside className="sticky top-5 hidden rounded-2xl border border-gray-200 bg-white p-5 lg:block">
                         {renderFilters()}
                     </aside>
 
-                    {/* Main Products Area */}
                     <div className="min-w-0">
 
-                        {/* Search and Sorting */}
                         <div className="mb-6 rounded-xl border border-gray-200 bg-white p-4">
 
                             <div className="flex flex-col gap-3 sm:flex-row">
 
-                                {/* Search Input */}
                                 <div className="relative flex-1">
                                     <Search
                                         size={19}
@@ -449,7 +450,6 @@ export default function Inquiry() {
 
                                 <div className="flex gap-3">
 
-                                    {/* Mobile Filter Button */}
                                     <button
                                         type="button"
                                         onClick={() => setMobileFilter(true)}
@@ -466,7 +466,6 @@ export default function Inquiry() {
                                         )}
                                     </button>
 
-                                    {/* Sorting */}
                                     <select
                                         aria-label="Sort products"
                                         value={sortBy}
@@ -498,7 +497,6 @@ export default function Inquiry() {
                                 </div>
                             </div>
 
-                            {/* Product Count */}
                             <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-4">
                                 <p className="text-sm text-gray-500">
                                     Showing{" "}
@@ -520,7 +518,6 @@ export default function Inquiry() {
                             </div>
                         </div>
 
-                        {/* Active Filters */}
                         {selectedSizes.length > 0 && (
                             <div className="mb-5 flex flex-wrap gap-2">
                                 {selectedSizes.map((size) => (
@@ -537,7 +534,6 @@ export default function Inquiry() {
                             </div>
                         )}
 
-                        {/* Product Grid */}
                         {filteredProducts.length > 0 ? (
                             <div className="grid sm:gap-3 gap-2 grid-cols-2 xl:grid-cols-4">
                                 {filteredProducts.map((product) => (
@@ -546,7 +542,6 @@ export default function Inquiry() {
                                         className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
                                     >
 
-                                        {/* Product Image */}
                                         <Link
                                             href={`${product.slug}`}
                                             className="relative block aspect-[4/4] overflow-hidden bg-[#f5f6f8]"
@@ -560,13 +555,11 @@ export default function Inquiry() {
                                                 unoptimized
                                             />
 
-                                            {/* Size Label */}
                                             <span className="absolute left-1 top-1 sm:left-3 sm:top-3 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700">
                                                 {product.size}
                                             </span>
                                         </Link>
 
-                                        {/* Product Details */}
                                         <div className="flex flex-1 flex-col sm:p-4 p-2">
                                             <span className="mb-1 sm:block hidden text-[10px] font-semibold uppercase tracking-widest text-gray-400">
                                                 Air Cushion Gap Filler
@@ -581,7 +574,6 @@ export default function Inquiry() {
                                                 </h2>
                                             </Link>
 
-                                            {/* Specifications */}
                                             <div className="mb-2 hidden sm:grid grid-cols-2 divide-x divide-gray-200 rounded-lg border border-gray-200 bg-gray-50">
 
                                                 <div className="p-3">
@@ -607,7 +599,6 @@ export default function Inquiry() {
                                                 </div>
                                             </div>
 
-                                            {/* Inquiry Button */}
                                             <div className="flex items-center gap-2">
                                                 <Link href={`${product.slug}`}
                                                     className="mt-auto sm:flex hidden w-full items-center justify-center gap-2 rounded-lg bg-[var(--primary,#102A43)] p-2 sm:px-4 sm:py-3.5 text-sm font-medium text-white transition-all duration-300 hover:opacity-90"
@@ -633,16 +624,13 @@ export default function Inquiry() {
                                         </div>
                                     </article>
                                 ))}
-                                {/* Contact CTA Card */}
                                 <article className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-gray-200 bg-[#102A43] p-3 sm:p-5 text-white min-h-full">
 
-                                    {/* Decorative Background */}
                                     <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/5" />
                                     <div className="absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-white/5" />
 
                                     <div className="relative z-10">
 
-                                        {/* Icon */}
                                         <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-white/10">
                                             <MessageCircle size={25} />
                                         </div>
@@ -660,7 +648,6 @@ export default function Inquiry() {
                                             Connect with our team for product details and customized solutions.
                                         </p>
 
-                                        {/* Contact Buttons */}
                                         <div className="mt-4 space-y-3">
 
                                             <a
@@ -690,7 +677,6 @@ export default function Inquiry() {
                                         </div>
                                     </div>
 
-                                    {/* Social Media */}
                                     <div className="relative sm:block hidden z-10 mt-5 border-t border-white/20 pt-4">
 
                                         <p className="mb-2 text-xs font-medium text-gray-300">
@@ -736,7 +722,6 @@ export default function Inquiry() {
                             </div>
                         ) : (
 
-                            /* Empty State */
                             <div className="flex min-h-[400px] flex-col items-center justify-center rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center">
 
                                 <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-gray-100">
@@ -765,9 +750,12 @@ export default function Inquiry() {
                             </div>
                         )}
                     </div>
-                </div>
+                </div> */}
 
-
+<GapFillerSizes/>
+<Clientele/>
+<Categories/>
+<PromoBanners/>
                 {/* Quick Enquiry Form Card */}
                 <article className="flex flex-col mt-5 overflow-hidden rounded-2xl bg-[#102A43] p-4 sm:p-5 text-white">
 
