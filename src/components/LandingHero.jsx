@@ -66,7 +66,7 @@ export default function LandingHero() {
 
           <div className="relative aspect-[16/10] w-full sm:aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto">
             <Image
-              src="/about_landing_new.png"
+              src="/inquiry_new.png"
               alt="D PACK air column bag around a wine bottle, air pillows and a film roll in a warehouse"
               fill
               priority
