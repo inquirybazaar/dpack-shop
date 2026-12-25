@@ -213,9 +213,7 @@ export default function Testimonials() {
             onPointerLeave={() => setHovered(false)}
             className="relative min-h-[510px] w-full lg:min-h-[540px]"
           >
-            <span className="absolute left-[3%] top-[4%] hidden font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-[#2F7180] sm:block">
-              Client Stories / 2026
-            </span>
+         
 
             {/* BACK CARDS */}
             <motion.div
