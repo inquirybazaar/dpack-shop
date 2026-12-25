@@ -5,134 +5,57 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 
-const gapFillerProducts = [
-    {
-        id: 1,
-        size: "100 × 200mm",
-        name: "Shoe Gap Filler for Footwear Packaging – 100 × 200mm, 237 Pcs",
-        quantity: 237,
-        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee",
-        slug: "/products/gap-filler-100mm-x-200mm",
-    },
-    {
-        id: 2,
-        size: "100 × 200mm",
-        name: "Air Cushion Gap Filler for Shoe Box Packing – 100 × 200mm, 237 Pcs",
-        quantity: 237,
-        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee",
-        slug: "/products/gap-filler-100mm-x-200mm",
-    },
-    {
-        id: 3,
-        size: "100 × 200mm",
-        name: "Gap Filler for Small Parcel Packaging – 100 × 200mm, 237 Pcs",
-        quantity: 237,
-        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee",
-        slug: "/products/gap-filler-100mm-x-200mm",
-    },
-    {
-        id: 4,
-        size: "200 × 200mm",
-        name: "Shoe Gap Filler for Sports Shoes Packaging – 200 × 200mm, 118 Pcs",
-        quantity: 118,
-        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/3d7fb175-342c-4c19-a033-4b6ef15f3155",
-        slug: "/products/gap-filler-200mmx-200mm-118-pcs",
-    },
-    {
-        id: 5,
-        size: "200 × 200mm",
-        name: "Air Gap Filler for Mobile Accessories Packaging – 200 × 200mm, 118 Pcs",
-        quantity: 118,
-        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/3d7fb175-342c-4c19-a033-4b6ef15f3155",
-        slug: "/products/gap-filler-200mmx-200mm-118-pcs",
-    },
-    {
-        id: 6,
-        size: "200 × 200mm",
-        name: "Gap Filler for E-commerce Parcel Packing – 200 × 200mm, 118 Pcs",
-        quantity: 118,
-        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/3d7fb175-342c-4c19-a033-4b6ef15f3155",
-        slug: "/products/gap-filler-200mmx-200mm-118-pcs",
-    },
-    {
-        id: 7,
-        size: "200 × 300mm",
-        name: "Shoe Gap Filler for Shoe and Sneaker Packaging – 200 × 300mm, 78 Pcs",
-        quantity: 78,
-        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee",
-        slug: "/products/gap-filler-200mmx-300mm",
-    },
-    {
-        id: 8,
-        size: "200 × 300mm",
-        name: "Gap Filler for Footwear and Sandal Packaging – 200 × 300mm, 78 Pcs",
-        quantity: 78,
-        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee",
-        slug: "/products/gap-filler-200mmx-300mm",
-    },
-    {
-        id: 9,
-        size: "200 × 300mm",
-        name: "Air Cushion Filler for Courier Box Packaging – 200 × 300mm, 78 Pcs",
-        quantity: 78,
-        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee",
-        slug: "/products/gap-filler-200mmx-300mm",
-    },
-    {
-        id: 10,
-        size: "300 × 400mm",
-        name: "Shoe Gap Filler for Large Footwear Boxes – 300 × 400mm, 52 Pcs",
-        quantity: 52,
-        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee",
-        slug: "/products/gap-filler-300mm-x-400mm",
-    },
-    {
-        id: 11,
-        size: "300 × 400mm",
-        name: "Gap Filler for Handbag and Leather Product Packaging – 300 × 400mm, 52 Pcs",
-        quantity: 52,
-        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee",
-        slug: "/products/gap-filler-300mm-x-400mm",
-    },
-    {
-        id: 12,
-        size: "300 × 400mm",
-        name: "Air Cushion Filler for Glass Product Packaging – 300 × 400mm, 52 Pcs",
-        quantity: 52,
-        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee",
-        slug: "/products/gap-filler-300mm-x-400mm",
-    },
-    {
-        id: 13,
-        size: "400 × 400mm",
-        name: "Large Shoe Gap Filler for Bulk Footwear Packaging – 400 × 400mm, 29 Pcs",
-        quantity: 29,
-        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/3d7fb175-342c-4c19-a033-4b6ef15f3155",
-        slug: "/products/gap-filler-320mm-x-390mm",
-    },
-    {
-        id: 14,
-        size: "400 × 400mm",
-        name: "Gap Filler for Large Carton Box Packaging – 400 × 400mm, 29 Pcs",
-        quantity: 29,
-        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/3d7fb175-342c-4c19-a033-4b6ef15f3155",
-        slug: "/products/gap-filler-320mm-x-390mm",
-    },
-    {
-        id: 15,
-        size: "400 × 400mm",
-        name: "Air Cushion Gap Filler for Furniture Packaging – 400 × 400mm, 29 Pcs",
-        quantity: 29,
-        image: "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/3d7fb175-342c-4c19-a033-4b6ef15f3155",
-        slug: "/products/gap-filler-320mm-x-390mm",
-    },
+const AUTOPLAY_MS = 3000;
+const R2 = "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/";
+const IMG_A = R2 + "65b6450c-4dc2-4e3d-9248-9590f4132bee";
+const IMG_B = R2 + "3d7fb175-342c-4c19-a033-4b6ef15f3155";
+
+/* [size, quantity, image, link, product titles] */
+const groups = [
+  ["100 × 200mm", 237, IMG_A, "/products/gap-filler-100mm-x-200mm", [
+    "Shoe Gap Filler for Footwear Packaging",
+    "Air Cushion Gap Filler for Shoe Box Packing",
+    "Gap Filler for Small Parcel Packaging",
+  ]],
+  ["200 × 200mm", 118, IMG_B, "/products/gap-filler-200mmx-200mm-118-pcs", [
+    "Shoe Gap Filler for Sports Shoes Packaging",
+    "Air Gap Filler for Mobile Accessories Packaging",
+    "Gap Filler for E-commerce Parcel Packing",
+  ]],
+  ["200 × 300mm", 78, IMG_A, "/products/gap-filler-200mmx-300mm", [
+    "Shoe Gap Filler for Shoe and Sneaker Packaging",
+    "Gap Filler for Footwear and Sandal Packaging",
+    "Air Cushion Filler for Courier Box Packaging",
+  ]],
+  ["300 × 400mm", 52, IMG_A, "/products/gap-filler-300mm-x-400mm", [
+    "Shoe Gap Filler for Large Footwear Boxes",
+    "Gap Filler for Handbag and Leather Product Packaging",
+    "Air Cushion Filler for Glass Product Packaging",
+  ]],
+  ["400 × 400mm", 29, IMG_B, "/products/gap-filler-320mm-x-390mm", [
+    "Large Shoe Gap Filler for Bulk Footwear Packaging",
+    "Gap Filler for Large Carton Box Packaging",
+    "Air Cushion Gap Filler for Furniture Packaging",
+  ]],
 ];
 
-const SIZES = ["All", ...new Set(gapFillerProducts.map((p) => p.size))];
+const gapFillerProducts = groups
+  .flatMap(([size, quantity, image, slug, titles]) =>
+    titles.map((title) => ({ size, quantity, image, slug, name: `${title} – ${size}, ${quantity} Pcs` }))
+  )
+  .map((product, index) => ({ id: index + 1, ...product }));
 
-function GapFillerCard({ product }) {
+const SIZES = ["All", ...groups.map(([size]) => size)];
+const MOBILE_LIMIT = 6;
+const NO_SCROLLBAR = "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+
+function GapFillerCard({ product, onHover, hideOnPhone }) {
   return (
-    <li className="w-[78%] shrink-0 snap-start min-[480px]:w-[46%] md:w-[31%] xl:w-[23.5%]">
+    <li
+      onPointerEnter={(e) => e.pointerType === "mouse" && onHover(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && onHover(false)}
+      className={`min-w-0 sm:w-[46%] sm:shrink-0 sm:snap-start md:w-[31%] xl:w-[23.5%] ${hideOnPhone ? "max-sm:hidden" : ""}`}
+    >
       <Link
         href={product.slug}
         className="group flex h-full flex-col overflow-hidden rounded-[10px] border border-[#E3E7E9] bg-white transition-shadow duration-300 hover:shadow-[0_14px_34px_rgba(18,59,93,0.14)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#2F7180]"
@@ -143,23 +66,18 @@ function GapFillerCard({ product }) {
             alt={product.name}
             fill
             unoptimized
-            sizes="(max-width: 480px) 78vw, (max-width: 768px) 46vw, (max-width: 1280px) 31vw, 320px"
+            sizes="(max-width: 639px) 45vw, (max-width: 768px) 46vw, (max-width: 1280px) 31vw, 320px"
             className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
           />
-          <span className="absolute left-2 top-2 rounded-sm bg-[#F5A623] px-2 py-1 text-[12px] font-black text-[#123B5D]">
+          <span className="absolute left-2 top-2 rounded-sm bg-[#F5A623] px-2 py-1 text-[11px] font-black text-[#123B5D] sm:text-[12px]">
             {product.size}
           </span>
         </div>
 
-        <div className="flex flex-1 flex-col p-4">
-          <h3 className="line-clamp-3 text-[15px] font-bold leading-snug text-[#202830]">
-            {product.name}
-          </h3>
-
-          <div className="mt-auto flex items-center justify-between pt-4">
-            <span className="rounded-sm bg-[#EEF4F7] px-2 py-1 text-[12px] font-bold text-[#123B5D]">
-              {product.quantity} Pcs
-            </span>
+        <div className="flex flex-1 flex-col p-3 sm:p-4">
+          <h3 className="line-clamp-3 text-[13px] font-bold leading-snug text-[#202830] sm:text-[15px]">{product.name}</h3>
+          <div className="mt-auto flex items-center justify-between pt-3 sm:pt-4">
+            <span className="rounded-sm bg-[#EEF4F7] px-2 py-1 text-[12px] font-bold text-[#123B5D]">{product.quantity} Pcs</span>
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#123B5D] text-white transition-transform duration-300 group-hover:rotate-45">
               <ArrowUpRight size={15} />
             </span>
@@ -172,24 +90,17 @@ function GapFillerCard({ product }) {
 
 export default function GapFillerSizes() {
   const [activeSize, setActiveSize] = useState("All");
-  const [scroll, setScroll] = useState({
-    atStart: true,
-    atEnd: false,
-    visible: 1,
-    offset: 0,
-  });
+  const [paused, setPaused] = useState(false);
+  const [scroll, setScroll] = useState({ atStart: true, atEnd: false, visible: 1, offset: 0 });
+  const [showAll, setShowAll] = useState(false);
   const trackRef = useRef(null);
 
-  const products =
-    activeSize === "All"
-      ? gapFillerProducts
-      : gapFillerProducts.filter((p) => p.size === activeSize);
+  const products = activeSize === "All" ? gapFillerProducts : gapFillerProducts.filter((p) => p.size === activeSize);
 
   /* Keeps the arrows and progress bar in step with the row */
   const updateScroll = useCallback(() => {
     const el = trackRef.current;
     if (!el) return;
-
     setScroll({
       atStart: el.scrollLeft <= 2,
       atEnd: el.scrollLeft + el.clientWidth >= el.scrollWidth - 2,
@@ -201,10 +112,25 @@ export default function GapFillerSizes() {
   useEffect(() => {
     trackRef.current?.scrollTo({ left: 0 });
     updateScroll();
-
     window.addEventListener("resize", updateScroll);
     return () => window.removeEventListener("resize", updateScroll);
   }, [activeSize, updateScroll]);
+
+  /* AUTOMATIC SLIDER (tablet and desktop only) */
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = setInterval(() => {
+      const el = trackRef.current;
+      if (!el || el.children.length < 2 || !window.matchMedia("(min-width: 640px)").matches) return;
+
+      const step = el.children[1].offsetLeft - el.children[0].offsetLeft;
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
+      el.scrollTo({ left: atEnd ? 0 : el.scrollLeft + step, behavior: "smooth" });
+    }, AUTOPLAY_MS);
+
+    return () => clearInterval(timer);
+  }, [paused, activeSize]);
 
   const slide = (direction) => {
     const el = trackRef.current;
@@ -222,11 +148,8 @@ export default function GapFillerSizes() {
             <h2 className="text-[26px] font-black leading-tight tracking-[-0.04em] text-[#202830] sm:text-[36px]">
               Gap fillers <span className="text-[#123B5D]">in every size</span>
             </h2>
-            <p className="mt-2 text-[16px] text-[#66737D]">
-              Choose a size to match your box.
-            </p>
+            <p className="mt-2 text-[16px] text-[#66737D]">Choose a size to match your box.</p>
           </div>
-
           <div className="hidden shrink-0 gap-2 sm:flex">
             <button type="button" onClick={() => slide(-1)} disabled={scroll.atStart} aria-label="Previous products" className={arrowClass}>
               <ChevronLeft size={18} />
@@ -238,13 +161,16 @@ export default function GapFillerSizes() {
         </div>
 
         {/* Size filter */}
-        <div className="mt-6 flex gap-2 overflow-x-auto pb-1">
+        <div className={`mt-6 flex gap-2 overflow-x-auto pb-1 ${NO_SCROLLBAR}`}>
           {SIZES.map((size) => (
             <button
               key={size}
               type="button"
               aria-pressed={activeSize === size}
-              onClick={() => setActiveSize(size)}
+              onClick={() => {
+                setActiveSize(size);
+                setShowAll(false);
+              }}
               className={`shrink-0 rounded-full border px-4 py-2 text-[13px] font-bold transition-colors ${
                 activeSize === size
                   ? "border-[#123B5D] bg-[#123B5D] text-white"
@@ -256,25 +182,39 @@ export default function GapFillerSizes() {
           ))}
         </div>
 
-        {/* Slider row: swipe on touch screens, arrows on larger ones */}
+        {/* Phones: 2-column grid. Larger screens: slider */}
         <ul
           ref={trackRef}
           onScroll={updateScroll}
-          className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className={`mt-5 grid grid-cols-2 gap-3 sm:flex sm:snap-x sm:snap-mandatory sm:gap-4 sm:overflow-x-auto sm:pb-2 ${NO_SCROLLBAR}`}
         >
-          {products.map((product) => (
-            <GapFillerCard key={product.id} product={product} />
+          {products.map((product, index) => (
+            <GapFillerCard
+              key={product.id}
+              product={product}
+              onHover={setPaused}
+              hideOnPhone={!showAll && index >= MOBILE_LIMIT}
+            />
           ))}
         </ul>
 
+        {/* View more (phones only) */}
+        {products.length > MOBILE_LIMIT && (
+          <button
+            type="button"
+            aria-expanded={showAll}
+            onClick={() => setShowAll(!showAll)}
+            className="mx-auto mt-5 block rounded-full bg-[#123B5D] px-6 py-3 text-[13px] font-bold text-white sm:hidden"
+          >
+            {showAll ? "View less" : "View more"}
+          </button>
+        )}
+
         {/* Progress bar */}
-        <div aria-hidden="true" className="relative mt-4 h-[3px] bg-[#123B5D]/10">
+        <div aria-hidden="true" className="relative mt-4 hidden h-[3px] bg-[#123B5D]/10 sm:block">
           <span
             className="absolute inset-y-0 bg-[#F5A623]"
-            style={{
-              width: `${scroll.visible * 100}%`,
-              left: `${scroll.offset * 100}%`,
-            }}
+            style={{ width: `${scroll.visible * 100}%`, left: `${scroll.offset * 100}%` }}
           />
         </div>
       </div>

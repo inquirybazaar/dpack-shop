@@ -66,13 +66,13 @@ export default function LandingHero() {
           </ul>
         </motion.div>
 
-        {/* RIGHT: single image */}
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="relative h-[420px] min-w-0 overflow-hidden rounded-[10px] bg-[#DCE9ED] shadow-[0_14px_40px_rgba(18,59,93,0.10)] sm:h-[588px]"
-        >
+      {/* RIGHT: single image */}
+<motion.div
+  initial={reduceMotion ? false : { opacity: 0, y: 30 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+  className="relative order-first h-[420px] min-w-0 overflow-hidden rounded-[10px] bg-[#DCE9ED] shadow-[0_14px_40px_rgba(18,59,93,0.10)] sm:h-[588px] lg:order-none"
+>
           <Image
             src="/about_landing.png"
             alt="D PACK air cushion gap filler"

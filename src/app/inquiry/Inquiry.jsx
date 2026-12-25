@@ -761,112 +761,125 @@ export default function Inquiry() {
 <PromoBanners/>
 <LandingAbout/>
 <Testimonials/>
-                {/* Quick Enquiry Form Card */}
-                <article className="flex flex-col mt-5 overflow-hidden rounded-2xl bg-[#102A43] p-4 sm:p-5 text-white">
+{/* Quick Enquiry Section */}
+<div className="grid w-full grid-cols-1 overflow-hidden bg-[#102A43] xl:grid-cols-[minmax(0,1fr)_600px]">
 
-                    <div className="mb-5 sm:mb-6 text-center">
-                        <span className="text-[10px] font-semibold uppercase tracking-[2px] text-blue-200">
-                            Get In Touch
-                        </span>
+    {/* Left: Form */}
+    <article className="flex w-full flex-col justify-center px-4 py-8 text-white sm:px-8">
+        <div className="mx-auto w-full max-w-xl">
 
-                        <h3 className="text-xl font-bold leading-tight">
-                            Need Bulk Packaging?
-                        </h3>
-                    </div>
+            <div className="mb-6 text-center">
+                <span className="text-xs font-semibold uppercase tracking-[2px] text-blue-200">
+                    Get In Touch
+                </span>
+                <h3 className="mt-2 text-3xl font-bold leading-tight">
+                    Need Bulk Packaging?
+                </h3>
+            </div>
 
-                    <form onSubmit={handleSubmit} className="flex flex-1 md:flex-row flex-col gap-3">
-                        <input
-                            type="text"
-                            placeholder="Your Name *"
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                            required
-                            className="w-full rounded-lg border border-white/20 bg-white px-3 py-2.5 text-xs text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
-                        />
+            <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-4">
+                <input
+                    type="text"
+                    placeholder="Your Name *"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                    className="w-full min-w-0 rounded-lg border border-white/20 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
+                />
 
-                        <input
-                            type="tel"
-                            placeholder="Mobile Number *"
-                            value={phone}
-                            onChange={(e) => setPhone(e.target.value.replace(/[^\d+]/g, "").slice(0, 13))}
-                            required
-                            maxLength={13}
-                            className="w-full rounded-lg border border-white/20 bg-white px-3 py-2.5 text-xs text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
-                        />
+                <input
+                    type="tel"
+                    placeholder="Mobile Number *"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value.replace(/[^\d+]/g, "").slice(0, 13))}
+                    required
+                    maxLength={13}
+                    className="w-full min-w-0 rounded-lg border border-white/20 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
+                />
 
-                        <input
-                            type="email"
-                            placeholder="Email Address"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            className="w-full rounded-lg border border-white/20 bg-white px-3 py-2.5 text-xs text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
-                        />
+                <input
+                    type="email"
+                    placeholder="Email Address"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full min-w-0 rounded-lg border border-white/20 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
+                />
 
-                        <input
-                            type="text"
-                            placeholder="Company Name"
-                            value={company}
-                            onChange={(e) => setCompany(e.target.value)}
-                            className="w-full rounded-lg border border-white/20 bg-white px-3 py-2.5 text-xs text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
-                        />
+                <input
+                    type="text"
+                    placeholder="Company Name"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                    className="w-full min-w-0 rounded-lg border border-white/20 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
+                />
 
-                        <input
-                            type="text"
-                            placeholder="City / Delivery Location"
-                            value={place}
-                            onChange={(e) => setPlace(e.target.value)}
-                            className="w-full rounded-lg border border-white/20 bg-white px-3 py-2.5 text-xs text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
-                        />
+                <input
+                    type="text"
+                    placeholder="City / Delivery Location"
+                    value={place}
+                    onChange={(e) => setPlace(e.target.value)}
+                    className="col-span-2 w-full min-w-0 rounded-lg border border-white/20 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
+                />
 
-                        <textarea
-                            rows={1}
-                            placeholder="Your Requirement..."
-                            value={message}
-                            onChange={(e) => setMessage(e.target.value)}
-                            className="w-full resize-none rounded-lg border border-white/20 bg-white px-3 py-2.5 text-xs text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
-                        />
+                <textarea
+                    rows={3}
+                    placeholder="Your Requirement..."
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    className="col-span-2 w-full min-w-0 resize-none rounded-lg border border-white/20 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
+                />
 
-                        <button
-                            type="submit"
-                            disabled={loading}
-                            className="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-[#F5A623] px-4 py-3 text-xs font-bold uppercase tracking-wide text-[#102A43] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
-                        >
-                            {loading ? "Sending..." : "Send Enquiry"}
-                            <ArrowUpRight size={16} />
-                        </button>
-                    </form>
+                <button
+                    type="submit"
+                    disabled={loading}
+                    className="col-span-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#F5A623] px-4 py-4 text-sm font-bold uppercase tracking-wide text-[#102A43] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                    {loading ? "Sending..." : "Send Enquiry"}
+                    <ArrowUpRight size={18} />
+                </button>
+            </form>
 
-                    <div className="mt-4 border-t border-white/20 pt-3">
-                        {status ? (
-                            <p
-                                role="status"
-                                aria-live="polite"
-                                className={`text-[11px] text-center ${status.includes("successfully")
-                                    ? "text-green-300"
-                                    : status === "Sending..."
-                                        ? "text-blue-200"
-                                        : "text-red-300"
-                                    }`}
-                            >
-                                {status}
-                            </p>
-                        ) :
-                            <p className="text-center text-[10px] text-gray-300">
-                                Your information is safe with us.
-                            </p>
+            <div className="mt-5 border-t border-white/20 pt-4">
+                {status ? (
+                    <p
+                        role="status"
+                        aria-live="polite"
+                        className={`text-center text-xs ${status.includes("successfully")
+                            ? "text-green-300"
+                            : status === "Sending..."
+                                ? "text-blue-200"
+                                : "text-red-300"
+                            }`}
+                    >
+                        {status}
+                    </p>
+                ) : (
+                    <p className="text-center text-xs text-gray-300">
+                        Your information is safe with us.
+                    </p>
+                )}
+            </div>
+        </div>
+    </article>
 
-                        }
-                    </div>
-
-                </article>
+{/* Right: Rounded-left image panel */}
+<div className="relative mx-auto hidden aspect-square w-full max-w-[600px] self-center overflow-hidden rounded-t-[40px] border-t-8 border-[#F5A623] bg-white md:block xl:rounded-l-[60px] xl:rounded-tr-none xl:border-l-8 xl:border-t-0">
+        <Image
+            src="https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee"
+            alt="Dpack air cushion gap filler for bulk packaging"
+            fill
+            sizes="(max-width: 600px) 100vw, 600px"
+            className="object-cover"
+            unoptimized
+        />
+    </div>
+</div>
 
             </section>
 
-            {/* Mobile Filter Sidebar */}
-            {mobileFilter && (
+            {/* {mobileFilter && (
                 <div className="fixed inset-0 z-[9999] lg:hidden">
 
-                    {/* Overlay */}
                     <button
                         type="button"
                         aria-label="Close filters"
@@ -874,7 +887,6 @@ export default function Inquiry() {
                         className="absolute inset-0 bg-black/50 backdrop-blur-sm"
                     />
 
-                    {/* Sidebar */}
                     <aside
                         role="dialog"
                         aria-modal="true"
@@ -912,7 +924,7 @@ export default function Inquiry() {
                         </div>
                     </aside>
                 </div>
-            )}
+            )} */}
         </main>
     );
 }
