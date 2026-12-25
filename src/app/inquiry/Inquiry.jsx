@@ -27,6 +27,7 @@ import Categories from "@/components/Categories";
 import PromoBanners from "@/components/Banner";
 import AboutUs from "../about-us/AboutUs";
 import Testimonials from "@/components/Testimonials";
+import LandingAbout from "@/components/LandingAbout";
 const gapFillerProducts = [
     {
         id: 1,
@@ -758,7 +759,7 @@ export default function Inquiry() {
 <Clientele/>
 <Categories/>
 <PromoBanners/>
-<AboutUs/>
+<LandingAbout/>
 <Testimonials/>
                 {/* Quick Enquiry Form Card */}
                 <article className="flex flex-col mt-5 overflow-hidden rounded-2xl bg-[#102A43] p-4 sm:p-5 text-white">
