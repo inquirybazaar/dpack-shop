@@ -408,523 +408,139 @@ export default function Inquiry() {
     return (
         <main className="min-h-screen bg-[#f8f9fb]">
             {/* Products Section */}
-            <section className="mx-auto max-w-[1700px]  lg:py-12">
-<LandingHero/>
-                {/* <div className="grid items-start gap-5 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)]">
-
-                    <aside className="sticky top-5 hidden rounded-2xl border border-gray-200 bg-white p-5 lg:block">
-                        {renderFilters()}
-                    </aside>
-
-                    <div className="min-w-0">
-
-                        <div className="mb-6 rounded-xl border border-gray-200 bg-white p-4">
-
-                            <div className="flex flex-col gap-3 sm:flex-row">
-
-                                <div className="relative flex-1">
-                                    <Search
-                                        size={19}
-                                        className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-                                    />
-
-                                    <input
-                                        type="text"
-                                        aria-label="Search products"
-                                        value={search}
-                                        onChange={(e) =>
-                                            setSearch(e.target.value)
-                                        }
-                                        placeholder="Search products..."
-                                        className="h-12 w-full rounded-lg border border-gray-200 bg-gray-50 pl-11 pr-10 text-sm outline-none transition-colors focus:border-[var(--primary,#102A43)]"
-                                    />
-
-                                    {search && (
-                                        <button
-                                            type="button"
-                                            aria-label="Clear search"
-                                            onClick={() => setSearch("")}
-                                            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-900"
-                                        >
-                                            <X size={17} />
-                                        </button>
-                                    )}
-                                </div>
-
-                                <div className="flex gap-3">
-
-                                    <button
-                                        type="button"
-                                        onClick={() => setMobileFilter(true)}
-                                        className="flex h-12 items-center justify-center gap-2 rounded-lg border border-gray-200 px-4 text-sm font-medium lg:hidden"
-                                    >
-                                        <SlidersHorizontal size={17} />
-
-                                        Filters
-
-                                        {selectedSizes.length > 0 && (
-                                            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--primary,#102A43)] text-xs text-white">
-                                                {selectedSizes.length}
-                                            </span>
-                                        )}
-                                    </button>
-
-                                    <select
-                                        aria-label="Sort products"
-                                        value={sortBy}
-                                        onChange={(e) =>
-                                            setSortBy(e.target.value)
-                                        }
-                                        className="h-12 min-w-0 flex-1 cursor-pointer rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 outline-none sm:flex-none"
-                                    >
-                                        <option value="default">
-                                            Default Sorting
-                                        </option>
-
-                                        <option value="name-asc">
-                                            Name: A to Z
-                                        </option>
-
-                                        <option value="name-desc">
-                                            Name: Z to A
-                                        </option>
-
-                                        <option value="quantity-asc">
-                                            Quantity: Low to High
-                                        </option>
-
-                                        <option value="quantity-desc">
-                                            Quantity: High to Low
-                                        </option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-4">
-                                <p className="text-sm text-gray-500">
-                                    Showing{" "}
-                                    <span className="font-semibold text-gray-900">
-                                        {filteredProducts.length}
-                                    </span>{" "}
-                                    of {gapFillerProducts.length} products
-                                </p>
-
-                                {hasFilters && (
-                                    <button
-                                        type="button"
-                                        onClick={clearFilters}
-                                        className="text-xs font-medium text-[var(--primary,#102A43)] hover:underline"
-                                    >
-                                        Clear all filters
-                                    </button>
-                                )}
-                            </div>
-                        </div>
-
-                        {selectedSizes.length > 0 && (
-                            <div className="mb-5 flex flex-wrap gap-2">
-                                {selectedSizes.map((size) => (
-                                    <button
-                                        type="button"
-                                        key={size}
-                                        onClick={() => handleSizeChange(size)}
-                                        className="flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-100"
-                                    >
-                                        {size}
-                                        <X size={13} />
-                                    </button>
-                                ))}
-                            </div>
-                        )}
-
-                        {filteredProducts.length > 0 ? (
-                            <div className="grid sm:gap-3 gap-2 grid-cols-2 xl:grid-cols-4">
-                                {filteredProducts.map((product) => (
-                                    <article
-                                        key={product.id}
-                                        className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-                                    >
-
-                                        <Link
-                                            href={`${product.slug}`}
-                                            className="relative block aspect-[4/4] overflow-hidden bg-[#f5f6f8]"
-                                        >
-                                            <Image
-                                                src={product.image}
-                                                alt={product.name}
-                                                fill
-                                                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 30vw"
-                                                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                                                unoptimized
-                                            />
-
-                                            <span className="absolute left-1 top-1 sm:left-3 sm:top-3 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700">
-                                                {product.size}
-                                            </span>
-                                        </Link>
-
-                                        <div className="flex flex-1 flex-col sm:p-4 p-2">
-                                            <span className="mb-1 sm:block hidden text-[10px] font-semibold uppercase tracking-widest text-gray-400">
-                                                Air Cushion Gap Filler
-                                            </span>
-
-                                            <Link
-                                                href={`${product.slug}`}
-                                                className="sm:mb-4 mb-2 block"
-                                            >
-                                                <h2 className="line-clamp-3 text-xs sm:text-[15px] font-semibold sm:leading-[22px] text-gray-900 transition-colors hover:text-[var(--primary,#102A43)]">
-                                                    {product.name}
-                                                </h2>
-                                            </Link>
-
-                                            <div className="mb-2 hidden sm:grid grid-cols-2 divide-x divide-gray-200 rounded-lg border border-gray-200 bg-gray-50">
-
-                                                <div className="p-3">
-                                                    <div className="mb-1 flex items-center gap-1.5 text-[11px] text-gray-500">
-                                                        <Ruler size={14} />
-                                                        Size
-                                                    </div>
-
-                                                    <p className="text-xs font-semibold text-gray-800">
-                                                        {product.size}
-                                                    </p>
-                                                </div>
-
-                                                <div className="p-3">
-                                                    <div className="mb-1 flex items-center gap-1.5 text-[11px] text-gray-500">
-                                                        <Package size={14} />
-                                                        Quantity
-                                                    </div>
-
-                                                    <p className="text-xs font-semibold text-gray-800">
-                                                        {product.quantity} Pcs
-                                                    </p>
-                                                </div>
-                                            </div>
-
-                                            <div className="flex items-center gap-2">
-                                                <Link href={`${product.slug}`}
-                                                    className="mt-auto sm:flex hidden w-full items-center justify-center gap-2 rounded-lg bg-[var(--primary,#102A43)] p-2 sm:px-4 sm:py-3.5 text-sm font-medium text-white transition-all duration-300 hover:opacity-90"
-                                                >
-                                                    View Product
-
-                                                    <ArrowUpRight
-                                                        size={17}
-                                                        className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                                                    />
-                                                </Link>
-
-                                                <Link href={`${product.slug}`}
-                                                    className="mt-auto flex sm:hidden w-full items-center justify-center gap-2 rounded-lg bg-[var(--primary,#102A43)] p-2 text-sm font-medium text-white transition-all duration-300 hover:opacity-90"
-                                                >
-                                                    View   <Eye size={22} />
-                                                </Link>
-
-                                                <a onClick={() => handleWhatsappClick({ source: "Dpack Ecom", obj: "N/A" })} href="https://wa.me/+917669988825" className="bg-green-500 hover:bg-green-600 p-2 sm:p-3 rounded-md text-white">
-                                                    <FaWhatsapp size={22} />
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </article>
-                                ))}
-                                <article className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-gray-200 bg-[#102A43] p-3 sm:p-5 text-white min-h-full">
-
-                                    <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/5" />
-                                    <div className="absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-white/5" />
-
-                                    <div className="relative z-10">
-
-                                        <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-white/10">
-                                            <MessageCircle size={25} />
-                                        </div>
-
-                                        <span className="text-[10px] font-semibold uppercase tracking-[2px] text-blue-200">
-                                            Need Assistance?
-                                        </span>
-
-                                        <h3 className="text-lg sm:text-2xl font-bold leading-tight">
-                                            Looking for the Right Packaging Solution?
-                                        </h3>
-
-                                        <p className="mt-3 sm:block hidden text-xs sm:text-sm leading-relaxed text-gray-300">
-                                            Have questions about our gap fillers or bulk requirements?
-                                            Connect with our team for product details and customized solutions.
-                                        </p>
-
-                                        <div className="mt-4 space-y-3">
-
-                                            <a
-                                                onClick={() =>
-                                                    handleWhatsappClick({
-                                                        source: "Dpack Ecom",
-                                                        obj: "N/A",
-                                                    })
-                                                }
-                                                href="https://wa.me/917669988825"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="flex w-full items-center text-nowrap justify-center gap-2 rounded-lg bg-[#25D366] px-2 sm:px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#1fb956]"
-                                            >
-                                                <FaWhatsapp size={20} />
-                                                WhatsApp
-                                            </a>
-
-                                            <a onClick={() => handleCallClick({ source: "Dpack Ecom", obj: "N/A" })}
-                                                href="tel:+917701988825"
-                                                className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
-                                            >
-                                                <Phone size={18} />
-                                                Call
-                                            </a>
-
-                                        </div>
-                                    </div>
-
-                                    <div className="relative sm:block hidden z-10 mt-5 border-t border-white/20 pt-4">
-
-                                        <p className="mb-2 text-xs font-medium text-gray-300">
-                                            Follow Dpack Solutions
-                                        </p>
-
-                                        <div className="flex items-center gap-3">
-
-                                            <a
-                                                href="https://www.facebook.com/Dpacksolutions/"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                aria-label="Facebook"
-                                                className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 transition hover:bg-white hover:text-[#102A43]"
-                                            >
-                                                <FaFacebook size={19} />
-                                            </a>
-
-                                            <a
-                                                href="https://www.instagram.com/dpacksolutionsindia/"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                aria-label="Instagram"
-                                                className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 transition hover:bg-white hover:text-[#102A43]"
-                                            >
-                                                <FaInstagram size={19} />
-                                            </a>
-
-                                            <a
-                                                href="https://www.youtube.com/@Dpacksolutions"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                aria-label="YouTube"
-                                                className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 transition hover:bg-white hover:text-[#102A43]"
-                                            >
-                                                <FaYoutube size={19} />
-                                            </a>
-
-                                        </div>
-                                    </div>
-
-                                </article>
-                            </div>
-                        ) : (
-
-                            <div className="flex min-h-[400px] flex-col items-center justify-center rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center">
-
-                                <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-gray-100">
-                                    <PackageSearch
-                                        size={35}
-                                        className="text-gray-400"
-                                    />
-                                </div>
-
-                                <h3 className="text-xl font-semibold text-gray-900">
-                                    No Products Found
-                                </h3>
-
-                                <p className="mt-2 max-w-sm text-sm leading-relaxed text-gray-500">
-                                    We couldn't find any products matching
-                                    your search or selected filters.
-                                </p>
-
-                                <button
-                                    type="button"
-                                    onClick={clearFilters}
-                                    className="mt-6 rounded-lg bg-[var(--primary,#102A43)] px-6 py-3 text-sm font-medium text-white"
-                                >
-                                    Clear All Filters
-                                </button>
-                            </div>
-                        )}
-                    </div>
-                </div> */}
-
-<GapFillerSizes/>
-<Clientele/>
-<Categories/>
-<PromoBanners/>
-<LandingAbout/>
-<Testimonials/>
-{/* Quick Enquiry Section */}
-<div className="grid w-full grid-cols-1 overflow-hidden bg-[#102A43] xl:grid-cols-[minmax(0,1fr)_600px]">
-
-    {/* Left: Form */}
-    <article className="flex w-full flex-col justify-center px-4 py-8 text-white sm:px-8">
-        <div className="mx-auto w-full max-w-xl">
-
-            <div className="mb-6 text-center">
-                <span className="text-xs font-semibold uppercase tracking-[2px] text-blue-200">
-                    Get In Touch
-                </span>
-                <h3 className="mt-2 text-3xl font-bold leading-tight">
-                    Need Bulk Packaging?
-                </h3>
-            </div>
-
-            <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-4">
-                <input
-                    type="text"
-                    placeholder="Your Name *"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                    className="w-full min-w-0 rounded-lg border border-white/20 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
-                />
-
-                <input
-                    type="tel"
-                    placeholder="Mobile Number *"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value.replace(/[^\d+]/g, "").slice(0, 13))}
-                    required
-                    maxLength={13}
-                    className="w-full min-w-0 rounded-lg border border-white/20 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
-                />
-
-                <input
-                    type="email"
-                    placeholder="Email Address"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full min-w-0 rounded-lg border border-white/20 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
-                />
-
-                <input
-                    type="text"
-                    placeholder="Company Name"
-                    value={company}
-                    onChange={(e) => setCompany(e.target.value)}
-                    className="w-full min-w-0 rounded-lg border border-white/20 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
-                />
-
-                <input
-                    type="text"
-                    placeholder="City / Delivery Location"
-                    value={place}
-                    onChange={(e) => setPlace(e.target.value)}
-                    className="col-span-2 w-full min-w-0 rounded-lg border border-white/20 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
-                />
-
-                <textarea
-                    rows={3}
-                    placeholder="Your Requirement..."
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    className="col-span-2 w-full min-w-0 resize-none rounded-lg border border-white/20 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623]"
-                />
-
-                <button
-                    type="submit"
-                    disabled={loading}
-                    className="col-span-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#F5A623] px-4 py-4 text-sm font-bold uppercase tracking-wide text-[#102A43] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                    {loading ? "Sending..." : "Send Enquiry"}
-                    <ArrowUpRight size={18} />
-                </button>
-            </form>
-
-            <div className="mt-5 border-t border-white/20 pt-4">
-                {status ? (
-                    <p
-                        role="status"
-                        aria-live="polite"
-                        className={`text-center text-xs ${status.includes("successfully")
-                            ? "text-green-300"
-                            : status === "Sending..."
-                                ? "text-blue-200"
-                                : "text-red-300"
-                            }`}
-                    >
-                        {status}
-                    </p>
-                ) : (
-                    <p className="text-center text-xs text-gray-300">
-                        Your information is safe with us.
-                    </p>
-                )}
-            </div>
-        </div>
-    </article>
-
-{/* Right: Rounded-left image panel */}
-<div className="relative mx-auto hidden aspect-square w-full max-w-[600px] self-center overflow-hidden rounded-t-[40px] border-t-8 border-[#F5A623] bg-white md:block xl:rounded-l-[60px] xl:rounded-tr-none xl:border-l-8 xl:border-t-0">
-        <Image
-            src="https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/65b6450c-4dc2-4e3d-9248-9590f4132bee"
-            alt="Dpack air cushion gap filler for bulk packaging"
-            fill
-            sizes="(max-width: 600px) 100vw, 600px"
-            className="object-cover"
-            unoptimized
-        />
-    </div>
-</div>
-
+            <section className="mx-auto max-w-[1700px]  lg:py-2">
+                <LandingHero />
+                <GapFillerSizes />
+                <Clientele />
+                <Categories />
+                <PromoBanners />
+                <LandingAbout />
+                <Testimonials />
             </section>
 
-            {/* {mobileFilter && (
-                <div className="fixed inset-0 z-[9999] lg:hidden">
+{/* Quick Enquiry Section - Full Width */}
+<section className="w-full bg-[#F8FAFC] px-4 py-12 sm:px-8 lg:px-12 lg:py-20 xl:px-20">
+    <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
 
-                    <button
-                        type="button"
-                        aria-label="Close filters"
-                        onClick={() => setMobileFilter(false)}
-                        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-                    />
+        {/* Left: Text Content */}
+        <div className="text-center text-[#102A43] lg:text-left">
+            <span className="text-xs font-semibold uppercase tracking-[2px] text-[#B45309]">
+                Get In Touch
+            </span>
 
-                    <aside
-                        role="dialog"
-                        aria-modal="true"
-                        aria-label="Product filters"
-                        className="absolute bottom-0 left-0 top-0 flex w-[85%] max-w-[350px] flex-col bg-white shadow-2xl"
-                    >
+            <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+                Ready to Source Packaging in Bulk?
+            </h2>
 
-                        <div className="flex items-center justify-between border-b border-gray-200 p-5">
-                            <h2 className="font-semibold text-gray-900">
-                                Filter Products
-                            </h2>
+            <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-[#F5A623] lg:mx-0" />
+
+            <p className="mx-auto mt-5 max-w-2xl text-base font-semibold leading-relaxed text-[#102A43] lg:mx-0 lg:text-lg">
+                Get in Touch with D Pack Today!
+            </p>
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-gray-600 lg:mx-0 lg:text-lg">
+                Discuss your packaging requirements and request a quotation for your business.
+            </p>
+        </div>
+
+        {/* Right: Form */}
+        <div className="w-full rounded-2xl border border-gray-200 border-t-8 border-t-[#F5A623] bg-white p-5 shadow-xl sm:p-8">
+                        {/* Form Header */}
+                        <div className="mb-6 border-b border-gray-200 pb-5">
+                            <h3 className="text-2xl font-bold text-[#102A43]">
+                                Send Us Your Enquiry
+                            </h3>
+                            <p className="mt-2 text-sm leading-relaxed text-gray-600">
+                                Fill in your details and requirement below, and our team
+                                will get in touch with you about pricing.
+                            </p>
+                        </div>
+
+                        <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <input
+                                type="text"
+                                placeholder="Your Name *"
+                                aria-label="Your name"
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
+                                required
+                                className="w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623] focus:ring-2 focus:ring-[#F5A623]/30"
+                            />
+
+                            <input
+                                type="tel"
+                                placeholder="Mobile Number *"
+                                aria-label="Mobile number"
+                                value={phone}
+                                onChange={(e) => setPhone(e.target.value.replace(/[^\d+]/g, "").slice(0, 13))}
+                                required
+                                maxLength={13}
+                                className="w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623] focus:ring-2 focus:ring-[#F5A623]/30"
+                            />
+
+                            <input
+                                type="email"
+                                placeholder="Email Address"
+                                aria-label="Email address"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                className="w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623] focus:ring-2 focus:ring-[#F5A623]/30"
+                            />
+
+                            <input
+                                type="text"
+                                placeholder="Company Name"
+                                aria-label="Company name"
+                                value={company}
+                                onChange={(e) => setCompany(e.target.value)}
+                                className="w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623] focus:ring-2 focus:ring-[#F5A623]/30"
+                            />
+
+                            <input
+                                type="text"
+                                placeholder="City / Delivery Location"
+                                aria-label="City or delivery location"
+                                value={place}
+                                onChange={(e) => setPlace(e.target.value)}
+                                className="w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623] focus:ring-2 focus:ring-[#F5A623]/30 sm:col-span-2"
+                            />
+
+                            <textarea
+                                rows={3}
+                                placeholder="Your Requirement..."
+                                aria-label="Your requirement"
+                                value={message}
+                                onChange={(e) => setMessage(e.target.value)}
+                                className="w-full min-w-0 resize-none rounded-lg border border-gray-300 bg-white px-3 py-4 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#F5A623] focus:ring-2 focus:ring-[#F5A623]/30 sm:col-span-2"
+                            />
 
                             <button
-                                type="button"
-                                aria-label="Close filters"
-                                onClick={() => setMobileFilter(false)}
-                                className="rounded-full bg-gray-100 p-2"
+                                type="submit"
+                                disabled={loading}
+                                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#F5A623] px-4 py-4 text-sm font-bold uppercase tracking-wide text-[#102A43] transition hover:bg-[#102A43] hover:text-white disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2"
                             >
-                                <X size={19} />
+                                {loading ? "Sending..." : "Send Enquiry"}
+                                <ArrowUpRight size={18} />
                             </button>
-                        </div>
+                        </form>
 
-                        <div className="flex-1 overflow-y-auto p-5">
-                            {renderFilters()}
-                        </div>
-
-                        <div className="border-t border-gray-200 p-5">
-                            <button
-                                type="button"
-                                onClick={() => setMobileFilter(false)}
-                                className="w-full rounded-lg bg-[var(--primary,#102A43)] py-3.5 text-sm font-medium text-white"
-                            >
-                                Show {filteredProducts.length} Products
-                            </button>
-                        </div>
-                    </aside>
+                        <p
+                            role="status"
+                            aria-live="polite"
+                            className={`mt-4 text-center text-xs ${
+                                !status
+                                    ? "text-gray-500"
+                                    : status.includes("successfully")
+                                        ? "text-green-600"
+                                        : status === "Sending..."
+                                            ? "text-blue-600"
+                                            : "text-red-600"
+                            }`}
+                        >
+                            {status || "Your information is safe with us."}
+                        </p>
+                    </div>
                 </div>
-            )} */}
+            </section>
         </main>
     );
 }

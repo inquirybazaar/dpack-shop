@@ -42,15 +42,15 @@ export default function LandingAbout() {
           </h2>
 
           <div className="mt-10 max-w-[660px] space-y-5 text-[16px] leading-8 text-[#5B6675] sm:text-[18px]">
-            <p>
+            <p className="font-semibold">
               DPack is focused on providing dependable packaging solutions for businesses that need
               to protect products during handling, storage and transportation.
             </p>
-            <p>
+            <p className="font-semibold">
               Our product range includes protective air packaging, dunnage solutions, packaging
               bags, gap fillers and other practical packaging products.
             </p>
-            <p>
+            <p className="font-semibold">
               We believe packaging should not only protect a product, but should also make the
               packing process easier, faster and more efficient.
             </p>

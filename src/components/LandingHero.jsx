@@ -3,85 +3,82 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
+
+const features = ["Heavy-Duty Protection", "Custom Sizes", "Factory Direct Pricing"];
 
 export default function LandingHero() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="relative w-full overflow-hidden bg-white">
-      {/* Dotted background */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.25]" />
-
-      <div className="relative mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-10 py-10 sm:px-7 sm:py-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14 lg:py-16">
-        {/* LEFT: text */}
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center lg:text-left"
-        >
-          <p className="inline-flex items-center gap-3 text-[12px] font-black uppercase tracking-[0.18em] text-[#2F7180]">
-            <span className="h-[2px] w-8 bg-[#F5A623]" />
-            D PACK gap fillers
-          </p>
-
-          <h1 className="mt-4 text-[38px] font-black leading-[1.02] tracking-[-0.045em] text-[#202830] sm:text-[54px] xl:text-[68px]">
-            Fill the gap.
-            <br />
-            <span className="text-[#123B5D]">Delivered right.</span>
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-[480px] text-[16px] leading-7 text-[#66737D] sm:text-[18px] lg:mx-0">
-            Air cushion gap fillers for shoe boxes, courier parcels and large
-            cartons, in five sizes from 100 × 200mm to 400 × 400mm.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-            <Link
-              href="/products"
-              className="group inline-flex items-center gap-3 rounded-full bg-[#123B5D] py-3 pl-6 pr-3 text-[12px] font-black uppercase tracking-[0.05em] text-white transition-colors duration-300 hover:bg-[#F5A623] hover:text-[#123B5D]"
-            >
-              Shop products
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-1">
-                <ArrowRight size={14} />
+    <section className="w-full overflow-hidden bg-white">
+      {/* The container lets desktop text scale with the artwork (cqw units) */}
+      <div className="relative mx-auto max-w-[1920px] [container-type:inline-size]">
+        {/* Desktop height is set here: 12/5 is lean, 16/9 was the original */}
+        <div className="flex flex-col lg:block lg:aspect-[12/5]">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, x: -24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 px-5 pb-3 pt-6 sm:px-8 lg:absolute lg:inset-y-0 lg:left-[3.9cqw] lg:flex lg:flex-col lg:justify-center lg:p-0"
+          >
+            <h1 className="text-[30px] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#0B2341] sm:text-[44px] lg:text-[3.8cqw] ">
+              <span className="block lg:whitespace-nowrap font-bold">Bulk Packaging</span>
+              <span className="block lg:whitespace-nowrap font-bold">Air Bags &amp; Gap Fillers</span>
+              <span className="block text-[#FF5A00] lg:whitespace-nowrap font-bold">
+                Manufacturer &amp; Supplier
               </span>
-            </Link>
+            </h1>
 
-            <Link
-              href="/contact"
-              className="rounded-full border border-[#123B5D]/30 px-6 py-[15px] text-[12px] font-black uppercase tracking-[0.05em] text-[#123B5D] transition-colors duration-300 hover:border-[#123B5D] hover:bg-white"
-            >
-              Get a bulk quote
-            </Link>
+            <p className="mt-3 max-w-[560px] text-[15px] leading-[1.4] text-[#24354F] sm:text-[18px] lg:mt-[1cqw] lg:max-w-[40cqw] lg:text-[1.55cqw] font-semibold">
+              Protect Your Products During Storage &amp; Transportation with
+              Reliable Bulk Packaging Solutions.
+            </p>
+
+            <ul className="mt-3 flex flex-wrap gap-2 lg:mt-[1.3cqw] lg:flex-nowrap lg:gap-[0.8cqw]">
+              {features.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-2 whitespace-nowrap rounded-full border border-[#AEB9CC] bg-white/70 px-3 py-1.5 text-[13px] text-[#14284A] lg:gap-[0.5cqw] lg:px-[0.8cqw] lg:py-[0.4cqw] lg:text-[1.15cqw] font-semibold"
+                >
+                  <Check aria-hidden="true" strokeWidth={3} className="h-[1.1em] w-[1.1em] text-[#22A652]" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-4 flex flex-wrap items-center gap-3 lg:mt-[1.5cqw]">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-[#FF5A00] px-5 py-2.5 text-[14px] font-bold text-white transition-colors hover:bg-[#0B2341]"
+              >
+                Get your best quote
+                <ArrowRight aria-hidden="true" size={16} />
+              </Link>
+              <Link
+                href="/products"
+                className="rounded-full border border-[#0B2341]/30 bg-white/70 px-5 py-[9px] text-[14px] font-bold text-[#0B2341] transition-colors hover:border-[#0B2341]"
+              >
+                Shop products
+              </Link>
+            </div>
+          </motion.div>
+
+          <div className="relative aspect-[16/10] w-full sm:aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto">
+            <Image
+              src="/about_landing_new.png"
+              alt="D PACK air column bag around a wine bottle, air pillows and a film roll in a warehouse"
+              fill
+              priority
+              unoptimized
+              className="object-cover object-right"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-white to-transparent lg:hidden"
+            />
           </div>
-
-          <ul className="mt-9 flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-[#123B5D]/15 pt-5 text-[13px] font-bold text-[#202830] lg:justify-start">
-            {["Footwear", "E-commerce parcels", "Courier boxes", "Large cartons"].map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 bg-[#F5A623]" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </motion.div>
-
-      {/* RIGHT: single image */}
-<motion.div
-  initial={reduceMotion ? false : { opacity: 0, y: 30 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-  className="relative order-first h-[420px] min-w-0 overflow-hidden rounded-[10px] bg-[#DCE9ED] shadow-[0_14px_40px_rgba(18,59,93,0.10)] sm:h-[588px] lg:order-none"
->
-          <Image
-            src="/about_landing.png"
-            alt="D PACK air cushion gap filler"
-            fill
-            unoptimized
-            priority
-            className="object-cover"
-          />
-        </motion.div>
+        </div>
       </div>
     </section>
   );
