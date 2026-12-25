@@ -15,6 +15,7 @@ export default function LandingAbout() {
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-fill"
+              unoptimized
             />
             <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0A1B35]/90 to-transparent" />
 
