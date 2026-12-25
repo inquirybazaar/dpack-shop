@@ -111,10 +111,7 @@ export default function LandingHero() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.25]"
-        style={{
-          backgroundImage: "radial-gradient(#123B5D 0.7px, transparent 0.7px)",
-          backgroundSize: "12px 12px",
-        }}
+       
       />
 
       <div className="relative mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-10 py-10 sm:px-7 sm:py-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14 lg:py-16">
