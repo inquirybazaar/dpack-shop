@@ -256,8 +256,6 @@ Contact: ${phone}`;
         }
     };
 
-    // Open the modal from any "Get Quote" button or link, including those
-    // inside child components (LandingHero, GapFillerSizes, etc.)
     useEffect(() => {
         const handleQuoteClick = (e) => {
             const trigger = e.target.closest?.("button, a, [data-quote]");
@@ -548,15 +546,14 @@ Contact: ${phone}`;
             <p
                 role="status"
                 aria-live="polite"
-                className={`mt-4 text-center text-xs ${
-                    !status
+                className={`mt-4 text-center text-xs ${!status
                         ? "text-gray-500"
                         : status.includes("successfully")
                             ? "text-green-600"
                             : status === "Sending..."
                                 ? "text-blue-600"
                                 : "text-red-600"
-                }`}
+                    }`}
             >
                 {status || "Your information is safe with us."}
             </p>
@@ -567,9 +564,10 @@ Contact: ${phone}`;
         <main className="min-h-screen bg-[#f8f9fb]">
             {/* Products Section */}
             <section className="mx-auto max-w-[1700px] lg:py-12">
+               
                 <LandingHero />
                 <GapFillerSizes />
-                <LandingAirBagSizes/>
+                <LandingAirBagSizes />
                 <Clientele />
                 <Categories />
                 <PromoBanners />
@@ -577,32 +575,32 @@ Contact: ${phone}`;
                 <Testimonials />
             </section>
 
-{/* Quick Enquiry Section - Full Width */}
-<section className="w-full bg-[#F8FAFC] px-4 py-12 sm:px-8 lg:px-12 lg:py-20 xl:px-20">
-    <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            {/* Quick Enquiry Section - Full Width */}
+            <section className="w-full bg-[#F8FAFC] px-4 py-12 sm:px-8 lg:px-12 lg:py-20 xl:px-20">
+                <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
 
-        {/* Left: Text Content */}
-        <div className="text-center text-[#102A43] lg:text-left">
-            <span className="text-xs font-semibold uppercase tracking-[2px] text-[#B45309]">
-                Get In Touch
-            </span>
+                    {/* Left: Text Content */}
+                    <div className="text-center text-[#102A43] lg:text-left">
+                        <span className="text-xs font-semibold uppercase tracking-[2px] text-[#B45309]">
+                            Get In Touch
+                        </span>
 
-            <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
-                Ready to Source Packaging in Bulk?
-            </h2>
+                        <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+                            Ready to Source Packaging in Bulk?
+                        </h2>
 
-            <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-[#F5A623] lg:mx-0" />
+                        <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-[#F5A623] lg:mx-0" />
 
-            <p className="mx-auto mt-5 max-w-2xl text-base font-semibold leading-relaxed text-[#102A43] lg:mx-0 lg:text-lg">
-                Get in Touch with D Pack Today!
-            </p>
-            <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-gray-600 lg:mx-0 lg:text-lg">
-                Discuss your packaging requirements and request a quotation for your business.
-            </p>
-        </div>
+                        <p className="mx-auto mt-5 max-w-2xl text-base font-semibold leading-relaxed text-[#102A43] lg:mx-0 lg:text-lg">
+                            Get in Touch with D Pack Today!
+                        </p>
+                        <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-gray-600 lg:mx-0 lg:text-lg">
+                            Discuss your packaging requirements and request a quotation for your business.
+                        </p>
+                    </div>
 
-        {/* Right: Form */}
-        <div className="w-full rounded-2xl border border-gray-200 border-t-8 border-t-[#F5A623] bg-white p-5 shadow-xl sm:p-8">
+                    {/* Right: Form */}
+                    <div className="w-full rounded-2xl border border-gray-200 border-t-8 border-t-[#F5A623] bg-white p-5 shadow-xl sm:p-8">
                         {/* Form Header */}
                         <div className="mb-6 border-b border-gray-200 pb-5">
                             <h3 className="text-2xl font-bold text-[#102A43]">
