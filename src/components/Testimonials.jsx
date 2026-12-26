@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, MapPin, Quote, ShieldCheck, Star } from "lucide-react";
 
-const AUTOPLAY_MS = 5000;
+const AUTOPLAY_MS = 3000;
 const EASE = [0.16, 1, 0.3, 1];
 
 const testimonials = [
