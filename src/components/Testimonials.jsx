@@ -136,7 +136,6 @@ export default function Testimonials() {
               Manufacturers, logistics teams and e-commerce businesses trust DPACK protective packaging for safer deliveries across India.
             </p> */}
 
-            {/* TRUST STAT */}
             <motion.div
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}

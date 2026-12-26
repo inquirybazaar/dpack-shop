@@ -152,6 +152,10 @@ export default function Footer() {
   if (isAdminRoute) {
     return null;
   }
+  // Change this if your inquiry page uses a different URL
+  const isInquiryRoute = pathname.startsWith("/inquiry");
+  // On the inquiry page "Shop Products" opens the quote modal instead
+  const ShopButton = isInquiryRoute ? "button" : Link;
   return (
     <footer
       className="
@@ -378,219 +382,223 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* ===================================================
-          NEWSLETTER / SHOP CTA
-      =================================================== */}
+      {!isInquiryRoute && (
+        <>
+          {/* ===================================================
+              NEWSLETTER / SHOP CTA
+          =================================================== */}
 
-      <div
-        className="
-          relative
-          z-10
-
-          border-b
-          border-white/10
-        "
-      >
-        <div
-          className="
-            mx-auto
-            grid
-            max-w-[1500px]
-
-            gap-8
-
-            px-5
-            py-9
-
-            sm:px-8
-
-            lg:grid-cols-[1fr_1fr]
-            lg:items-center
-            lg:px-12
-          "
-        >
-          {/* LEFT */}
-
-          <motion.div
-            initial={{
-              opacity: 0,
-              x: -30,
-            }}
-            whileInView={{
-              opacity: 1,
-              x: 0,
-            }}
-            viewport={{
-              once: true,
-            }}
-            transition={{
-              duration: 0.7,
-            }}
-          >
-            <div
-              className="
-                flex
-                items-center
-                gap-3
-              "
-            >
-              <span
-                className="
-                  h-[3px]
-                  w-8
-                  bg-[#F5A623]
-                "
-              />
-
-              <span
-                className="
-                  text-[14px]
-                  font-black
-                  uppercase
-                  tracking-[0.14em]
-                  text-[#F5A623]
-                "
-              >
-                Stay Connected
-              </span>
-            </div>
-
-            <h2
-              className="
-                mt-3
-
-                text-[27px]
-                font-black
-                leading-[1]
-                tracking-[-0.035em]
-                text-white
-
-                sm:text-[32px]
-              "
-            >
-              Better packaging.
-              <span className="text-white/45">
-                {" "}Safer deliveries.
-              </span>
-            </h2>
-          </motion.div>
-
-          {/* NEWSLETTER */}
-
-          <motion.div
-            initial={{
-              opacity: 0,
-              x: 30,
-            }}
-            whileInView={{
-              opacity: 1,
-              x: 0,
-            }}
-            viewport={{
-              once: true,
-            }}
-            transition={{
-              duration: 0.7,
-            }}
+          <div
             className="
-              flex
-              w-full
+              relative
+              z-10
 
-              border
-              border-white/15
-
-              bg-white/[0.04]
-
-              p-1.5
-
-              transition-colors
-              duration-300
-
-              focus-within:border-[#F5A623]/70
+              border-b
+              border-white/10
             "
           >
             <div
               className="
-                flex
-                flex-1
-                items-center
-                gap-3
+                mx-auto
+                grid
+                max-w-[1500px]
 
-                px-3
-              "
-            >
-              <Mail
-                size={15}
-                className="
-                  shrink-0
-                  text-[#F5A623]
-                "
-              />
-
-              <input
-                type="email"
-                placeholder="Enter your email address"
-
-                className="
-                  w-full
-
-                  bg-transparent
-
-                  py-3
-
-                  text-[14px]
-                  text-white
-
-                  outline-none
-
-                  placeholder:text-white/35
-                "
-              />
-            </div>
-
-            <button
-              type="button"
-
-              className="
-                group/news
-
-                flex
-                shrink-0
-                items-center
-                gap-2
-
-                bg-[#F5A623]
+                gap-8
 
                 px-5
+                py-9
 
-                text-[14px]
-                font-black
-                uppercase
-                tracking-[0.05em]
-                text-[#123B5D]
+                sm:px-8
 
-                transition-colors
-                duration-300
-
-                hover:bg-white
+                lg:grid-cols-[1fr_1fr]
+                lg:items-center
+                lg:px-12
               "
             >
-              Subscribe
+              {/* LEFT */}
 
-              <ArrowRight
-                size={14}
+              <motion.div
+                initial={{
+                  opacity: 0,
+                  x: -30,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  x: 0,
+                }}
+                viewport={{
+                  once: true,
+                }}
+                transition={{
+                  duration: 0.7,
+                }}
+              >
+                <div
+                  className="
+                    flex
+                    items-center
+                    gap-3
+                  "
+                >
+                  <span
+                    className="
+                      h-[3px]
+                      w-8
+                      bg-[#F5A623]
+                    "
+                  />
 
+                  <span
+                    className="
+                      text-[14px]
+                      font-black
+                      uppercase
+                      tracking-[0.14em]
+                      text-[#F5A623]
+                    "
+                  >
+                    Stay Connected
+                  </span>
+                </div>
+
+                <h2
+                  className="
+                    mt-3
+
+                    text-[27px]
+                    font-black
+                    leading-[1]
+                    tracking-[-0.035em]
+                    text-white
+
+                    sm:text-[32px]
+                  "
+                >
+                  Better packaging.
+                  <span className="text-white/45">
+                    {" "}Safer deliveries.
+                  </span>
+                </h2>
+              </motion.div>
+
+              {/* NEWSLETTER */}
+
+              <motion.div
+                initial={{
+                  opacity: 0,
+                  x: 30,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  x: 0,
+                }}
+                viewport={{
+                  once: true,
+                }}
+                transition={{
+                  duration: 0.7,
+                }}
                 className="
-                  transition-transform
+                  flex
+                  w-full
+
+                  border
+                  border-white/15
+
+                  bg-white/[0.04]
+
+                  p-1.5
+
+                  transition-colors
                   duration-300
 
-                  group-hover/news:translate-x-1
+                  focus-within:border-[#F5A623]/70
                 "
-              />
-            </button>
-          </motion.div>
-        </div>
-      </div>
+              >
+                <div
+                  className="
+                    flex
+                    flex-1
+                    items-center
+                    gap-3
+
+                    px-3
+                  "
+                >
+                  <Mail
+                    size={15}
+                    className="
+                      shrink-0
+                      text-[#F5A623]
+                    "
+                  />
+
+                  <input
+                    type="email"
+                    placeholder="Enter your email address"
+
+                    className="
+                      w-full
+
+                      bg-transparent
+
+                      py-3
+
+                      text-[14px]
+                      text-white
+
+                      outline-none
+
+                      placeholder:text-white/35
+                    "
+                  />
+                </div>
+
+                <button
+                  type="button"
+
+                  className="
+                    group/news
+
+                    flex
+                    shrink-0
+                    items-center
+                    gap-2
+
+                    bg-[#F5A623]
+
+                    px-5
+
+                    text-[14px]
+                    font-black
+                    uppercase
+                    tracking-[0.05em]
+                    text-[#123B5D]
+
+                    transition-colors
+                    duration-300
+
+                    hover:bg-white
+                  "
+                >
+                  Subscribe
+
+                  <ArrowRight
+                    size={14}
+
+                    className="
+                      transition-transform
+                      duration-300
+
+                      group-hover/news:translate-x-1
+                    "
+                  />
+                </button>
+              </motion.div>
+            </div>
+          </div>
+        </>
+      )}
 
       {/* ===================================================
           MAIN FOOTER
@@ -615,15 +623,15 @@ export default function Footer() {
         "
       >
         <div
-          className="
+          className={`
             grid
             gap-10
 
             sm:grid-cols-2
 
-            lg:grid-cols-[1.35fr_0.9fr_0.8fr_0.9fr_1.15fr]
+            ${isInquiryRoute ? "" : "lg:grid-cols-[1.35fr_0.9fr_0.8fr_0.9fr_1.15fr]"}
             lg:gap-10
-          "
+          `}
         >
           {/* =================================================
               BRAND
@@ -683,11 +691,14 @@ export default function Footer() {
 
             {/* SHOP BUTTON */}
 
-            <Link
-              href="/products"
+            <ShopButton
+              {...(isInquiryRoute
+                ? { type: "button", "data-quote": true }
+                : { href: "/products" })}
 
               className="
                 group/shop
+                cursor-pointer
 
                 mt-6
 
@@ -727,38 +738,42 @@ export default function Footer() {
                   group-hover/shop:translate-x-1
                 "
               />
-            </Link>
+            </ShopButton>
           </motion.div>
 
-          {/* =================================================
-              PRODUCTS
-          ================================================= */}
+          {!isInquiryRoute && (
+            <>
+              {/* =================================================
+                  PRODUCTS
+              ================================================= */}
 
-          <FooterLinks
-            title="Products"
-            links={productLinks}
-            delay={0.05}
-          />
+              <FooterLinks
+                title="Products"
+                links={productLinks}
+                delay={0.05}
+              />
 
-          {/* =================================================
-              SHOP
-          ================================================= */}
+              {/* =================================================
+                  SHOP
+              ================================================= */}
 
-          <FooterLinks
-            title="Shop"
-            links={shopLinks}
-            delay={0.1}
-          />
+              <FooterLinks
+                title="Shop"
+                links={shopLinks}
+                delay={0.1}
+              />
 
-          {/* =================================================
-              SUPPORT
-          ================================================= */}
+              {/* =================================================
+                  SUPPORT
+              ================================================= */}
 
-          <FooterLinks
-            title="Support"
-            links={customerLinks}
-            delay={0.15}
-          />
+              <FooterLinks
+                title="Support"
+                links={customerLinks}
+                delay={0.15}
+              />
+            </>
+          )}
 
           {/* =================================================
               CONTACT

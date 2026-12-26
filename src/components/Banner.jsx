@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "motion/react";
 import {
   ArrowRight,
@@ -21,6 +22,7 @@ const banners = [
     description:
       "Shop larger quantities of protective packaging and keep your shipping supplies ready.",
     button: "Shop Bulk Packs",
+    link: "/products",
     image: "https://packingairbag.com/cat/1.webp",
 
     // Dark blue promotional banner
@@ -39,6 +41,7 @@ const banners = [
     description:
       "Discover reliable air packaging designed to protect your products from packing to delivery.",
     button: "Shop Now",
+    link: "/products",
     image: "https://packingairbag.com/cat/5.webp",
 
     // Light blue promotional banner
@@ -73,7 +76,12 @@ const cardVariants = {
   },
 };
 
-export default function PromoBanners() {
+/* quoteModal: the button opens the quote popup and nothing navigates.
+   Without it, each banner links to its page as before. */
+export default function PromoBanners({ quoteModal = false }) {
+  const Card = quoteModal ? "div" : Link;
+  const Cta = quoteModal ? "button" : "span";
+
   return (
     <section
       className="
@@ -277,7 +285,8 @@ export default function PromoBanners() {
                 delay: index * 0.1,
               }}
             >
-              <div
+              <Card
+                {...(!quoteModal && { href: banner.link })}
                 className="
                   group
                   relative
@@ -462,8 +471,7 @@ export default function PromoBanners() {
                     className="
                       max-w-[330px]
 
-                      text-[30px]
-                      max-[359px]:text-[26px]
+                      text-[clamp(23px,7.5vw,30px)]
                       font-black
                       leading-[0.95]
                       tracking-[-0.045em]
@@ -542,21 +550,18 @@ export default function PromoBanners() {
                     }}
                     className="mt-5"
                   >
-                    <button
-                      type="button"
-                      data-quote
+                    <Cta
+                      {...(quoteModal && { type: "button", "data-quote": true })}
                       className={[
                         "inline-flex",
-                        "items-center",
+                        "w-max",
                         "whitespace-nowrap",
                         "cursor-pointer",
-                        "gap-1.5",
-                        "sm:gap-3",
-                        "px-3",
-                        "sm:px-5",
+                        "items-center",
+                        "gap-2 sm:gap-3",
+                        "px-3 sm:px-5",
                         "py-3",
-                        "text-[11px]",
-                        "sm:text-[12px]",
+                        "text-[11px] sm:text-[12px]",
                         "font-black",
                         "uppercase",
                         "sm:tracking-[0.06em]",
@@ -584,7 +589,7 @@ export default function PromoBanners() {
                         strokeWidth={2}
                         className="shrink-0"
                       />
-                    </button>
+                    </Cta>
                   </motion.div>
                 </div>
 
@@ -711,7 +716,7 @@ export default function PromoBanners() {
                     group-hover:w-full
                   "
                 />
-              </div>
+              </Card>
             </motion.div>
           ))}
         </div>
