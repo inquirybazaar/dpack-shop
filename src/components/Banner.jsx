@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "motion/react";
 import {
   ArrowRight,
@@ -22,7 +21,6 @@ const banners = [
     description:
       "Shop larger quantities of protective packaging and keep your shipping supplies ready.",
     button: "Shop Bulk Packs",
-    link: "/products",
     image: "https://packingairbag.com/cat/1.webp",
 
     // Dark blue promotional banner
@@ -41,7 +39,6 @@ const banners = [
     description:
       "Discover reliable air packaging designed to protect your products from packing to delivery.",
     button: "Shop Now",
-    link: "/products",
     image: "https://packingairbag.com/cat/5.webp",
 
     // Light blue promotional banner
@@ -280,8 +277,7 @@ export default function PromoBanners() {
                 delay: index * 0.1,
               }}
             >
-              <Link
-                href={banner.link}
+              <div
                 className="
                   group
                   relative
@@ -379,7 +375,7 @@ export default function PromoBanners() {
                     flex-col
                     justify-center
 
-                    px-6
+                    px-4
                     py-7
 
                     sm:min-h-[275px]
@@ -467,6 +463,7 @@ export default function PromoBanners() {
                       max-w-[330px]
 
                       text-[30px]
+                      max-[359px]:text-[26px]
                       font-black
                       leading-[0.95]
                       tracking-[-0.045em]
@@ -545,20 +542,27 @@ export default function PromoBanners() {
                     }}
                     className="mt-5"
                   >
-                    <span
+                    <button
+                      type="button"
+                      data-quote
                       className={[
                         "inline-flex",
                         "items-center",
-                        "gap-3",
-                        "px-5",
+                        "whitespace-nowrap",
+                        "cursor-pointer",
+                        "gap-1.5",
+                        "sm:gap-3",
+                        "px-3",
+                        "sm:px-5",
                         "py-3",
-                        "text-[12px]",
+                        "text-[11px]",
+                        "sm:text-[12px]",
                         "font-black",
                         "uppercase",
-                        "tracking-[0.06em]",
+                        "sm:tracking-[0.06em]",
                         "transition-all",
                         "duration-300",
-                        "group-hover:gap-4",
+                        "sm:group-hover:gap-4",
                         banner.type === "dark"
                           ? [
                               "bg-[#F5A623]",
@@ -578,8 +582,9 @@ export default function PromoBanners() {
                       <ArrowRight
                         size={14}
                         strokeWidth={2}
+                        className="shrink-0"
                       />
-                    </span>
+                    </button>
                   </motion.div>
                 </div>
 
@@ -706,7 +711,7 @@ export default function PromoBanners() {
                     group-hover:w-full
                   "
                 />
-              </Link>
+              </div>
             </motion.div>
           ))}
         </div>

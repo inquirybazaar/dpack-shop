@@ -132,9 +132,9 @@ export default function Testimonials() {
               <span className="text-[#123B5D]"> ship.</span>
             </h2>
 
-            <p className="mt-6 max-w-[450px] text-[14px] leading-7 text-[#66737D]">
+            {/* <p className="mt-6 max-w-[450px] text-[14px] leading-7 text-[#66737D]">
               Manufacturers, logistics teams and e-commerce businesses trust DPACK protective packaging for safer deliveries across India.
-            </p>
+            </p> */}
 
             {/* TRUST STAT */}
             <motion.div

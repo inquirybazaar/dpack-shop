@@ -7,7 +7,6 @@ import Link from "next/link";
 import {
     Search,
     SlidersHorizontal,
-    ChevronRight,
     ChevronDown,
     ArrowUpRight,
     Package,
@@ -548,12 +547,12 @@ Contact: ${phone}`;
                 role="status"
                 aria-live="polite"
                 className={`mt-4 text-center text-xs ${!status
-                        ? "text-gray-500"
-                        : status.includes("successfully")
-                            ? "text-green-600"
-                            : status === "Sending..."
-                                ? "text-blue-600"
-                                : "text-red-600"
+                    ? "text-gray-500"
+                    : status.includes("successfully")
+                        ? "text-green-600"
+                        : status === "Sending..."
+                            ? "text-blue-600"
+                            : "text-red-600"
                     }`}
             >
                 {status || "Your information is safe with us."}
@@ -565,7 +564,7 @@ Contact: ${phone}`;
         <main className="min-h-screen bg-[#f8f9fb]">
             {/* Products Section */}
             <section className="mx-auto max-w-[1700px]">
-               
+
                 <LandingHero />
                 <Clientele />
                 <GapFillerSizes />
@@ -573,7 +572,7 @@ Contact: ${phone}`;
                 <LandingAbout />
                 <Categories />
                 <PromoBanners />
-                <Industries/>
+                <Industries />
                 <Testimonials />
             </section>
 

@@ -105,7 +105,6 @@ export default function GapFillerSizes() {
   const [activeSize, setActiveSize] = useState("All");
   const [paused, setPaused] = useState(false);
   const [scroll, setScroll] = useState({ atStart: true, atEnd: false, visible: 1, offset: 0 });
-  const [showAll, setShowAll] = useState(false);
   const trackRef = useRef(null);
 
   const products = activeSize === "All" ? gapFillerProducts : gapFillerProducts.filter((p) => p.size === activeSize);
@@ -180,10 +179,7 @@ export default function GapFillerSizes() {
               key={size}
               type="button"
               aria-pressed={activeSize === size}
-              onClick={() => {
-                setActiveSize(size);
-                setShowAll(false);
-              }}
+              onClick={() => setActiveSize(size)}
               className={`shrink-0 rounded-full border px-4 py-2 text-[13px] font-bold transition-colors ${
                 activeSize === size
                   ? "border-[#123B5D] bg-[#123B5D] text-white"
@@ -206,22 +202,25 @@ export default function GapFillerSizes() {
               key={product.id}
               product={product}
               onHover={setPaused}
-              hideOnPhone={!showAll && index >= MOBILE_LIMIT}
+              hideOnPhone={index >= MOBILE_LIMIT}
             />
           ))}
         </ul>
 
-        {/* View more (phones only) */}
-        {products.length > MOBILE_LIMIT && (
-          <button
-            type="button"
-            aria-expanded={showAll}
-            onClick={() => setShowAll(!showAll)}
-            className="mx-auto mt-5 block rounded-full bg-[#123B5D] px-6 py-3 text-[13px] font-bold text-white sm:hidden"
-          >
-            {showAll ? "View less" : "View more"}
-          </button>
-        )}
+        {/* WhatsApp Now (phones only) */}
+        <a
+          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+            activeSize === "All"
+              ? "Hi, I am interested in your gap fillers. Please share the price."
+              : `Hi, I am interested in ${activeSize} gap fillers. Please share the price.`
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mx-auto mt-5 flex w-fit items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-[13px] font-bold text-white transition-colors hover:bg-[#1DA851] sm:hidden"
+        >
+          <FaWhatsapp aria-hidden="true" size={18} />
+          WhatsApp Now
+        </a>
 
         {/* Progress bar */}
         <div aria-hidden="true" className="relative mt-4 hidden h-[3px] bg-[#123B5D]/10 sm:block">

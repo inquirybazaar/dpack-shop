@@ -244,6 +244,21 @@ export default function LandingAirBagSizes() {
               ))}
         </ul>
 
+        {/* WhatsApp Now (phones only) */}
+        <a
+          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+            activeSize === "All"
+              ? "Hi, I am interested in your air bags. Please share the price."
+              : `Hi, I am interested in air bags for ${activeSize} bottles. Please share the price.`
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mx-auto mt-5 flex w-fit items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-[13px] font-bold text-white transition-colors hover:bg-[#1DA851] sm:hidden"
+        >
+          <FaWhatsapp aria-hidden="true" size={18} />
+          WhatsApp Now
+        </a>
+
         {/* Progress bar */}
         <div aria-hidden="true" className="relative mt-4 hidden h-[3px] bg-[#123B5D]/10 sm:block">
           <span

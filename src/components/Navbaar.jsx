@@ -29,9 +29,7 @@ import {
 } from "lucide-react";
 import { handleCallClick } from "@/lib/track";
 
-/* =========================================================
-   NAVIGATION
-========================================================= */
+
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -40,10 +38,6 @@ const navLinks = [
   { name: "Contact Us", href: "/contact-us" },
 ];
 
-/* =========================================================
-   DEFAULT CATEGORIES
-   Shown whenever /api/categories is empty or unavailable.
-========================================================= */
 
 const DEFAULT_CATEGORIES = [
   "Air Column Rolls",
@@ -56,9 +50,6 @@ const DEFAULT_CATEGORIES = [
   "Packaging Air Bags",
 ];
 
-/* =========================================================
-   CATEGORY HELPERS
-========================================================= */
 
 function getCategoryName(category) {
   return String(
@@ -90,9 +81,6 @@ function getCategoryHref(category) {
   return `/products-categories/${slug}`;
 }
 
-/* =========================================================
-   PRODUCT HELPERS (used by search suggestions)
-========================================================= */
 
 function getProductSlug(product) {
   return (
@@ -196,6 +184,7 @@ const MAX_SUGGESTIONS = 6;
 function SearchBox({ variant = "desktop" }) {
   const router = useRouter();
   const pathname = usePathname();
+
 
   const wrapperRef = useRef(null);
 
@@ -700,7 +689,9 @@ export default function Navbar() {
   /* =======================================================
      BODY LOCK
   ======================================================= */
-
+  const hideHeaderActions =
+    pathname === "/inquiry" || pathname.startsWith("/inquiry/");
+    
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
 
@@ -921,93 +912,97 @@ export default function Navbar() {
               <div className="mx-1 h-9 w-px bg-[#E5E7EB]" />
 
               {/* ACCOUNT */}
+              {!hideHeaderActions && (
+                <>
+                  <HeaderIcon href="/my-account" label="Account">
+                    <UserRound size={22} strokeWidth={1.7} />
+                  </HeaderIcon>
 
-              <HeaderIcon href="/my-account" label="Account">
-                <UserRound size={22} strokeWidth={1.7} />
-              </HeaderIcon>
+                  {/* WISHLIST */}
 
-              {/* WISHLIST */}
+                  <HeaderIcon
+                    href="/wishlist"
+                    label="Wishlist"
+                    badge={wishlistCount}
+                  >
+                    <Heart size={23} strokeWidth={1.7} />
+                  </HeaderIcon>
 
-              <HeaderIcon
-                href="/wishlist"
-                label="Wishlist"
-                badge={wishlistCount}
-              >
-                <Heart size={23} strokeWidth={1.7} />
-              </HeaderIcon>
+                  {/* CART */}
 
-              {/* CART */}
+                  <Link
+                    href="/cart"
+                    aria-label="Cart"
+                    className="group relative flex items-center gap-2 px-2"
+                  >
+                    <span className="flex h-[38px] w-[38px] items-center justify-center rounded-full text-[#171717] transition-all duration-300 group-hover:bg-[#F6E7E1] group-hover:text-[#F5A623]">
+                      <ShoppingBag size={23} strokeWidth={1.7} />
+                    </span>
 
-              <Link
-                href="/cart"
-                aria-label="Cart"
-                className="group relative flex items-center gap-2 px-2"
-              >
-                <span className="flex h-[38px] w-[38px] items-center justify-center rounded-full text-[#171717] transition-all duration-300 group-hover:bg-[#F6E7E1] group-hover:text-[#F5A623]">
-                  <ShoppingBag size={23} strokeWidth={1.7} />
-                </span>
+                    <div className="hidden xl:block">
+                      <span className="block text-[12px] font-medium text-[#171717]">
+                        Cart
+                      </span>
 
-                <div className="hidden xl:block">
-                  <span className="block text-[12px] font-medium text-[#171717]">
-                    Cart
-                  </span>
+                      <span className="block text-[11px] font-semibold text-[#171717]">
+                        {formatINR(cartTotal)}
+                      </span>
+                    </div>
 
-                  <span className="block text-[11px] font-semibold text-[#171717]">
-                    {formatINR(cartTotal)}
-                  </span>
-                </div>
-
-                <span className="absolute left-[28px] top-[-2px] flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#F5A623] px-1 text-[8px] font-bold text-white ring-2 ring-white">
-                  {cartItemCount}
-                </span>
-              </Link>
+                    <span className="absolute left-[28px] top-[-2px] flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#F5A623] px-1 text-[8px] font-bold text-white ring-2 ring-white">
+                      {cartItemCount}
+                    </span>
+                  </Link>
+                </>
+              )}
             </div>
 
-            {/* MOBILE ACTIONS */}
+          {/* MOBILE ACTIONS */}
 
-            <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
-              {/* MOBILE WISHLIST */}
+<div className="flex shrink-0 items-center gap-1.5 lg:hidden">
+  {!hideHeaderActions && (
+    <>
+      {/* MOBILE WISHLIST */}
+      <Link
+        href="/wishlist"
+        aria-label="Wishlist"
+        className="relative flex h-9 w-9 items-center justify-center rounded-full text-[#0C203A] transition-colors hover:bg-[#F6E7E1] hover:text-[#F5A623] sm:h-10 sm:w-10"
+      >
+        <Heart size={20} strokeWidth={1.8} />
 
-              <Link
-                href="/wishlist"
-                aria-label="Wishlist"
-                className="relative flex h-9 w-9 items-center justify-center rounded-full text-[#0C203A] transition-colors hover:bg-[#F6E7E1] hover:text-[#F5A623] sm:h-10 sm:w-10"
-              >
-                <Heart size={20} strokeWidth={1.8} />
+        {wishlistCount > 0 && (
+          <span className="absolute right-0 top-0 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-[#F5A623] px-1 text-[8px] font-bold text-white">
+            {wishlistCount}
+          </span>
+        )}
+      </Link>
 
-                {wishlistCount > 0 && (
-                  <span className="absolute right-0 top-0 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-[#F5A623] px-1 text-[8px] font-bold text-white">
-                    {wishlistCount}
-                  </span>
-                )}
-              </Link>
+      {/* MOBILE CART */}
+      <Link
+        href="/cart"
+        aria-label="Cart"
+        className="relative flex h-9 w-9 items-center justify-center rounded-full text-[#0C203A] transition-colors hover:bg-[#F6E7E1] hover:text-[#F5A623] sm:h-10 sm:w-10"
+      >
+        <ShoppingBag size={20} strokeWidth={1.8} />
 
-              {/* MOBILE CART */}
+        <span className="absolute right-0 top-0 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-[#F5A623] px-1 text-[8px] font-bold text-white">
+          {cartItemCount}
+        </span>
+      </Link>
+    </>
+  )}
 
-              <Link
-                href="/cart"
-                aria-label="Cart"
-                className="relative flex h-9 w-9 items-center justify-center rounded-full text-[#0C203A] transition-colors hover:bg-[#F6E7E1] hover:text-[#F5A623] sm:h-10 sm:w-10"
-              >
-                <ShoppingBag size={20} strokeWidth={1.8} />
-
-                <span className="absolute right-0 top-0 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-[#F5A623] px-1 text-[8px] font-bold text-white">
-                  {cartItemCount}
-                </span>
-              </Link>
-
-              {/* MOBILE MENU */}
-
-              <button
-                type="button"
-                onClick={() => setMobileOpen(true)}
-                aria-label="Open menu"
-                aria-expanded={mobileOpen}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F6E7E1] text-[#F5A623] sm:h-10 sm:w-10"
-              >
-                <Menu size={21} />
-              </button>
-            </div>
+  {/* MOBILE MENU */}
+  <button
+    type="button"
+    onClick={() => setMobileOpen(true)}
+    aria-label="Open menu"
+    aria-expanded={mobileOpen}
+    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F6E7E1] text-[#F5A623] sm:h-10 sm:w-10"
+  >
+    <Menu size={21} />
+  </button>
+</div>
           </div>
         </div>
 
@@ -1239,7 +1234,7 @@ export default function Navbar() {
               </nav>
 
               {/* QUICK LINKS */}
-
+{!hideHeaderActions && (
               <div className="mx-4 mt-3 grid grid-cols-3 overflow-hidden rounded-sm border border-[#E5E7EB] sm:mx-5">
                 <Link
                   href="/wishlist"
@@ -1279,7 +1274,7 @@ export default function Navbar() {
                   </span>
                 </Link>
               </div>
-
+)}
               {/* CONTACT */}
 
               <div className="mx-4 mt-4 bg-[#F6E7E1] p-4 sm:mx-5 sm:mt-5 sm:p-5">
