@@ -81,3 +81,13 @@ body {
 
   background-size: 9px 9px;
 }
+
+
+/* Reserve room for the advertising strip instead of shifting the header */
+body {
+  padding-top: 32px !important;
+}
+
+body header.relative {
+  top: 0 !important;
+}

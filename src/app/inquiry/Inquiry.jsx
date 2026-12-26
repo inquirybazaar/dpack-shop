@@ -563,12 +563,12 @@ Contact: ${phone}`;
     return (
         <main className="min-h-screen bg-[#f8f9fb]">
             {/* Products Section */}
-            <section className="mx-auto max-w-[1700px] lg:py-12">
+            <section className="mx-auto max-w-[1700px]">
                
                 <LandingHero />
+                <Clientele />
                 <GapFillerSizes />
                 <LandingAirBagSizes />
-                <Clientele />
                 <Categories />
                 <PromoBanners />
                 <LandingAbout />

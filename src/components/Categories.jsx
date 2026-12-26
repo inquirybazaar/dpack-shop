@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Package } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { getHomeProducts } from "@/lib/homeProducts";
 
 const AUTOPLAY_MS = 3000;
+const WHATSAPP_NUMBER = "917669988825";
 const EASE = [0.22, 1, 0.36, 1];
 
 /* Order of this object is the order of the cards */
@@ -47,6 +48,7 @@ export default function Categories() {
   const [paused, setPaused] = useState(false);
   const trackRef = useRef(null);
   const reduceMotion = useReducedMotion();
+  const [dots, setDots] = useState({ count: 1, active: 0 });
 
   useEffect(() => {
     let mounted = true;
@@ -68,6 +70,40 @@ export default function Categories() {
       mounted = false;
     };
   }, []);
+
+  /* One dot per slider position */
+  const getStep = (track) => {
+    const first = track.children[0]?.offsetLeft;
+    const next = Array.from(track.children).find((card) => card.offsetLeft > first);
+    return next ? next.offsetLeft - first : 0;
+  };
+
+  const updateDots = () => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const step = getStep(track);
+    const max = track.scrollWidth - track.clientWidth;
+    if (!step || max <= 4) return setDots({ count: 1, active: 0 });
+
+    const count = Math.ceil((max - 4) / step) + 1;
+    const active =
+      track.scrollLeft >= max - 4 ? count - 1 : Math.min(count - 1, Math.round(track.scrollLeft / step));
+    setDots({ count, active });
+  };
+
+  const goToDot = (index) => {
+    const track = trackRef.current;
+    if (!track) return;
+    track.scrollTo({ left: index * getStep(track), behavior: reduceMotion ? "auto" : "smooth" });
+  };
+
+  useEffect(() => {
+    if (loading) return;
+    updateDots();
+    window.addEventListener("resize", updateDots);
+    return () => window.removeEventListener("resize", updateDots);
+  }, [loading]);
 
   /* AUTOMATIC SLIDER: one card at a time, then back to the start */
   useEffect(() => {
@@ -115,6 +151,9 @@ export default function Categories() {
               {categoryOrder.map((key) => (
                 <CategorySkeleton key={key} />
               ))}
+              <div className="sm:hidden">
+                <CategorySkeleton />
+              </div>
             </div>
           </div>
         </div>
@@ -159,6 +198,7 @@ export default function Categories() {
             <div className="w-full min-w-0">
               <div
                 ref={trackRef}
+                onScroll={updateDots}
                 onTouchStart={() => setPaused(true)}
                 onTouchEnd={() => setPaused(false)}
                 onTouchCancel={() => setPaused(false)}
@@ -176,12 +216,9 @@ export default function Categories() {
                     viewport={{ once: true, amount: 0.15 }}
                     onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
                     onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
-                    className="h-full min-w-0 max-sm:last:col-span-2 max-sm:last:w-[calc(50%-6px)] max-sm:last:justify-self-center"
+                    className="h-full min-w-0"
                   >
-                    <Link
-                      href={category.href}
-                      className="group relative block h-full overflow-hidden rounded-[13px] bg-[#F7F4EE] shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(0,0,0,0.18)]"
-                    >
+                    <div className="group relative block h-full overflow-hidden rounded-[13px] bg-[#F7F4EE] shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-500 hover:shadow-[0_18px_38px_rgba(0,0,0,0.18)]">
                       <div className="relative h-[130px] overflow-hidden bg-[radial-gradient(circle_at_50%_45%,#ffffff_0%,#F7F4EE_55%,#EDE8DF_100%)] sm:h-[195px] lg:h-[190px] xl:h-[215px]">
                         <div className="pointer-events-none absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/80 blur-2xl transition-transform duration-700 group-hover:scale-125" />
                         <motion.div className="absolute inset-0" whileHover={{ scale: 1.06 }} transition={{ duration: 0.7, ease: EASE }}>
@@ -198,29 +235,94 @@ export default function Categories() {
                         <span className="absolute left-3 top-3 flex h-7 min-w-7 items-center justify-center rounded-full border border-black/[0.06] bg-white/90 px-1.5 font-outfit text-[9px] font-semibold text-[#062033] shadow-sm backdrop-blur-sm">
                           {category.number}
                         </span>
-                        <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#062033] text-white opacity-80 shadow-lg transition-all duration-300 group-hover:rotate-[-8deg] group-hover:bg-[#F5A623] group-hover:opacity-100">
-                          <ArrowUpRight size={14} />
-                        </span>
                       </div>
 
-                      <div className="relative flex flex-col border-t border-black/[0.06] px-3 py-4 sm:px-4">
-                        <h3 className="min-h-[38px] font-outfit text-[14px] font-semibold leading-[1.4] text-[#15191C] transition-colors duration-300 group-hover:text-[#D78B00] sm:text-[16px]">
+                      <div className="relative flex flex-col border-t border-black/[0.06] px-2 py-4 sm:px-4">
+                        <h3 className="min-h-[32px] font-outfit text-[14px] font-semibold leading-[1.4] text-[#15191C] transition-colors duration-300 group-hover:text-[#D78B00] sm:text-[16px]">
                           {category.name}
                         </h3>
-                        <div className="mt-2 h-[2px] w-7 rounded-full bg-[#F5A623] transition-all duration-500 group-hover:w-12" />
-                        <div className="mt-2">
-                          <span className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#062033] px-2 py-2.5 sm:gap-2 sm:px-3 font-outfit text-xs font-semibold text-white transition-all duration-300 group-hover:bg-[#F5A623] group-hover:text-[#062033] sm:text-sm">
-                            <span>Explore<span className="hidden sm:inline"> Category</span></span>
-                            <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                          </span>
+                        <div className="flex items-center gap-1.5 sm:gap-2">
+                          <button
+                            type="button"
+                            data-quote
+                            data-product={category.name}
+                            className="h-9 min-w-0 flex-1 whitespace-nowrap rounded-lg bg-[#062033] px-1 font-outfit text-[11px] font-semibold text-white transition-colors hover:bg-[#F5A623] hover:text-[#062033] sm:text-sm"
+                          >
+                            Get a Quote
+                          </button>
+                          <a
+                            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi, I am interested in ${category.name}. Please share the price.`)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Enquire on WhatsApp about ${category.name}`}
+                            className="flex h-9 w-8 shrink-0 items-center justify-center rounded-lg bg-[#25D366] text-white transition-colors hover:bg-[#1DA851] sm:w-9"
+                          >
+                            <FaWhatsapp aria-hidden="true" size={18} />
+                          </a>
                         </div>
                       </div>
 
                       <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-[#F5A623] transition-all duration-500 group-hover:w-full" />
-                    </Link>
+                    </div>
                   </motion.div>
                 ))}
+
+                {/* Phones only: one card covering every category */}
+                <motion.div
+                  custom={categories.length}
+                  variants={cardVariants}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true, amount: 0.15 }}
+                  className="h-full min-w-0 sm:hidden"
+                >
+                  <button
+                    type="button"
+                    data-quote
+                    data-product="All Categories"
+                    className="flex h-full w-full flex-col items-start rounded-[13px] bg-[#F5A623] px-3 py-4 text-left text-[#062033] shadow-[0_10px_30px_rgba(0,0,0,0.10)]"
+                  >
+                    <Package aria-hidden="true" size={26} />
+                    <span className="mt-3 font-outfit text-[16px] font-semibold leading-tight">All Categories</span>
+                    <span className="mt-2 font-quicksand text-[11px] font-semibold leading-4">
+                      One enquiry for all your packaging needs:
+                    </span>
+                    <span className="mt-2 space-y-1 font-quicksand text-[11px] leading-4">
+                      {categories.map((category) => (
+                        <span key={category.id} className="block">• {category.name}</span>
+                      ))}
+                    </span>
+                    <span className="mt-auto block w-full pt-3">
+                      <span className="flex h-9 w-full items-center justify-center gap-1 whitespace-nowrap rounded-lg bg-[#062033] font-outfit text-[11px] font-semibold text-white">
+                        Get a Quote
+                        <ArrowUpRight aria-hidden="true" size={14} />
+                      </span>
+                    </span>
+                  </button>
+                </motion.div>
               </div>
+
+              {/* Indicator dots (tablet and desktop, where the row slides) */}
+              {dots.count > 1 && (
+                <div className="mt-3 hidden items-center justify-center sm:flex">
+                  {Array.from({ length: dots.count }, (_, index) => (
+                    <button
+                      key={index}
+                      type="button"
+                      onClick={() => goToDot(index)}
+                      aria-label={`Go to slide ${index + 1}`}
+                      aria-current={dots.active === index ? "true" : undefined}
+                      className="group/dot px-1 py-2"
+                    >
+                      <span
+                        className={`block h-2 rounded-full transition-all duration-300 ${
+                          dots.active === index ? "w-6 bg-[#F5A623]" : "w-2 bg-white/30 group-hover/dot:bg-white/60"
+                        }`}
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>

@@ -1,16 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 
 const AUTOPLAY_MS = 3000;
+const WHATSAPP_NUMBER = "917669988825";
 const R2 = "https://pub-6773b48348124a078cb55322f384ad44.r2.dev/dpack/products/";
 const IMG_A = R2 + "65b6450c-4dc2-4e3d-9248-9590f4132bee";
 const IMG_B = R2 + "3d7fb175-342c-4c19-a033-4b6ef15f3155";
 
-/* [size, quantity, image, link, product titles] */
 const groups = [
   ["100 × 200mm", 237, IMG_A, "/products/gap-filler-100mm-x-200mm", [
     "Shoe Gap Filler for Footwear Packaging",
@@ -56,10 +56,7 @@ function GapFillerCard({ product, onHover, hideOnPhone }) {
       onPointerLeave={(e) => e.pointerType === "mouse" && onHover(false)}
       className={`min-w-0 sm:w-[46%] sm:shrink-0 sm:snap-start md:w-[31%] xl:w-[23.5%] ${hideOnPhone ? "max-sm:hidden" : ""}`}
     >
-      <Link
-        href={product.slug}
-        className="group flex h-full flex-col overflow-hidden rounded-[10px] border border-[#E3E7E9] bg-white transition-shadow duration-300 hover:shadow-[0_14px_34px_rgba(18,59,93,0.14)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#2F7180]"
-      >
+      <div className="group flex h-full flex-col overflow-hidden rounded-[10px] border border-[#E3E7E9] bg-white transition-shadow duration-300 hover:shadow-[0_14px_34px_rgba(18,59,93,0.14)]">
         <div className="relative aspect-square overflow-hidden bg-[#EEF4F7]">
           <Image
             src={product.image}
@@ -76,14 +73,30 @@ function GapFillerCard({ product, onHover, hideOnPhone }) {
 
         <div className="flex flex-1 flex-col p-3 sm:p-4">
           <h3 className="line-clamp-3 text-[13px] font-bold leading-snug text-[#202830] sm:text-[15px]">{product.name}</h3>
-          <div className="mt-auto flex items-center justify-between pt-3 sm:pt-4">
-            <span className="rounded-sm bg-[#EEF4F7] px-2 py-1 text-[12px] font-bold text-[#123B5D]">{product.quantity} Pcs</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#123B5D] text-white transition-transform duration-300 group-hover:rotate-45">
-              <ArrowUpRight size={15} />
-            </span>
+          <div className="mt-auto pt-3 sm:pt-4">
+            {/* <span className="inline-block rounded-sm bg-[#EEF4F7] px-2 py-1 text-[12px] font-bold text-[#123B5D]">{product.quantity} Pcs</span> */}
+            <div className="mt-3 flex items-center gap-2">
+              <button
+                type="button"
+                data-quote
+                data-product={product.name}
+                className="h-9 min-w-0 flex-1 rounded-full bg-[#123B5D] px-2 text-[12px] font-bold text-white transition-colors hover:bg-[#F5A623] hover:text-[#123B5D] sm:text-[13px]"
+              >
+                Get a Quote
+              </button>
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi, I am interested in ${product.name}. Please share the price.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Enquire on WhatsApp about ${product.name}`}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white transition-colors hover:bg-[#1DA851]"
+              >
+                <FaWhatsapp aria-hidden="true" size={18} />
+              </a>
+            </div>
           </div>
         </div>
-      </Link>
+      </div>
     </li>
   );
 }

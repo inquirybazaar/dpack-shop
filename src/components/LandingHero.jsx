@@ -8,7 +8,7 @@ export default function LandingHero() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="mt-[6px] w-full overflow-hidden bg-white sm:mt-6">
+    <section className="mt-[2px] w-full overflow-hidden bg-white">
       <div className="relative mx-auto w-full max-w-[1920px]">
         {/* Visually hidden heading, kept for SEO and screen readers */}
         <h1 className="sr-only">
@@ -31,7 +31,7 @@ export default function LandingHero() {
           initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute bottom-2 left-3 z-10 sm:bottom-6 sm:left-8 lg:bottom-[10%] lg:left-[3.9%]"
+          className="absolute bottom-2 left-3 z-10 sm:bottom-6 sm:left-8 lg:bottom-[40%] lg:left-[3.9%]"
         >
           <Link
             href="/contact"
