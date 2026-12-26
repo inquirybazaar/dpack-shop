@@ -3,6 +3,9 @@ import Contact from "./Contact";
 export const metadata = {
   title: "Contact D Pack – Packaging Manufacturer & Importer",
   description: "Contact D Pack for air cushion bags, dunnage bags, air column packaging and other protective packaging products. Enquire about bulk orders.",
+  alternates: {
+    canonical: "https://dpackshop.com/contact-us",
+  },  
 };
 
 export default function Page() {

@@ -258,62 +258,44 @@ export default function Testimonials() {
 
                 <div className="relative z-10">
                   <div className="flex items-start justify-between">
-                    <motion.div
-                      initial={{ scale: 0, rotate: -45 }}
-                      animate={{ scale: 1, rotate: 0 }}
-                      transition={{ duration: 0.5, delay: 0.1, type: "spring" }}
+                    <div
                       className="flex h-[55px] w-[55px] items-center justify-center bg-[#123B5D] text-[#F5A623]"
                     >
                       <Quote size={23} strokeWidth={1.5} fill="currentColor" />
-                    </motion.div>
-                    <motion.div
-                      initial={{ opacity: 0, x: 15 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.2 }}
+                    </div>
+                    <div
                       className="flex items-center gap-2"
                     >
                       <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#DCEBF0] text-[#2F7180]">
                         <Check size={11} strokeWidth={3} />
                       </span>
                       <span className="text-[10px] font-black uppercase tracking-[0.12em] text-[#2F7180]">Verified Client</span>
-                    </motion.div>
+                    </div>
                   </div>
 
                   <div className="mt-6 flex items-center gap-1">
                     {[1, 2, 3, 4, 5].map((star) => (
-                      <motion.div
+                      <div
                         key={`${activeTestimonial.id}-${star}`}
-                        initial={{ opacity: 0, scale: 0, rotate: -30 }}
-                        animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                        transition={{ delay: 0.12 + star * 0.07, type: "spring", stiffness: 250 }}
                       >
                         <Star size={16} fill="currentColor" strokeWidth={0} className="text-[#F5A623]" />
-                      </motion.div>
+                      </div>
                     ))}
-                    <motion.span
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.55 }}
+                    <span
                       className="ml-2 text-[12px] font-bold text-[#123B5D]"
                     >
                       5.0
-                    </motion.span>
+                    </span>
                   </div>
 
-                  <motion.p
-                    initial={{ opacity: 0, y: 25 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.55, delay: 0.2 }}
+                  <p
                     className="mt-6 max-w-[620px] text-[19px] font-medium leading-[1.55] tracking-[-0.02em] text-[#202830] sm:text-[21px] lg:text-[23px]"
                   >
                     “{activeTestimonial.text}”
-                  </motion.p>
+                  </p>
                 </div>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.35 }}
+                <div
                   className="relative z-10"
                 >
                   <div className="mb-5 h-px w-full bg-[#123B5D]/10" />
@@ -343,7 +325,7 @@ export default function Testimonials() {
                       <span className="mt-1 block font-mono text-[12px] text-[#9BA4A9]">0{activeTestimonial.id}</span>
                     </div>
                   </div>
-                </motion.div>
+                </div>
 
                 {/* AUTOPLAY PROGRESS LINE */}
                 <motion.div

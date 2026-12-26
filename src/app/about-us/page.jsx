@@ -3,6 +3,9 @@ import AboutUs from "./AboutUs";
 export const metadata = {
   title: "About D Pack – Packaging Solutions Manufacturer & Importer",
   description: "Learn about D Pack, a packaging solutions manufacturer and importer offering innovative protective packaging products for businesses across India.",
+  alternates: {
+    canonical: "https://dpackshop.com/about-us",
+  },  
 };
 
 export default function AboutPage() {
