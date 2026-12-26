@@ -30,6 +30,7 @@ import AboutUs from "../about-us/AboutUs";
 import Testimonials from "@/components/Testimonials";
 import LandingAbout from "@/components/LandingAbout";
 import LandingAirBagSizes from "@/components/LandingAirBagSizes";
+import Industries from "@/components/Industries";
 const gapFillerProducts = [
     {
         id: 1,
@@ -569,9 +570,10 @@ Contact: ${phone}`;
                 <Clientele />
                 <GapFillerSizes />
                 <LandingAirBagSizes />
+                <LandingAbout />
                 <Categories />
                 <PromoBanners />
-                <LandingAbout />
+                <Industries/>
                 <Testimonials />
             </section>
 

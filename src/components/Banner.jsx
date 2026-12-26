@@ -76,10 +76,6 @@ const cardVariants = {
   },
 };
 
-/* =========================================================
-   MAIN COMPONENT
-========================================================= */
-
 export default function PromoBanners() {
   return (
     <section
@@ -87,17 +83,12 @@ export default function PromoBanners() {
         relative
         w-full
         overflow-hidden
-
         bg-[#EEF1F3]
-
         py-10
         sm:py-12
         lg:py-14
       "
     >
-      {/* =====================================================
-          BACKGROUND DECORATION
-      ===================================================== */}
 
       <motion.div
         initial={{
