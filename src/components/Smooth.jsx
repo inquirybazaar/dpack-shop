@@ -17,6 +17,8 @@ export default function LenisScroll({ children }) {
       smoothWheel: true,
       wheelMultiplier: 1,
       touchMultiplier: 2,
+      // Smooth scrolling for the inquiry navbar's section links
+      anchors: pathname.startsWith("/inquiry"),
     });
 
     let animationFrameId;

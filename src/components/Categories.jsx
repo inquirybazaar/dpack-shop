@@ -219,7 +219,7 @@ export default function Categories() {
                     className="h-full min-w-0"
                   >
                     <div className="group relative block h-full overflow-hidden rounded-[13px] bg-[#F7F4EE] shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-500 hover:shadow-[0_18px_38px_rgba(0,0,0,0.18)]">
-                      <div className="relative h-[130px] overflow-hidden bg-[radial-gradient(circle_at_50%_45%,#ffffff_0%,#F7F4EE_55%,#EDE8DF_100%)] sm:h-[195px] lg:h-[190px] xl:h-[215px]">
+                      <div data-quote data-product={category.name} className="relative h-[130px] overflow-hidden bg-[radial-gradient(circle_at_50%_45%,#ffffff_0%,#F7F4EE_55%,#EDE8DF_100%)] sm:h-[195px] lg:h-[190px] xl:h-[215px]">
                         <div className="pointer-events-none absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/80 blur-2xl transition-transform duration-700 group-hover:scale-125" />
                         <motion.div className="absolute inset-0" whileHover={{ scale: 1.06 }} transition={{ duration: 0.7, ease: EASE }}>
                           <Image
@@ -238,7 +238,7 @@ export default function Categories() {
                       </div>
 
                       <div className="relative flex flex-col border-t border-black/[0.06] px-2 py-4 sm:px-4">
-                        <h3 className="min-h-[32px] font-outfit text-[14px] font-semibold leading-[1.4] text-[#15191C] transition-colors duration-300 group-hover:text-[#D78B00] sm:text-[16px]">
+                        <h3 data-quote data-product={category.name} className="min-h-[32px] font-outfit text-[14px] font-semibold leading-[1.4] text-[#15191C] transition-colors duration-300 group-hover:text-[#D78B00] sm:text-[16px]">
                           {category.name}
                         </h3>
                         <div className="flex items-center gap-1.5 sm:gap-2">

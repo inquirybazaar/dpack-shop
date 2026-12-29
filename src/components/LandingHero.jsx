@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 
@@ -33,14 +32,14 @@ export default function LandingHero() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="absolute bottom-2 left-3 z-10 sm:bottom-6 sm:left-8 lg:bottom-[40%] lg:left-[3.9%]"
         >
-          <Link
-            href="/contact"
+          <button
+            type="button"
             data-quote
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#FF5A00] px-3 py-1.5 text-[12px] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-[14px] font-bold text-white shadow-lg transition-colors hover:bg-[#0B2341] lg:px-7 lg:py-3 lg:text-[16px]"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#FF5A00] px-3 py-1.5 text-[12px] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-[14px] font-bold text-white shadow-lg transition-colors hover:bg-[#0B2341] lg:px-7 lg:py-3 lg:text-[16px]"
           >
             Get your best quote
             <ArrowRight aria-hidden="true" size={16} />
-          </Link>
+          </button>
         </motion.div>
       </div>
     </section>

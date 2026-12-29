@@ -656,9 +656,10 @@ export default function Navbar() {
 
   const isAdminRoute = pathname.startsWith("/admin");
 
-  // No search bar on the inquiry page.
-  const hideSearch =
+  // The inquiry page renders its own navbar (app/inquiry/InquiryNavbar.jsx).
+  const isInquiryRoute =
     pathname === "/inquiry" || pathname.startsWith("/inquiry/");
+  const hideNavbar = isAdminRoute || isInquiryRoute;
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
@@ -689,9 +690,7 @@ export default function Navbar() {
   /* =======================================================
      BODY LOCK
   ======================================================= */
-  const hideHeaderActions =
-    pathname === "/inquiry" || pathname.startsWith("/inquiry/");
-    
+
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
 
@@ -705,7 +704,7 @@ export default function Navbar() {
   ======================================================= */
 
   useEffect(() => {
-    if (isAdminRoute) return undefined;
+    if (hideNavbar) return undefined;
 
     let cancelled = false;
 
@@ -741,7 +740,7 @@ export default function Navbar() {
     return () => {
       cancelled = true;
     };
-  }, [isAdminRoute]);
+  }, [hideNavbar]);
 
   /* =======================================================
      ESCAPE KEY
@@ -773,10 +772,10 @@ export default function Navbar() {
   }, [categoriesOpen]);
 
   /* =======================================================
-     ADMIN
+     ROUTES WITHOUT THIS NAVBAR
   ======================================================= */
 
-  if (isAdminRoute) return null;
+  if (hideNavbar) return null;
 
   return (
     <>
@@ -912,8 +911,6 @@ export default function Navbar() {
               <div className="mx-1 h-9 w-px bg-[#E5E7EB]" />
 
               {/* ACCOUNT */}
-              {!hideHeaderActions && (
-                <>
                   <HeaderIcon href="/my-account" label="Account">
                     <UserRound size={22} strokeWidth={1.7} />
                   </HeaderIcon>
@@ -953,15 +950,11 @@ export default function Navbar() {
                       {cartItemCount}
                     </span>
                   </Link>
-                </>
-              )}
             </div>
 
           {/* MOBILE ACTIONS */}
 
 <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
-  {!hideHeaderActions && (
-    <>
       {/* MOBILE WISHLIST */}
       <Link
         href="/wishlist"
@@ -989,8 +982,6 @@ export default function Navbar() {
           {cartItemCount}
         </span>
       </Link>
-    </>
-  )}
 
   {/* MOBILE MENU */}
   <button
@@ -1079,7 +1070,7 @@ export default function Navbar() {
 
             {/* SEARCH WITH SUGGESTIONS */}
 
-            {!hideSearch && <SearchBox variant="desktop" />}
+            <SearchBox variant="desktop" />
 
             {/* RIGHT QUICK LINKS */}
 
@@ -1107,11 +1098,9 @@ export default function Navbar() {
             MOBILE SEARCH
         =================================================== */}
 
-        {!hideSearch && (
           <div className="border-b border-[#E5E7EB] bg-white px-3 py-2.5 sm:px-4 sm:py-3 lg:hidden">
             <SearchBox variant="mobile" />
           </div>
-        )}
       </header>
 
       {/* =====================================================
@@ -1234,7 +1223,6 @@ export default function Navbar() {
               </nav>
 
               {/* QUICK LINKS */}
-{!hideHeaderActions && (
               <div className="mx-4 mt-3 grid grid-cols-3 overflow-hidden rounded-sm border border-[#E5E7EB] sm:mx-5">
                 <Link
                   href="/wishlist"
@@ -1274,7 +1262,6 @@ export default function Navbar() {
                   </span>
                 </Link>
               </div>
-)}
               {/* CONTACT */}
 
               <div className="mx-4 mt-4 bg-[#F6E7E1] p-4 sm:mx-5 sm:mt-5 sm:p-5">

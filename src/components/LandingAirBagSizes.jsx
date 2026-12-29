@@ -64,7 +64,7 @@ function AirBagCard({ product, onHover }) {
       className="min-w-0 sm:w-[46%] sm:shrink-0 sm:snap-start md:w-[31%] xl:w-[23.5%]"
     >
       <div className="group flex h-full flex-col overflow-hidden rounded-[10px] border border-[#E3E7E9] bg-white transition-shadow duration-300 hover:shadow-[0_14px_34px_rgba(18,59,93,0.14)]">
-        <div className="relative aspect-square overflow-hidden bg-[#EEF4F7]">
+        <div data-quote data-product={product.name} className="relative aspect-square overflow-hidden bg-[#EEF4F7]">
           <img
             src={product.image}
             alt={product.name}
@@ -77,7 +77,7 @@ function AirBagCard({ product, onHover }) {
         </div>
 
         <div className="flex flex-1 flex-col p-3 sm:p-4">
-          <h3 className="line-clamp-3 text-[13px] font-bold leading-snug text-[#202830] sm:text-[15px]">{product.name}</h3>
+          <h3 data-quote data-product={product.name} className="line-clamp-3 text-[13px] font-bold leading-snug text-[#202830] sm:text-[15px]">{product.name}</h3>
           <div className="mt-auto pt-3 sm:pt-4">
             {/* <span className="inline-block rounded-sm bg-[#EEF4F7] px-2 py-1 text-[12px] font-bold text-[#123B5D]">{product.quantity} Pcs</span> */}
             <div className="mt-3 flex items-center gap-2">

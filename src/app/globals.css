@@ -84,7 +84,7 @@ body {
 
 
 /* Reserve room for the advertising strip instead of shifting the header */
-body {
+body:has(.advertising-marquee) {
   padding-top: 32px !important;
 }
 

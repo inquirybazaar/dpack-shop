@@ -269,6 +269,8 @@ Contact: ${phone}`;
             e.preventDefault();
             e.stopPropagation();
             setStatus("");
+            // Cards pass their name, so the form opens with that product selected
+            if (trigger.dataset.product) setProduct(trigger.dataset.product);
             setQuoteOpen(true);
         };
 
@@ -517,6 +519,9 @@ Contact: ${phone}`;
                     <option value="" disabled>
                         Select Product *
                     </option>
+                    {product && !productOptions.includes(product) && (
+                        <option value={product}>{product}</option>
+                    )}
                     {productOptions.map((option) => (
                         <option key={option} value={option}>
                             {option}
@@ -561,23 +566,37 @@ Contact: ${phone}`;
     );
 
     return (
-        <main className="min-h-screen bg-[#f8f9fb]">
+        <main className="min-h-screen bg-[#f8f9fb] [&_[data-quote]]:cursor-pointer">
             {/* Products Section */}
             <section className="mx-auto max-w-[1700px]">
 
-                <LandingHero />
+                <div id="home" className="scroll-mt-[106px]">
+                    <LandingHero />
+                </div>
                 <Clientele />
-                <GapFillerSizes />
-                <LandingAirBagSizes />
-                <LandingAbout />
-                <Categories />
-                <PromoBanners />
-                <Industries />
-                <Testimonials />
+                <div id="gap-fillers" className="scroll-mt-[106px]">
+                    <GapFillerSizes />
+                </div>
+                <div id="categories" className="scroll-mt-[106px]">
+                    <LandingAirBagSizes />
+                </div>
+                <div id="about" className="scroll-mt-[106px]">
+                    <LandingAbout />
+                </div>
+                <div className="scroll-mt-[106px]">
+                    <Categories />
+                </div>
+                <PromoBanners quoteModal />
+                <div id="industries" className="scroll-mt-[106px]">
+                    <Industries />
+                </div>
+                <div id="reviews" className="scroll-mt-[106px]">
+                    <Testimonials />
+                </div>
             </section>
 
             {/* Quick Enquiry Section - Full Width */}
-            <section className="w-full bg-[#F8FAFC] px-4 py-12 sm:px-8 lg:px-12 lg:py-20 xl:px-20">
+            <section id="contact" className="scroll-mt-[106px] w-full bg-[#F8FAFC] px-4 py-12 sm:px-8 lg:px-12 lg:py-20 xl:px-20">
                 <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
 
                     {/* Left: Text Content */}

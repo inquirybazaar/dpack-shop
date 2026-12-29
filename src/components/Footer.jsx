@@ -156,6 +156,8 @@ export default function Footer() {
   const isInquiryRoute = pathname.startsWith("/inquiry");
   // On the inquiry page "Shop Products" opens the quote modal instead
   const ShopButton = isInquiryRoute ? "button" : Link;
+  // Links on the inquiry page must stay on that page
+  const LogoLink = isInquiryRoute ? "a" : Link;
   return (
     <footer
       className="
@@ -653,8 +655,8 @@ export default function Footer() {
               duration: 0.6,
             }}
           >
-            <Link
-              href="/"
+            <LogoLink
+              href={isInquiryRoute ? "#home" : "/"}
               className="
                 inline-flex
                 items-center
@@ -671,7 +673,7 @@ export default function Footer() {
                   object-contain
                 "
               />
-            </Link>
+            </LogoLink>
 
             <p
               className="
@@ -879,20 +881,22 @@ export default function Footer() {
             All rights reserved.
           </p>
 
-          <nav
-            aria-label="Legal policies"
-            className="flex flex-wrap gap-x-4 gap-y-2 text-[12px] text-white/55"
-          >
-            {policyLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="transition-colors hover:text-[#F5A623]"
-              >
-                {item.name}
-              </Link>
-            ))}
-          </nav>
+          {!isInquiryRoute && (
+            <nav
+              aria-label="Legal policies"
+              className="flex flex-wrap gap-x-4 gap-y-2 text-[12px] text-white/55"
+            >
+              {policyLinks.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="transition-colors hover:text-[#F5A623]"
+                >
+                  {item.name}
+                </Link>
+              ))}
+            </nav>
+          )}
 
           <span
             className="
