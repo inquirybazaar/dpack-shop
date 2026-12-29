@@ -596,8 +596,8 @@ Contact: ${phone}`;
             </section>
 
             {/* Quick Enquiry Section - Full Width */}
-            <section id="contact" className="scroll-mt-[106px] w-full bg-[#F8FAFC] px-4 py-12 sm:px-8 lg:px-12 lg:py-20 xl:px-20">
-                <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <section id="contact" className="scroll-mt-[106px] w-full bg-[#F8FAFC] px-4 py-6 sm:px-8 lg:px-12 md:py-20 xl:px-20">
+                <div className="grid w-full grid-cols-1 items-center gap-5 lg:grid-cols-2 lg:gap-16">
 
                     {/* Left: Text Content */}
                     <div className="text-center text-[#102A43] lg:text-left">
@@ -609,12 +609,12 @@ Contact: ${phone}`;
                             Ready to Source Packaging in Bulk?
                         </h2>
 
-                        <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-[#F5A623] lg:mx-0" />
+                        <div className="mx-auto mt-3 md:mt-5 h-1 w-16 rounded-full bg-[#F5A623] lg:mx-0" />
 
-                        <p className="mx-auto mt-5 max-w-2xl text-base font-semibold leading-relaxed text-[#102A43] lg:mx-0 lg:text-lg">
+                        <p className="mx-auto mt-3 md:mt-5 max-w-2xl text-base font-semibold leading-relaxed text-[#102A43] lg:mx-0 lg:text-lg">
                             Get in Touch with D Pack Today!
                         </p>
-                        <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-gray-600 lg:mx-0 lg:text-lg">
+                        <p className="mx-auto mt-1 md:mt-3 max-w-2xl text-base md:leading-relaxed text-gray-600 lg:mx-0 lg:text-lg">
                             Discuss your packaging requirements and request a quotation for your business.
                         </p>
                     </div>
@@ -626,7 +626,7 @@ Contact: ${phone}`;
                             <h3 className="text-2xl font-bold text-[#102A43]">
                                 Send Us Your Enquiry
                             </h3>
-                            <p className="mt-2 text-sm leading-relaxed text-gray-600">
+                            <p className="mt-2 text-sm md:leading-relaxed text-gray-600">
                                 Fill in your details and requirement below, and our team
                                 will get in touch with you about pricing.
                             </p>

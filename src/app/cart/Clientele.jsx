@@ -18,12 +18,12 @@ const duplicatedClients = [...clients, ...clients];
 
 export default function Clientele() {
   return (
-    <section className="relative overflow-hidden bg-[#f7f8fa] py-14 sm:py-10 md:py-15">
+    <section className="relative overflow-hidden bg-[#f7f8fa] py-6 sm:py-10">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
 
         {/* CENTER TITLE */}
-        <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
-          <div className="mb-5 flex items-center justify-center gap-3">
+        <div className="mx-auto mb-3 max-w-3xl text-center sm:mb-5">
+          <div className="mb-2 md:mb-5 flex items-center justify-center gap-3">
             <span className="h-px w-10 bg-black/40" />
             <span className="text-xs font-medium uppercase tracking-[0.22em] text-black/55">
               Our Clientele

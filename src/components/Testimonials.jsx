@@ -80,7 +80,7 @@ export default function Testimonials() {
       onKeyDown={handleKeyDown}
       onFocus={(e) => setFocused(e.target.matches(":focus-visible"))}
       onBlur={() => setFocused(false)}
-      className="relative w-full overflow-hidden bg-[#EEF1F3] py-16 sm:py-20 lg:py-24"
+      className="relative w-full overflow-hidden bg-[#EEF1F3] py-6 sm:py-12"
     >
       {/* BACKGROUND */}
       <div className="pointer-events-none absolute inset-0 opacity-[0.025] [background-image:linear-gradient(#123B5D_1px,transparent_1px),linear-gradient(90deg,#123B5D_1px,transparent_1px)] [background-size:75px_75px]" />
@@ -105,7 +105,7 @@ export default function Testimonials() {
       </motion.span>
 
       <div className="relative z-10 mx-auto w-full max-w-[1450px] px-5 sm:px-8 lg:px-12">
-        <div className="grid items-center gap-14 lg:grid-cols-[0.85fr_1.25fr] lg:gap-12 xl:grid-cols-[0.8fr_1.3fr] xl:gap-16">
+        <div className="grid items-center gap-5 lg:grid-cols-[0.85fr_1.25fr] md:gap-12 xl:grid-cols-[0.8fr_1.3fr] xl:gap-16">
           {/* LEFT CONTENT */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -114,7 +114,7 @@ export default function Testimonials() {
             transition={{ duration: 0.8, ease: EASE }}
             className="relative z-10"
           >
-            <div className="mb-5 flex items-center gap-3">
+            <div className="mb-3 md:mb-5 flex items-center gap-3">
               <motion.span
                 initial={{ width: 0 }}
                 whileInView={{ width: 38 }}

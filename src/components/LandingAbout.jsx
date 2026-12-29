@@ -3,7 +3,7 @@ import Image from "next/image";
 export default function LandingAbout() {
   return (
     <section className="w-full overflow-hidden bg-white [background-size:18px_18px]">
-      <div className="mx-auto grid max-w-[1640px] grid-cols-1 items-center gap-14 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:gap-20">
+      <div className="mx-auto grid max-w-[1640px] grid-cols-1 items-center gap-5 md:gap-14 px-5 py-6 md:py-12 sm:px-8 md:grid-cols-2 md:gap-20">
         <div className="relative m-[22px]">
           <span className="absolute -left-[22px] -top-[22px] h-[108px] w-[108px] border-l-2 border-t-2 border-[#F5A623]" />
           <span className="absolute -bottom-[22px] -right-[22px] h-[108px] w-[108px] border-b-2 border-r-2 border-[#F5A623]" />
@@ -35,13 +35,13 @@ export default function LandingAbout() {
             Who we are
           </p>
 
-          <h2 className="mt-6 text-[56px] font-bold leading-[0.9] tracking-[-0.02em] text-[#0A1B35] sm:text-[84px]">
+          <h2 className="mt-3 md:mt-6 text-[56px] font-bold leading-[0.9] tracking-[-0.02em] text-[#0A1B35] sm:text-[84px]">
             About
           
             <span className="text-[#F5A623]"> DPack.</span>
           </h2>
 
-          <div className="mt-10 max-w-[660px] space-y-5 text-[16px] leading-8 text-[#5B6675] sm:text-[18px]">
+          <div className="mt-3 md:mt-10 max-w-[660px] space-y-2 md:space-y-5 text-[15px] leading-6 md:leading-8 text-[#5B6675] sm:text-[18px]">
             <p className="font-semibold">
               DPack is focused on providing dependable packaging solutions for businesses that need
               to protect products during handling, storage and transportation.
@@ -56,20 +56,20 @@ export default function LandingAbout() {
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-3 divide-x divide-[#DADDE2] border-y border-[#DADDE2]">
-            <div className="py-7">
+          <div className="mt-5 md:mt-10 grid grid-cols-3 divide-x divide-[#DADDE2] border-y border-[#DADDE2]">
+            <div className="py-5">
               <p className="text-[30px] font-black text-[#0A1B35] sm:text-[40px]">01</p>
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8591A0] sm:text-[15px]">
                 Protection
               </p>
             </div>
-            <div className="py-7 pl-4">
+            <div className="py-5 pl-4">
               <p className="text-[30px] font-black text-[#0A1B35] sm:text-[40px]">05+</p>
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8591A0] sm:text-[15px]">
                 Solutions
               </p>
             </div>
-            <div className="py-7 pl-4">
+            <div className="py-5 pl-4">
               <p className="text-[30px] font-black text-[#0A1B35] sm:text-[40px]">PAN</p>
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8591A0] sm:text-[15px]">
                 Reach

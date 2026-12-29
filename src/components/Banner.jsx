@@ -89,7 +89,7 @@ export default function PromoBanners({ quoteModal = false }) {
         w-full
         overflow-hidden
         bg-[#EEF1F3]
-        py-10
+        py-6
         sm:py-12
         lg:py-14
       "

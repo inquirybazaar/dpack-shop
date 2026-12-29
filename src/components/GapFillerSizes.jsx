@@ -73,7 +73,7 @@ function GapFillerCard({ product, onHover, hideOnPhone }) {
 
         <div className="flex flex-1 flex-col p-3 sm:p-4">
           <h3 data-quote data-product={product.name} className="line-clamp-3 text-[13px] font-bold leading-snug text-[#202830] sm:text-[15px]">{product.name}</h3>
-          <div className="mt-auto pt-3 sm:pt-4">
+          <div className=" pt-0 sm:pt-4">
             {/* <span className="inline-block rounded-sm bg-[#EEF4F7] px-2 py-1 text-[12px] font-bold text-[#123B5D]">{product.quantity} Pcs</span> */}
             <div className="mt-3 flex items-center gap-2">
               <button
@@ -153,7 +153,7 @@ export default function GapFillerSizes() {
     "flex h-10 w-10 items-center justify-center rounded-full border border-[#123B5D]/30 text-[#123B5D] transition-colors hover:bg-[#123B5D] hover:text-white disabled:pointer-events-none disabled:opacity-30";
 
   return (
-    <section className="w-full overflow-hidden bg-[#F5F4EF] py-10 lg:py-14">
+    <section className="w-full overflow-hidden bg-[#F5F4EF] py-6 lg:py-12">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-7 lg:px-8">
         <div className="flex items-end justify-between gap-4">
           <div>
@@ -173,7 +173,7 @@ export default function GapFillerSizes() {
         </div>
 
         {/* Size filter */}
-        <div className={`mt-6 flex gap-2 overflow-x-auto pb-1 ${NO_SCROLLBAR}`}>
+        <div className={`mt-3 md:mt-6 flex gap-2 overflow-x-auto pb-1 ${NO_SCROLLBAR}`}>
           {SIZES.map((size) => (
             <button
               key={size}

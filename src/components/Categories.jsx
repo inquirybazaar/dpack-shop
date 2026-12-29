@@ -139,7 +139,7 @@ export default function Categories() {
 
   if (loading) {
     return (
-      <section className="w-full bg-[#F1EEE8] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <section className="w-full bg-[#F1EEE8] px-4 py-6 sm:px-6 sm:py-14 lg:px-8">
         <div className="mx-auto max-w-[1400px]">
           <div className="relative overflow-hidden rounded-[20px] bg-[#062033] px-5 py-7 shadow-[0_18px_50px_rgba(6,32,51,0.10)] sm:px-7 sm:py-9 lg:px-9 lg:py-10">
             <div className="mx-auto mb-8 max-w-xl text-center">
@@ -162,9 +162,9 @@ export default function Categories() {
   }
 
   return (
-    <section className="w-full bg-[#F1EEE8] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <section className="w-full bg-[#F1EEE8] px-4 py-6 sm:px-6 sm:py-13 lg:px-8">
       <div className="mx-auto w-full max-w-[1400px]">
-        <div className="relative overflow-hidden rounded-[20px] bg-[#062033] px-4 py-7 shadow-[0_18px_50px_rgba(6,32,51,0.10)] sm:px-7 sm:py-9 lg:px-9 lg:py-10">
+        <div className="relative overflow-hidden rounded-[20px] bg-[#062033] px-4 py-4 shadow-[0_18px_50px_rgba(6,32,51,0.10)] sm:px-7 sm:py-9 lg:px-9 lg:py-10">
           <div className="pointer-events-none absolute -left-24 top-1/3 h-64 w-64 -translate-y-1/2 rounded-full bg-[#F5A623]/[0.06] blur-[90px]" />
           <div className="pointer-events-none absolute -right-24 top-0 h-72 w-72 rounded-full bg-[#1C5276]/30 blur-[100px]" />
           <div className="pointer-events-none absolute bottom-[-100px] left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[#F5A623]/[0.035] blur-[100px]" />
@@ -175,7 +175,7 @@ export default function Categories() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.65, ease: EASE }}
-              className="mx-auto mb-7 w-full max-w-2xl text-center sm:mb-9 lg:mb-10"
+              className="mx-auto mb-4 w-full max-w-2xl text-center sm:mb-9 lg:mb-10"
             >
               <div className="flex items-center justify-center gap-2">
                 <span className="font-quicksand text-[10px] font-bold uppercase tracking-[0.22em] text-[#F5A623]">DPACK</span>
@@ -190,7 +190,7 @@ export default function Categories() {
               <h2 className="mt-2 font-outfit text-[30px] font-semibold leading-tight tracking-[-0.04em] text-white sm:text-[36px] lg:text-[40px]">
                 Explore Categories
               </h2>
-              <p className="mx-auto mt-3 max-w-xl font-quicksand text-sm leading-6 text-white/60 sm:text-base">
+              <p className="mx-auto mt-1 md:mt-3 max-w-xl font-quicksand text-sm md:leading-6 text-white/60 sm:text-base">
                 Protective packaging solutions designed for safe and secure transportation.
               </p>
             </motion.div>
@@ -228,7 +228,7 @@ export default function Categories() {
                             fill
                             unoptimized
                             sizes="(max-width: 639px) 45vw, (max-width: 1023px) 220px, 25vw"
-                            className="object-contain px-2 py-3 sm:px-5 sm:py-3"
+                            className="object-cover px-2 py-3 sm:px-5 sm:py-3"
                           />
                         </motion.div>
                         <div className="pointer-events-none absolute bottom-4 left-1/2 h-4 w-[55%] -translate-x-1/2 rounded-[50%] bg-black/10 blur-md transition-all duration-500 group-hover:w-[62%] group-hover:bg-black/15" />
@@ -237,8 +237,8 @@ export default function Categories() {
                         </span>
                       </div>
 
-                      <div className="relative flex flex-col border-t border-black/[0.06] px-2 py-4 sm:px-4">
-                        <h3 data-quote data-product={category.name} className="min-h-[32px] font-outfit text-[14px] font-semibold leading-[1.4] text-[#15191C] transition-colors duration-300 group-hover:text-[#D78B00] sm:text-[16px]">
+                      <div className="relative flex flex-col border-t border-black/[0.06] px-2 py-2 md:py-4 sm:px-4">
+                        <h3 data-quote data-product={category.name} className="min-h-[25px] md:min-h-[32px] font-outfit text-[14px] font-semibold leading-[1.4] text-[#15191C] transition-colors duration-300 group-hover:text-[#D78B00] sm:text-[16px]">
                           {category.name}
                         </h3>
                         <div className="flex items-center gap-1.5 sm:gap-2">
@@ -280,14 +280,12 @@ export default function Categories() {
                     type="button"
                     data-quote
                     data-product="All Categories"
-                    className="flex h-full w-full flex-col items-start rounded-[13px] bg-[#F5A623] px-3 py-4 text-left text-[#062033] shadow-[0_10px_30px_rgba(0,0,0,0.10)]"
+                    className="flex h-full w-full flex-col items-start rounded-[13px] bg-[#F5A623] p-2 md:px-3 md:py-4 text-left text-[#062033] shadow-[0_10px_30px_rgba(0,0,0,0.10)]"
                   >
                     <Package aria-hidden="true" size={26} />
                     <span className="mt-3 font-outfit text-[16px] font-semibold leading-tight">All Categories</span>
-                    <span className="mt-2 font-quicksand text-[11px] font-semibold leading-4">
-                      One enquiry for all your packaging needs:
-                    </span>
-                    <span className="mt-2 space-y-1 font-quicksand text-[11px] leading-4">
+                    
+                    <span className="mt-2 space-y-0 font-quicksand text-[11px] leading-4">
                       {categories.map((category) => (
                         <span key={category.id} className="block">• {category.name}</span>
                       ))}
