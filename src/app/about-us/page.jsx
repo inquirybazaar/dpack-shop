@@ -4,7 +4,7 @@ export const metadata = {
   title: "About D Pack – Packaging Solutions Manufacturer & Importer",
   description: "Learn about D Pack, a packaging solutions manufacturer and importer offering innovative protective packaging products for businesses across India.",
   alternates: {
-    canonical: "https://dpackshop.com/about-us",
+    canonical: "https://www.dpackshop.com/about-us",
   },  
 };
 

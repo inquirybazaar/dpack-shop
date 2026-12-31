@@ -4,7 +4,7 @@ import ShippingCancellationsPolicy from "./ShippingCancellationsPolicy";
 export const metadata = {
   title: "Shipping and Cancellation Policy | D Pack Shop",
   alternates: {
-    canonical: "https://dpackshop.com/shipping-and-cancellations",
+    canonical: "https://www.dpackshop.com/shipping-and-cancellations",
   },  
 };
 

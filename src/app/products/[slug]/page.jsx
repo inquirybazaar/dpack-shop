@@ -3,7 +3,7 @@ import { connectDB } from "@/lib/db/mongoose";
 import Product from "@/lib/models/Product";
 import ProductClient from "./ProductClient";
 
-const SITE_URL = "https://dpackshop.com";
+const SITE_URL = "https://www.dpackshop.com";
 
 async function getProduct(slug) {
   await connectDB();

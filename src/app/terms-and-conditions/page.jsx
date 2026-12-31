@@ -4,7 +4,7 @@ import TermsAndConditions from "./TermsAndConditions";
 export const metadata = {
   title: "Terms and Conditions | D Pack Shop",
   alternates: {
-    canonical: "https://dpackshop.com/terms-and-conditions",
+    canonical: "https://www.dpackshop.com/terms-and-conditions",
   },  
 };
 

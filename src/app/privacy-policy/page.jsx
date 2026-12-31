@@ -3,7 +3,7 @@ import PrivacyPolicy from "./PrivacyPolicy";
 export const metadata = {
   title: "Privacy Policy | D Pack Shop",
   alternates: {
-    canonical: "https://dpackshop.com/privacy-policy",
+    canonical: "https://www.dpackshop.com/privacy-policy",
   },  
 };
 

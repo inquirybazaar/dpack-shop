@@ -6,7 +6,7 @@ import Product from "@/lib/models/Product";
 
 export const dynamic = "force-dynamic";
 
-const SITE_URL = "https://dpackshop.com";
+const SITE_URL = "https://www.dpackshop.com";
 
 const staticPages = [
   { path: "/", priority: "1.0" },

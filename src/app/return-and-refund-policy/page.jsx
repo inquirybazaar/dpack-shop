@@ -4,7 +4,7 @@ import ReturnRefundPolicy from "./ReturnRefundPolicy";
 export const metadata = {
   title: "Return and Refund Policy | D Pack Shop",
   alternates: {
-    canonical: "https://dpackshop.com/return-and-refund-policy",
+    canonical: "https://www.dpackshop.com/return-and-refund-policy",
   },  
 };
 

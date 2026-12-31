@@ -6,7 +6,7 @@ import Category from "@/lib/models/Category";
 
 export const dynamic = "force-dynamic";
 
-const SITE_URL = "https://dpackshop.com";
+const SITE_URL = "https://www.dpackshop.com";
 const CATEGORY_PATH = "/products-categories";
 
 // Keys must match the category slugs stored in the database
