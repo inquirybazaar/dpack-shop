@@ -24,6 +24,9 @@ export const metadata = {
   title: "Inflatable Packaging Manufacturer & Importer | D Pack",
   description:
     "D Pack is a trusted manufacturer and importer of Air Cushion Bags, Dunnage Air Bags, Air Column Bags and inflatable packaging solutions.",
+  alternates: {
+    canonical: "https://www.dpackshop.com",
+  },
   verification: {
     google: "HVXcRkauSMMisCiVEB1UOgYhrw-j8-i71zh5zOc4pNI",
   },
